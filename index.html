@@ -1,11 +1,15 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<link rel="icon" href="assets/favicon.ico" type="image/x-icon">
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AKrSIDuHZYSPf0gJzb1Ze385PuOaUXgUHTCXH6RdpFM=' 'sha256-Ueh+pweFTSA9KpwkRkEBbntqNumR0zv92LFHVtxokJk=' 'sha384-Rj26LVGvoeRVR6+mwQmFfcR3QOBEwT+ZmuCWpuiqeTzJpCs0ER4ITAWGb4Hiy3Ok'; script-src-attr 'none'; style-src 'sha256-UrO/94ylLUHt30DU/IOMBEMMJu5y6CBF/Lw0p32eAl8='; style-src-attr 'none'; img-src 'self' data:; connect-src https://dqmntzvnmfnlyjqbhffz.supabase.co wss://dqmntzvnmfnlyjqbhffz.supabase.co; frame-src blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ERP | Giocapo</title>
-<!-- v6.18.5_fix_patch -->
+<!-- v6.18.7 -->
+
+
 <style>
 :root{
     --bg:#f1f1f1;
@@ -1113,6 +1117,24 @@ body.access-blocked #mainApp,body.access-blocked .modal-backdrop,body.access-blo
 .access-status-card h1{font-size:25px;margin:0 0 16px}
 .access-status-card p{line-height:1.6;color:#555;margin:0 0 24px}
 .access-status-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+[data-layout="margin-top-12px"] { margin-top:12px; }
+[data-layout="margin-top-8px"] { margin-top:8px; }
+[data-layout="padding-0-margin-0-0-12px-border-0-box-shadow-none"] { padding:0;margin:0 0 12px;border:0;box-shadow:none; }
+[data-layout="height-14px"] { height:14px; }
+[data-layout="height-15px"] { height:15px; }
+[data-layout="width-100"] { width:100%; }
+[data-layout="margin-bottom-14px"] { margin-bottom:14px; }
+[data-layout="margin-top-20px"] { margin-top:20px; }
+[data-layout="margin-top-0"] { margin-top:0; }
+[data-layout="margin-top-16px"] { margin-top:16px; }
+[data-layout="margin-top-13px"] { margin-top:13px; }
+[data-layout="margin-top-7px"] { margin-top:7px; }
+[data-layout="display-none"] { display:none; }
+[data-layout="height-12px"] { height:12px; }
+[data-layout="font-weight-400"] { font-weight:400; }
+[data-layout="justify-content-center"] { justify-content:center; }
+[data-layout="grid-column-1-1"] { grid-column:1/-1; }
+.label-print-frame { position:fixed; left:-10000px; top:0; width:800px; height:600px; border:0; pointer-events:none; }
 </style>
 </head>
 <body>
@@ -1124,7 +1146,7 @@ body.access-blocked #mainApp,body.access-blocked .modal-backdrop,body.access-blo
     <div class="boot-text">
       <strong>Giocapo</strong>
       <span>Verificando sessão...</span>
-      <div id="bootAccessActions" hidden style="margin-top:12px"><button id="bootAccessRetry" type="button" class="btn btn-small">TENTAR NOVAMENTE</button><button id="bootAccessLogout" type="button" class="btn btn-small" style="margin-top:8px">VOLTAR AO LOGIN</button></div>
+      <div id="bootAccessActions" hidden data-layout="margin-top-12px"><button id="bootAccessRetry" type="button" class="btn btn-small">TENTAR NOVAMENTE</button><button id="bootAccessLogout" type="button" class="btn btn-small" data-layout="margin-top-8px">VOLTAR AO LOGIN</button></div>
     </div>
   </div>
 </div>
@@ -1141,7 +1163,7 @@ body.access-blocked #mainApp,body.access-blocked .modal-backdrop,body.access-blo
           <p>Acesse o controle de equipamentos, kits e ferramentas.</p>
         </div>
 
-        <form class="auth-form" onsubmit="loginWithEmail(event)">
+        <form class="auth-form" data-ui-submit="login-with-email:1">
           <div class="auth-field">
             <label for="authEmail">E-mail</label>
             <input id="authEmail" type="email" autocomplete="username" required placeholder="voce@empresa.com">
@@ -1153,7 +1175,7 @@ body.access-blocked #mainApp,body.access-blocked .modal-backdrop,body.access-blo
             </div>
             <div class="auth-input-wrap">
               <input id="authPassword" class="auth-password-input" type="password" autocomplete="current-password" minlength="6" required placeholder="Sua senha">
-              <button class="auth-eye" type="button" onclick="togglePasswordVisibility('authPassword',this)" aria-label="Mostrar ou ocultar senha">◉</button>
+              <button class="auth-eye" type="button" data-ui-click="toggle-password-visibility:1" aria-label="Mostrar ou ocultar senha">◉</button>
             </div>
           </div>
 
@@ -1161,29 +1183,29 @@ body.access-blocked #mainApp,body.access-blocked .modal-backdrop,body.access-blo
         </form>
 
         <div id="authMessage" class="auth-message"></div>
-        <div class="auth-recovery-link"><button class="auth-link" type="button" onclick="openForgotPasswordModal()">Esqueci minha senha</button></div>
+        <div class="auth-recovery-link"><button class="auth-link" type="button" data-ui-click="open-forgot-password-modal:1">Esqueci minha senha</button></div>
 
         <div class="auth-switch">
           Ainda não tem acesso?
-          <button class="auth-link" type="button" onclick="showSignupView()">Cadastrar</button>
+          <button class="auth-link" type="button" data-ui-click="show-signup-view:1">Cadastrar</button>
         </div>
         <div class="auth-quick-tools">
-          <button class="auth-quick-button" type="button" onclick="openGuestCalculator()">CALCULADORA DE DIÁRIAS</button>
+          <button class="auth-quick-button" type="button" data-ui-click="open-guest-calculator:1">CALCULADORA DE DIÁRIAS</button>
         </div>
       </section>
 
       <section id="signupView" class="auth-view">
-        <button class="auth-back" type="button" onclick="showLoginView()">← Voltar para o login</button>
+        <button class="auth-back" type="button" data-ui-click="show-login-view:1">← Voltar para o login</button>
 
         <div class="auth-brand">
           <h1>Criar acesso</h1>
           <p>Preencha seus dados para solicitar acesso ao Giocapo.</p>
         </div>
 
-        <form class="auth-form" onsubmit="signupWithEmail(event)">
+        <form class="auth-form" data-ui-submit="signup-with-email:1">
           <div class="auth-field">
             <label for="signupDisplayName">Nome de exibição</label>
-            <input id="signupDisplayName" autocomplete="nickname" minlength="3" maxlength="40" required placeholder="EX.: João Silva" oninput="sanitizeDisplayNameInput(this)">
+            <input id="signupDisplayName" autocomplete="nickname" minlength="3" maxlength="40" required placeholder="EX.: João Silva" data-ui-input="sanitize-display-name-input:1">
             <div id="displayNameStatus" class="display-name-status"></div>
           </div>
 
@@ -1195,8 +1217,8 @@ body.access-blocked #mainApp,body.access-blocked .modal-backdrop,body.access-blo
           <div class="auth-field">
             <label for="signupPassword">Senha</label>
             <div class="auth-input-wrap">
-              <input id="signupPassword" class="auth-password-input" type="password" autocomplete="new-password" minlength="8" required placeholder="Mínimo de 8 caracteres" oninput="updatePasswordStrength('signupPassword','signupPasswordStrength')">
-              <button class="auth-eye" type="button" onclick="togglePasswordVisibility('signupPassword',this)" aria-label="Mostrar ou ocultar senha">◉</button>
+              <input id="signupPassword" class="auth-password-input" type="password" autocomplete="new-password" minlength="8" required placeholder="Mínimo de 8 caracteres" data-ui-input="update-password-strength:1">
+              <button class="auth-eye" type="button" data-ui-click="toggle-password-visibility:2" aria-label="Mostrar ou ocultar senha">◉</button>
             </div>
             <div id="signupPasswordStrength" class="password-strength" data-level="0"><div class="password-strength-track"><div class="password-strength-fill"></div></div><div class="password-strength-label">Use 8+ caracteres, maiúscula, minúscula e número.</div></div>
           </div>
@@ -1205,7 +1227,7 @@ body.access-blocked #mainApp,body.access-blocked .modal-backdrop,body.access-blo
             <label for="signupPasswordConfirm">Confirmar senha</label>
             <div class="auth-input-wrap">
               <input id="signupPasswordConfirm" class="auth-password-input" type="password" autocomplete="new-password" minlength="8" required placeholder="Digite a senha novamente">
-              <button class="auth-eye" type="button" onclick="togglePasswordVisibility('signupPasswordConfirm',this)" aria-label="Mostrar ou ocultar senha">◉</button>
+              <button class="auth-eye" type="button" data-ui-click="toggle-password-visibility:3" aria-label="Mostrar ou ocultar senha">◉</button>
             </div>
           </div>
 
@@ -1221,12 +1243,12 @@ body.access-blocked #mainApp,body.access-blocked .modal-backdrop,body.access-blo
           <h1>Definir nova senha</h1>
           <p>Crie uma nova senha para sua conta do Giocapo.</p>
         </div>
-        <form class="auth-form" onsubmit="finishPasswordRecovery(event)">
+        <form class="auth-form" data-ui-submit="finish-password-recovery:1">
           <div class="auth-field">
             <label for="recoveryNewPassword">Nova senha</label>
             <div class="auth-input-wrap">
-              <input id="recoveryNewPassword" class="auth-password-input" type="password" autocomplete="new-password" minlength="8" required placeholder="Mínimo de 8 caracteres" oninput="updatePasswordStrength('recoveryNewPassword','recoveryPasswordStrength')">
-              <button class="auth-eye" type="button" onclick="togglePasswordVisibility('recoveryNewPassword',this)" aria-label="Mostrar ou ocultar senha">◉</button>
+              <input id="recoveryNewPassword" class="auth-password-input" type="password" autocomplete="new-password" minlength="8" required placeholder="Mínimo de 8 caracteres" data-ui-input="update-password-strength:2">
+              <button class="auth-eye" type="button" data-ui-click="toggle-password-visibility:4" aria-label="Mostrar ou ocultar senha">◉</button>
             </div>
             <div id="recoveryPasswordStrength" class="password-strength" data-level="0"><div class="password-strength-track"><div class="password-strength-fill"></div></div><div class="password-strength-label">Use 8+ caracteres, maiúscula, minúscula e número.</div></div>
           </div>
@@ -1234,7 +1256,7 @@ body.access-blocked #mainApp,body.access-blocked .modal-backdrop,body.access-blo
             <label for="recoveryConfirmPassword">Confirmar nova senha</label>
             <div class="auth-input-wrap">
               <input id="recoveryConfirmPassword" class="auth-password-input" type="password" autocomplete="new-password" minlength="8" required placeholder="Digite a senha novamente">
-              <button class="auth-eye" type="button" onclick="togglePasswordVisibility('recoveryConfirmPassword',this)" aria-label="Mostrar ou ocultar senha">◉</button>
+              <button class="auth-eye" type="button" data-ui-click="toggle-password-visibility:5" aria-label="Mostrar ou ocultar senha">◉</button>
             </div>
           </div>
           <button id="recoveryPasswordButton" class="btn btn-primary auth-submit" type="submit">SALVAR NOVA SENHA</button>
@@ -1246,74 +1268,74 @@ body.access-blocked #mainApp,body.access-blocked .modal-backdrop,body.access-blo
   </div>
 </div>
 
-<div id="forgotPasswordModal" class="modal-backdrop"><div class="modal"><div class="modal-head"><h3>Recuperar senha</h3><button class="close" onclick="closeModal('forgotPasswordModal')">×</button></div><div class="modal-body"><form id="forgotPasswordForm" onsubmit="sendPasswordRecovery(event)"><div class="field"><label>E-mail</label><input id="forgotPasswordEmail" type="email" autocomplete="email" required placeholder="voce@empresa.com"><div class="hint">Enviaremos um link para definir uma nova senha.</div></div></form><div id="forgotPasswordMessage" class="auth-message"></div></div><div class="modal-footer"><button class="btn" onclick="closeModal('forgotPasswordModal')">CANCELAR</button><button id="forgotPasswordButton" class="btn btn-primary" onclick="document.getElementById('forgotPasswordForm').requestSubmit()">ENVIAR LINK</button></div></div></div>
+<div id="forgotPasswordModal" class="modal-backdrop"><div class="modal"><div class="modal-head"><h3>Recuperar senha</h3><button class="close" data-ui-click="close-modal:1">×</button></div><div class="modal-body"><form id="forgotPasswordForm" data-ui-submit="send-password-recovery:1"><div class="field"><label>E-mail</label><input id="forgotPasswordEmail" type="email" autocomplete="email" required placeholder="voce@empresa.com"><div class="hint">Enviaremos um link para definir uma nova senha.</div></div></form><div id="forgotPasswordMessage" class="auth-message"></div></div><div class="modal-footer"><button class="btn" data-ui-click="close-modal:1">CANCELAR</button><button id="forgotPasswordButton" class="btn btn-primary" data-ui-click="get-element-by-id:1">ENVIAR LINK</button></div></div></div>
 
 <div id="mainApp" class="app auth-locked">
 <header class="header"><div class="header-inner"><div class="brand"><img class="brand-logo" src="assets/logo.png" alt="CPE Tecnologia"><div class="brand-text"><h1>ERP Giocapo</h1><p>Organização e controle de equipamentos de estoque</p></div></div><div class="header-actions">
 <div id="syncStatus" class="sync-status" data-state="local" role="status" aria-live="polite"><span class="sync-dot"></span><span id="syncStatusText">Local</span></div>
 <div id="headerProfileWrap" class="header-profile-wrap">
-  <button id="headerProfileTrigger" class="header-profile-trigger" type="button" aria-label="Abrir menu do perfil" aria-haspopup="true" aria-expanded="false" aria-controls="headerProfileMenu" title="Meu perfil" onclick="toggleHeaderProfileMenu(event)"><span id="headerAvatarInitials" class="header-profile-initials" aria-hidden="true">U</span></button>
+  <button id="headerProfileTrigger" class="header-profile-trigger" type="button" aria-label="Abrir menu do perfil" aria-haspopup="true" aria-expanded="false" aria-controls="headerProfileMenu" title="Meu perfil" data-ui-click="toggle-header-profile-menu:1"><span id="headerAvatarInitials" class="header-profile-initials" aria-hidden="true">U</span></button>
   <div id="headerProfileMenu" class="header-profile-menu" aria-label="Opções do perfil" hidden>
     <div class="header-profile-identity"><strong id="currentUserName">Usuário</strong><span id="currentUserRole">-</span></div>
-    <button type="button" class="header-profile-action" onclick="openHeaderProfileAccount()"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg></span> Minha conta</button>
-    <button type="button" class="header-profile-action header-profile-logout" onclick="logoutFromHeaderProfile()"><span aria-hidden="true">↪</span> Sair</button>
+    <button type="button" class="header-profile-action" data-ui-click="open-header-profile-account:1"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg></span> Minha conta</button>
+    <button type="button" class="header-profile-action header-profile-logout" data-ui-click="logout-from-header-profile:1"><span aria-hidden="true">↪</span> Sair</button>
   </div>
 </div>
-<input id="importFile" type="file" accept="application/json" hidden onchange="importData(event)">
+<input id="importFile" type="file" accept="application/json" hidden data-ui-change="import-data:1">
 </div></div></header>
 <main class="container">
 <nav class="nav" id="appSidebar" aria-label="Navegação principal">
 <div class="nav-links"><button class="active" data-page="equipamentos" type="button" title="Equipamentos" aria-label="Equipamentos"><span class="nav-icon"><svg viewBox="0 0 22 22" width="22" height="22" aria-hidden="true" focusable="false"><g><g><path d="M10.697 16.127 C9.63 16.127 5.626 15.582 5.219 14.546 C5.215 14.537 5.198 14.471 5.166 14.349 L4.77 12.826 C4.751 12.752 4.285 12.1 3.399 10.904 C3.272 10.733 3.166 10.5 3.033 10.132 C2.671 9.134 2.61 8.279 2.862 7.763 C3.994 5.453 7.137 4.308 11 4.308 M10.812 16.127 C11.879 16.127 15.883 15.582 16.29 14.546 C16.294 14.537 16.311 14.471 16.343 14.349 L16.739 12.826 C16.758 12.752 17.224 12.1 18.11 10.904 C18.237 10.733 18.343 10.5 18.476 10.132 C18.838 9.134 18.899 8.279 18.647 7.763 C17.515 5.453 14.372 4.308 10.509 4.308" fill="none" stroke="#000000" stroke-width="1.604" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.618 13.475 C10.35 13.475 8.368 13.369 8.179 13.18 C7.99 12.991 7.883 12.734 7.883 12.467 L7.883 10.45 C7.883 10.183 7.99 9.926 8.179 9.737 C8.368 9.548 10.35 9.544 10.618 9.544 M10.891 13.475 C11.159 13.475 13.141 13.369 13.33 13.18 C13.519 12.991 13.626 12.734 13.626 12.467 L13.626 10.45 C13.626 10.183 13.519 9.926 13.33 9.737 C13.141 9.548 11.159 9.544 10.891 9.544" fill="none" stroke="#000000" stroke-width="1.604" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.686 11.412 C10.686 11.825 10.686 11.825 10.274 11.825 C9.808 11.825 9.861 11.825 9.861 11.412 C9.861 11 9.861 11 10.274 11 C10.686 11 10.686 11 10.686 11.412 Z M10.823 11.412 C10.823 11.825 10.823 11.825 11.235 11.825 C11.701 11.825 11.648 11.825 11.648 11.412 C11.648 11 11.648 11 11.235 11 C10.823 11 10.823 11 10.823 11.412 Z" fill="#000000"/><path d="M9.717 11.412 C9.717 11.825 9.717 11.825 9.305 11.825 C8.839 11.825 8.892 11.825 8.892 11.412 C8.892 11 8.892 11 9.305 11 C9.717 11 9.717 11 9.717 11.412 Z M11.792 11.412 C11.792 11.825 11.792 11.825 12.204 11.825 C12.67 11.825 12.617 11.825 12.617 11.412 C12.617 11 12.617 11 12.204 11 C11.792 11 11.792 11 11.792 11.412 Z" fill="#000000"/></g><path d="M2.991 8.514 C2.991 8.514 6.368 6.907 8.723 6.609 C9.348 6.509 10.665 6.472 10.665 6.472 C10.665 6.472 11.814 6.507 12.469 6.609 C14.389 6.724 18.382 8.377 18.382 8.377" fill="none" stroke="#000000" stroke-width="1.5" stroke-miterlimit="10"/><path d="M9.969 7.94 C9.969 7.564 10.259 7.258 10.618 7.258 C10.976 7.258 11.267 7.564 11.267 7.94 C11.267 8.317 10.976 8.623 10.618 8.623 C10.259 8.623 9.969 8.317 9.969 7.94 Z" fill="#000000"/><path d="M9.304 17.142 L12.22 17.142" fill="none" stroke="#000000" stroke-width="2" stroke-miterlimit="10"/><g><path d="M9.452 11.248 C9.497 11.288 9.525 11.347 9.525 11.412 C9.525 11.534 9.426 11.632 9.304 11.632 C9.182 11.632 9.083 11.534 9.083 11.412 C9.083 11.346 9.112 11.286 9.158 11.246" fill="none" stroke="#ffffff" stroke-width="0.1" stroke-miterlimit="10"/><path d="M9.304 11.139 L9.304 11.467" fill="none" stroke="#ffffff" stroke-width="0.1" stroke-miterlimit="10"/></g><g><path d="M10.12 11.139 L10.502 11.139 L10.502 11.577 L10.12 11.577 Z" fill="#000000" stroke="#ffffff" stroke-width="0.08" stroke-miterlimit="10"/><path d="M10.01 11.248 L10.393 11.248 L10.393 11.686 L10.01 11.686 Z" fill="#000000" stroke="#ffffff" stroke-width="0.08" stroke-miterlimit="10"/></g><g><g></g></g><g><g><g><g><path d="M11.113 11.632 L10.987 11.507" fill="none" stroke="#ffffff" stroke-width="0.06" stroke-miterlimit="10"/><path d="M11.074 11.629 L11.2 11.504" fill="none" stroke="#ffffff" stroke-width="0.06" stroke-miterlimit="10"/><path d="M11.093 11.149 L11.093 11.568" fill="none" stroke="#ffffff" stroke-width="0.06" stroke-miterlimit="10"/></g><path d="M11.374 11.654 L11.374 11.234" fill="none" stroke="#ffffff" stroke-width="0.06" stroke-miterlimit="10"/></g><path d="M11.354 11.17 L11.48 11.295" fill="none" stroke="#ffffff" stroke-width="0.06" stroke-miterlimit="10"/><path d="M11.393 11.173 L11.267 11.299" fill="none" stroke="#ffffff" stroke-width="0.06" stroke-miterlimit="10"/></g></g><g><path d="M11.985 11.282 L12.509 11.282 L12.509 11.541 L11.985 11.541 Z" fill="#000000" stroke="#ffffff" stroke-width="0.06" stroke-miterlimit="10"/><path d="M11.931 11.329 L11.931 11.474" fill="none" stroke="#ffffff" stroke-width="0.1" stroke-miterlimit="10"/><path d="M12.316 11.282 L12.487 11.282 L12.487 11.541 L12.191 11.541 Z" fill="#ffffff" stroke="#ffffff" stroke-width="0.06" stroke-miterlimit="10"/></g><path d="M10.438 7.941 C10.438 7.833 10.519 7.746 10.618 7.746 C10.717 7.746 10.798 7.833 10.798 7.941 C10.798 8.049 10.717 8.136 10.618 8.136 C10.519 8.136 10.438 8.049 10.438 7.941 Z" fill="#ffffff" stroke="#ffffff" stroke-width="0.06" stroke-miterlimit="10"/></g></svg></span><span class="nav-label">Equipamentos</span></button><button data-page="produtos" type="button" title="Produtos" aria-label="Produtos"><span class="nav-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3h7l11 11-7 7L3 10V3Z"/><circle cx="7" cy="7" r="1.1"/></svg></span><span class="nav-label">Produtos</span></button><button data-page="montar" type="button" title="Montar Kit" aria-label="Montar Kit"><span class="nav-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 8 9 5 9-5M3 8v8l9 5 9-5V8M12 13v8"/><path d="M17 2v5M14.5 4.5h5"/></svg></span><span class="nav-label">Montar Kit</span></button><button data-page="kits" type="button" title="Kits Ativos" aria-label="Kits Ativos"><span class="nav-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg></span><span class="nav-label">Kits Ativos</span></button><button data-page="calculadora" type="button" title="Calculadora de Diárias" aria-label="Calculadora de Diárias"><span class="nav-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 10h2M14 10h2M8 14h2M14 14h2M8 18h2M14 18h2"/></svg></span><span class="nav-label">Calculadora de Diárias</span></button><button id="usersNavButton" class="delegated-nav" data-page="usuarios" type="button" title="Usuários" aria-label="Usuários"><span class="nav-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="nav-label">Usuários</span></button><button id="permissionsNavButton" class="delegated-nav" data-page="permissoes" type="button" title="Permissões" aria-label="Permissões"><span class="nav-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="nav-label">Permissões</span></button><button id="historyNavButton" class="delegated-nav" data-page="historico" type="button" title="Histórico" aria-label="Histórico"><span class="nav-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="7" width="13" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h1M10 11h7M10 15h7"/></svg></span><span class="nav-label">Histórico</span></button><button data-page="dados" type="button" title="Dados" aria-label="Dados"><span class="nav-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v18h18M7 16v-4M12 16V8M17 16V5"/></svg></span><span class="nav-label">Dados</span></button></div>
 <div class="nav-bottom">
-  <button id="sidebarPin" class="sidebar-pin" type="button" onclick="toggleSidebarPin()" aria-pressed="false" aria-label="Fixar menu" title="Fixar menu"><span class="nav-icon" id="sidebarPinIcon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16 3 5 5-3 1-4 4-1 5-2 2-1-6-6-1 2-2 5-1 4-4 1-3Z"/><path d="m4 20 6-6"/></svg></span><span class="nav-label" id="sidebarPinLabel">Fixar menu</span></button>
+  <button id="sidebarPin" class="sidebar-pin" type="button" data-ui-click="toggle-sidebar-pin:1" aria-pressed="false" aria-label="Fixar menu" title="Fixar menu"><span class="nav-icon" id="sidebarPinIcon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16 3 5 5-3 1-4 4-1 5-2 2-1-6-6-1 2-2 5-1 4-4 1-3Z"/><path d="m4 20 6-6"/></svg></span><span class="nav-label" id="sidebarPinLabel">Fixar menu</span></button>
 </div>
 </nav>
 <div id="readonlyBanner" class="readonly-banner permission-note">Seu perfil é de <strong>Consulta</strong>. Você pode visualizar dados, imprimir etiquetas, exportar backups e usar a calculadora, mas alterações de estoque estão bloqueadas.</div>
 <section id="equipamentos" class="page active">
-<div class="page-title"><div><h2>Equipamentos</h2><p>Cadastre, pesquise e acompanhe os equipamentos do estoque.</p></div><button class="btn btn-primary" data-permission="equipment.create" onclick="openEquipmentModal()">+ CADASTRAR EQUIPAMENTO</button></div>
+<div class="page-title"><div><h2>Equipamentos</h2><p>Cadastre, pesquise e acompanhe os equipamentos do estoque.</p></div><button class="btn btn-primary" data-permission="equipment.create" data-ui-click="open-equipment-modal:1">+ CADASTRAR EQUIPAMENTO</button></div>
 <div class="dashboard"><div class="card metric"><div class="label">Equipamentos</div><div class="value" id="mTotal">0</div></div><div class="card metric"><div class="label">Disponíveis</div><div class="value" id="mAvailable">0</div></div><div class="card metric"><div class="label">Em kits</div><div class="value" id="mInKit">0</div></div><div class="card metric"><div class="label">Kits ativos</div><div class="value" id="mKits">0</div></div></div>
-<div class="card toolbar"><div class="field grow"><label>Pesquisar</label><input id="filterSearch" placeholder="Produto, código, local, série..." oninput="renderEquipmentTable()"></div><div class="field"><label>Disponibilidade</label><select id="filterStatus" onchange="renderEquipmentTable()"><option value="">Todos</option><option value="available">Disponível</option><option value="kit">Em kit</option></select></div><div class="field"><label>Categoria</label><select id="filterVariable" onchange="renderEquipmentTable()"><option value="">Todas</option><option value="Receptor">Receptor</option><option value="Coletora">Coletora</option><option value="Estação Total">Estação Total</option><option value="Laser">Laser</option><option value="Drone">Drone</option><option value="Ecobatímetro">Ecobatímetro</option><option value="Nível">Nível</option><option value="Rádio">Rádio</option><option value="Bateria">Bateria</option><option value="Lidar">Lidar</option><option value="Acessório">Acessório</option></select></div><button class="btn" onclick="clearEquipmentFilters()">LIMPAR</button><div class="equipment-print-actions" data-permission="equipment.print"><button type="button" id="equipmentPrintToggle" class="btn btn-primary" aria-haspopup="true" aria-expanded="false" aria-controls="equipmentPrintMenu" onclick="toggleEquipmentPrintMenu(event)">Impressão ▼</button><div id="equipmentPrintMenu" class="equipment-print-menu" aria-label="Etiquetas avulsas"><button type="button" onclick="closeEquipmentPrintMenu();openPrintOsModal()">Imprimir O.S.</button><button type="button" onclick="closeEquipmentPrintMenu();openPrintLocalModal()">Imprimir local</button><button type="button" title="Clique: imprimir · Ctrl+clique: abrir PDF" onclick="printConsumptionLabel(event)">Imprimir consumo</button></div></div></div>
-<div class="card table-wrap"><table class="table equipment-table"><thead><tr><th><div class="equipment-th-inner"><button type="button" class="equipment-column-sort" data-sort-field="code" aria-label="Classificar Código de A a Z" onclick="toggleEquipmentColumnSort('code')"><span>Código</span><span class="equipment-column-arrow" aria-hidden="true">▼</span></button></div></th><th><div class="equipment-th-inner"><button type="button" class="equipment-column-sort" data-sort-field="location" aria-label="Classificar Local de A a Z" onclick="toggleEquipmentColumnSort('location')"><span>Local</span><span class="equipment-column-arrow" aria-hidden="true">▼</span></button></div></th><th><div class="equipment-th-inner"><button type="button" class="equipment-column-sort" data-sort-field="product" aria-label="Classificar Produto de A a Z" onclick="toggleEquipmentColumnSort('product')"><span>Produto</span><span class="equipment-column-arrow" aria-hidden="true">▼</span></button></div></th><th><div class="equipment-th-inner"><button type="button" class="equipment-column-sort" data-sort-field="software" aria-label="Classificar Software de A a Z" onclick="toggleEquipmentColumnSort('software')"><span>Software</span><span class="equipment-column-arrow" aria-hidden="true">▼</span></button></div></th><th><div class="equipment-th-inner"><button type="button" class="equipment-column-sort" data-sort-field="series" aria-label="Classificar Série de A a Z" onclick="toggleEquipmentColumnSort('series')"><span>Série</span><span class="equipment-column-arrow" aria-hidden="true">▼</span></button></div></th><th><div class="equipment-th-inner"><button type="button" class="equipment-column-sort" data-sort-field="type" aria-label="Classificar Tipo de A a Z" onclick="toggleEquipmentColumnSort('type')"><span>Tipo</span><span class="equipment-column-arrow" aria-hidden="true">▼</span></button></div></th><th><div class="equipment-th-inner"><button type="button" class="equipment-column-sort" data-sort-field="status" aria-label="Classificar Status de A a Z" onclick="toggleEquipmentColumnSort('status')"><span>Status</span><span class="equipment-column-arrow" aria-hidden="true">▼</span></button></div></th><th><div class="equipment-th-inner"><span>Ações</span></div></th></tr></thead><tbody id="equipmentTable"></tbody></table></div>
+<div class="card toolbar"><div class="field grow"><label>Pesquisar</label><input id="filterSearch" placeholder="Produto, código, local, série..." data-ui-input="render-equipment-table:1"></div><div class="field"><label>Disponibilidade</label><select id="filterStatus" data-ui-change="render-equipment-table:2"><option value="">Todos</option><option value="available">Disponível</option><option value="kit">Em kit</option></select></div><div class="field"><label>Categoria</label><select id="filterVariable" data-ui-change="render-equipment-table:2"><option value="">Todas</option><option value="Receptor">Receptor</option><option value="Coletora">Coletora</option><option value="Estação Total">Estação Total</option><option value="Laser">Laser</option><option value="Drone">Drone</option><option value="Ecobatímetro">Ecobatímetro</option><option value="Nível">Nível</option><option value="Rádio">Rádio</option><option value="Bateria">Bateria</option><option value="Lidar">Lidar</option><option value="Acessório">Acessório</option></select></div><button class="btn" data-ui-click="clear-equipment-filters:1">LIMPAR</button><div class="equipment-print-actions" data-permission="equipment.print"><button type="button" id="equipmentPrintToggle" class="btn btn-primary" aria-haspopup="true" aria-expanded="false" aria-controls="equipmentPrintMenu" data-ui-click="toggle-equipment-print-menu:1">Impressão ▼</button><div id="equipmentPrintMenu" class="equipment-print-menu" aria-label="Etiquetas avulsas"><button type="button" data-ui-click="close-equipment-print-menu:1">Imprimir O.S.</button><button type="button" data-ui-click="close-equipment-print-menu:2">Imprimir local</button><button type="button" title="Clique: imprimir · Ctrl+clique: abrir PDF" data-ui-click="print-consumption-label:1">Imprimir consumo</button></div></div></div>
+<div class="card table-wrap"><table class="table equipment-table"><thead><tr><th><div class="equipment-th-inner"><button type="button" class="equipment-column-sort" data-sort-field="code" aria-label="Classificar Código de A a Z" data-ui-click="toggle-equipment-column-sort:1"><span>Código</span><span class="equipment-column-arrow" aria-hidden="true">▼</span></button></div></th><th><div class="equipment-th-inner"><button type="button" class="equipment-column-sort" data-sort-field="location" aria-label="Classificar Local de A a Z" data-ui-click="toggle-equipment-column-sort:2"><span>Local</span><span class="equipment-column-arrow" aria-hidden="true">▼</span></button></div></th><th><div class="equipment-th-inner"><button type="button" class="equipment-column-sort" data-sort-field="product" aria-label="Classificar Produto de A a Z" data-ui-click="toggle-equipment-column-sort:3"><span>Produto</span><span class="equipment-column-arrow" aria-hidden="true">▼</span></button></div></th><th><div class="equipment-th-inner"><button type="button" class="equipment-column-sort" data-sort-field="software" aria-label="Classificar Software de A a Z" data-ui-click="toggle-equipment-column-sort:4"><span>Software</span><span class="equipment-column-arrow" aria-hidden="true">▼</span></button></div></th><th><div class="equipment-th-inner"><button type="button" class="equipment-column-sort" data-sort-field="series" aria-label="Classificar Série de A a Z" data-ui-click="toggle-equipment-column-sort:5"><span>Série</span><span class="equipment-column-arrow" aria-hidden="true">▼</span></button></div></th><th><div class="equipment-th-inner"><button type="button" class="equipment-column-sort" data-sort-field="type" aria-label="Classificar Tipo de A a Z" data-ui-click="toggle-equipment-column-sort:6"><span>Tipo</span><span class="equipment-column-arrow" aria-hidden="true">▼</span></button></div></th><th><div class="equipment-th-inner"><button type="button" class="equipment-column-sort" data-sort-field="status" aria-label="Classificar Status de A a Z" data-ui-click="toggle-equipment-column-sort:7"><span>Status</span><span class="equipment-column-arrow" aria-hidden="true">▼</span></button></div></th><th><div class="equipment-th-inner"><span>Ações</span></div></th></tr></thead><tbody id="equipmentTable"></tbody></table></div>
 <div id="equipmentMobileList" class="equipment-mobile-list" aria-label="Equipamentos em tabela compacta"></div>
 </section>
 <section id="produtos" class="page">
-<div class="page-title"><div><h2>Produtos</h2><p>Cadastre e gerencie os produtos usados nos equipamentos.</p></div><button class="btn btn-primary" data-permission="products.create" onclick="openProductModal()">+ CADASTRAR PRODUTO</button></div>
-<div class="card toolbar"><div class="field grow"><label>Buscar produto</label><input id="productPageSearch" placeholder="Nome ou variável do produto" oninput="renderProductPage()"></div><button class="btn" onclick="clearProductPageSearch()">LIMPAR</button></div>
+<div class="page-title"><div><h2>Produtos</h2><p>Cadastre e gerencie os produtos usados nos equipamentos.</p></div><button class="btn btn-primary" data-permission="products.create" data-ui-click="open-product-modal:1">+ CADASTRAR PRODUTO</button></div>
+<div class="card toolbar"><div class="field grow"><label>Buscar produto</label><input id="productPageSearch" placeholder="Nome ou variável do produto" data-ui-input="render-product-page:1"></div><button class="btn" data-ui-click="clear-product-page-search:1">LIMPAR</button></div>
 <div class="card panel"><div class="product-manager" id="productPageManager"></div></div>
 </section>
 <section id="montar" class="page">
 <div class="page-title"><div><h2>Montar Kit</h2><p>Kits são temporários e podem ser alterados depois.</p></div></div>
-<div class="kit-builder"><div class="card panel builder-available-panel"><h3>Equipamentos disponíveis</h3><div class="toolbar builder-search-panel" style="padding:0;margin:0 0 12px;border:0;box-shadow:none"><div class="field grow"><label>Filtrar</label><input id="builderSearch" placeholder="Produto, código, local ou série" oninput="renderBuilder()"></div><div class="field builder-product-field"><label>Produto</label><select id="builderProduct" onchange="renderBuilder()"><option value="">Todos</option></select></div></div><div id="availableList" class="available-list"></div></div>
-<div class="card panel builder-selected-panel"><div class="hint">O nome do kit pode ser personalizado em Kits Ativos.</div><div style="height:14px"></div><h3>Equipamentos selecionados <span id="selectedCount" class="badge badge-blue">0</span></h3><div id="selectedList" class="selected-list"></div><div style="height:15px"></div><button class="btn btn-primary" data-permission="kits.create" style="width:100%" onclick="createKit()">CRIAR KIT</button></div></div>
+<div class="kit-builder"><div class="card panel builder-available-panel"><h3>Equipamentos disponíveis</h3><div class="toolbar builder-search-panel" data-layout="padding-0-margin-0-0-12px-border-0-box-shadow-none"><div class="field grow"><label>Filtrar</label><input id="builderSearch" placeholder="Produto, código, local ou série" data-ui-input="render-builder:1"></div><div class="field builder-product-field"><label>Produto</label><select id="builderProduct" data-ui-change="render-builder:2"><option value="">Todos</option></select></div></div><div id="availableList" class="available-list"></div></div>
+<div class="card panel builder-selected-panel"><div class="hint">O nome do kit pode ser personalizado em Kits Ativos.</div><div data-layout="height-14px"></div><h3>Equipamentos selecionados <span id="selectedCount" class="badge badge-blue">0</span></h3><div id="selectedList" class="selected-list"></div><div data-layout="height-15px"></div><button class="btn btn-primary" data-permission="kits.create" data-layout="width-100" data-ui-click="create-kit:1">CRIAR KIT</button></div></div>
 </section>
 <section id="kits" class="page">
 <div class="page-title"><div><h2>Kits Ativos</h2><p>Consulte, filtre, edite ou desmonte os kits existentes.</p></div></div>
-<div class="card toolbar kit-name-toolbar"><div class="field grow"><label>Nome / ID</label><input id="kitFilterName" placeholder="Ex.: Campo 01 ou KIT-001" oninput="renderKits()"></div></div>
+<div class="card toolbar kit-name-toolbar"><div class="field grow"><label>Nome / ID</label><input id="kitFilterName" placeholder="Ex.: Campo 01 ou KIT-001" data-ui-input="render-kits:1"></div></div>
 <div id="kitGrid" class="kit-grid"></div>
 </section>
 <section id="calculadora" class="page">
-<div class="page-title"><div><h2>Calculadora de Diárias</h2><p>Cálculo do período de locação e devolução para apoio ao faturamento.</p><span class="calc-version">Calculadora v1.6 integrada</span></div><button class="btn guest-calc-only" type="button" onclick="closeGuestCalculator()">VOLTAR AO LOGIN</button></div>
+<div class="page-title"><div><h2>Calculadora de Diárias</h2><p>Cálculo do período de locação e devolução para apoio ao faturamento.</p><span class="calc-version">Calculadora v1.6 integrada</span></div><button class="btn guest-calc-only" type="button" data-ui-click="close-guest-calculator:1">VOLTAR AO LOGIN</button></div>
 <div class="calc-shell"><div class="calc-workspace">
 <section class="card calc-form">
  <div class="calc-card-head"><div><h3 class="calc-card-title">Período da locação</h3><p class="calc-card-desc">Informe manualmente ou extraia as datas do texto do faturamento.</p></div></div>
  <div class="calc-dates">
-  <div class="calc-group"><label for="retirada">Retirada</label><div class="calc-date-row"><input type="text" id="retirada" maxlength="12" placeholder="DDMMAAAAHHMM" inputmode="numeric" onfocus="campoEntrou(this)" onblur="campoSaiu(this)"><button type="button" class="calc-calendar" onclick="abrirCalendario('retirada')" title="Selecionar data">📅</button><input type="date" id="datepicker-retirada" class="calc-datepicker" onchange="dataSelecionada('retirada')"></div></div>
-  <div class="calc-group"><label for="devolucao">Devolução</label><div class="calc-date-row"><input type="text" id="devolucao" maxlength="12" placeholder="DDMMAAAAHHMM" inputmode="numeric" onfocus="campoEntrou(this)" onblur="campoSaiu(this)"><button type="button" class="calc-calendar" onclick="abrirCalendario('devolucao')" title="Selecionar data">📅</button><input type="date" id="datepicker-devolucao" class="calc-datepicker" onchange="dataSelecionada('devolucao')"></div></div>
+  <div class="calc-group"><label for="retirada">Retirada</label><div class="calc-date-row"><input type="text" id="retirada" maxlength="12" placeholder="DDMMAAAAHHMM" inputmode="numeric" data-ui-focus="campo-entrou:1" data-ui-blur="campo-saiu:1"><button type="button" class="calc-calendar" data-ui-click="abrir-calendario:1" title="Selecionar data">📅</button><input type="date" id="datepicker-retirada" class="calc-datepicker" data-ui-change="data-selecionada:1"></div></div>
+  <div class="calc-group"><label for="devolucao">Devolução</label><div class="calc-date-row"><input type="text" id="devolucao" maxlength="12" placeholder="DDMMAAAAHHMM" inputmode="numeric" data-ui-focus="campo-entrou:1" data-ui-blur="campo-saiu:1"><button type="button" class="calc-calendar" data-ui-click="abrir-calendario:2" title="Selecionar data">📅</button><input type="date" id="datepicker-devolucao" class="calc-datepicker" data-ui-change="data-selecionada:2"></div></div>
  </div>
- <div class="calc-extract"><label for="extracaoAutomatica">Extração automática</label><textarea id="extracaoAutomatica" placeholder="REFERENTE AO PERÍODO DE dd/mm/aaaa A dd/mm/aaaa"></textarea><div class="calc-extract-actions"><span class="calc-help">Cole a observação do faturamento contendo as duas datas.</span><button type="button" class="calc-secondary" onclick="preencherAutomaticamente()">PREENCHER PERÍODO</button></div></div>
- <div class="calc-controls"><div class="calc-tolerance"><div class="calc-tolerance-info"><span class="calc-tolerance-title">Tolerância</span><span class="calc-tolerance-sub">Ativa o limite de devolução até 12:30</span></div><label class="calc-switch" title="Ligado: devolução considera tolerância até 12:30"><input type="checkbox" id="tolerancia"><span class="calc-slider"></span></label></div><div class="calc-main-actions"><button type="button" class="calc-calculate" onclick="calcularDiarias()">CALCULAR</button><button type="button" class="calc-clear" onclick="limparCalculadora()">LIMPAR</button></div></div>
+ <div class="calc-extract"><label for="extracaoAutomatica">Extração automática</label><textarea id="extracaoAutomatica" placeholder="REFERENTE AO PERÍODO DE dd/mm/aaaa A dd/mm/aaaa"></textarea><div class="calc-extract-actions"><span class="calc-help">Cole a observação do faturamento contendo as duas datas.</span><button type="button" class="calc-secondary" data-ui-click="preencher-automaticamente:1">PREENCHER PERÍODO</button></div></div>
+ <div class="calc-controls"><div class="calc-tolerance"><div class="calc-tolerance-info"><span class="calc-tolerance-title">Tolerância</span><span class="calc-tolerance-sub">Ativa o limite de devolução até 12:30</span></div><label class="calc-switch" title="Ligado: devolução considera tolerância até 12:30"><input type="checkbox" id="tolerancia"><span class="calc-slider"></span></label></div><div class="calc-main-actions"><button type="button" class="calc-calculate" data-ui-click="calcular-diarias:1">CALCULAR</button><button type="button" class="calc-clear" data-ui-click="limpar-calculadora:1">LIMPAR</button></div></div>
  <div id="mensagem" class="calc-message"></div>
 </section>
-<aside class="card calc-result-card"><div class="calc-result-top"><h3 class="calc-card-title">Resultado do cálculo</h3><p class="calc-card-desc">Quantidade de diárias para faturamento.</p></div><div class="calc-result"><span id="numeroResultado" class="calc-result-number">0</span><span id="textoResultado" class="calc-result-text">diárias</span></div><div class="calc-result-actions"><button type="button" class="calc-copy" onclick="copiarResultado()">COPIAR RESULTADO</button><div id="mensagemCopia" class="calc-copy-message"></div></div></aside>
+<aside class="card calc-result-card"><div class="calc-result-top"><h3 class="calc-card-title">Resultado do cálculo</h3><p class="calc-card-desc">Quantidade de diárias para faturamento.</p></div><div class="calc-result"><span id="numeroResultado" class="calc-result-number">0</span><span id="textoResultado" class="calc-result-text">diárias</span></div><div class="calc-result-actions"><button type="button" class="calc-copy" data-ui-click="copiar-resultado:1">COPIAR RESULTADO</button><div id="mensagemCopia" class="calc-copy-message"></div></div></aside>
 </div></div>
 </section>
 <section id="usuarios" class="page">
 <div class="page-title">
   <div><h2>Usuários</h2><p>Libere acessos, altere perfis e desative contas do Giocapo.</p></div>
-  <div class="users-title-actions"><span id="onlineUsersSummary" class="users-online-summary">0 online</span><button id="pendingApprovalsButton" class="btn" onclick="openPendingApprovals()">APROVAÇÕES PENDENTES</button><button class="btn" onclick="renderUsersPage()">ATUALIZAR</button></div>
+  <div class="users-title-actions"><span id="onlineUsersSummary" class="users-online-summary">0 online</span><button id="pendingApprovalsButton" class="btn" data-ui-click="open-pending-approvals:1">APROVAÇÕES PENDENTES</button><button class="btn" data-ui-click="render-users-page:1">ATUALIZAR</button></div>
 </div>
-<div class="users-toolbar"><div class="field"><label>Pesquisar usuários</label><input id="usersSearch" placeholder="Nome, e-mail, cargo ou status..." oninput="filterUsersPage()"></div></div>
-<div class="permission-note" style="margin-bottom:14px">
+<div class="users-toolbar"><div class="field"><label>Pesquisar usuários</label><input id="usersSearch" placeholder="Nome, e-mail, cargo ou status..." data-ui-input="filter-users-page:1"></div></div>
+<div class="permission-note" data-layout="margin-bottom-14px">
   <strong>Administrador</strong>: acesso completo e gestão de usuários. &nbsp;
   <strong>Operador</strong>: altera estoque, produtos e kits. &nbsp;
   <strong>Consulta</strong>: somente leitura, impressão, exportação e calculadora.
@@ -1326,36 +1348,36 @@ body.access-blocked #mainApp,body.access-blocked .modal-backdrop,body.access-blo
     <h2>Permissões</h2>
     <p>Configure o que cada cargo pode visualizar e executar no Giocapo.</p>
   </div>
-  <button class="btn" onclick="renderPermissionsPage()">RECARREGAR</button>
+  <button class="btn" data-ui-click="render-permissions-page:1">RECARREGAR</button>
 </div>
-<div class="permission-note" style="margin-bottom:14px">
+<div class="permission-note" data-layout="margin-bottom-14px">
   As permissões do <strong>Administrador</strong> são fixas e sempre liberadas. Alterações em <strong>Operador</strong> e <strong>Consulta</strong> passam a valer para todos os usuários daquele cargo.
 </div>
 <div id="permissionsPageContent" class="permissions-grid"></div>
 <div class="permissions-actions">
-  <button class="btn btn-primary" onclick="saveRolePermissions()">SALVAR PERMISSÕES</button>
+  <button class="btn btn-primary" data-ui-click="save-role-permissions:1">SALVAR PERMISSÕES</button>
 </div>
 </section>
 
 <section id="historico" class="page">
-<div class="page-title"><div><h2>Histórico</h2><p>Registro de alterações de equipamentos e produtos realizadas por usuários não administradores.</p></div><div class="actions"><button id="auditExport" data-permission="history.export" class="btn" type="button" onclick="exportAuditHistory()">EXPORTAR</button><button class="btn" data-permission="history.export" type="button" onclick="document.getElementById('auditLogUpload').click()">VER REGISTRO</button><input type="file" id="auditLogUpload" accept=".log" hidden onchange="importAuditLog(event)"></div></div><div id="auditArchiveNotice" class="audit-archive-notice" hidden></div>
+<div class="page-title"><div><h2>Histórico</h2><p>Registro de alterações de equipamentos e produtos realizadas por usuários não administradores.</p></div><div class="actions"><button id="auditExport" data-permission="history.export" class="btn" type="button" data-ui-click="export-audit-history:1">EXPORTAR</button><button class="btn" data-permission="history.export" type="button" data-ui-click="get-element-by-id:2">VER REGISTRO</button><input type="file" id="auditLogUpload" accept=".log" hidden data-ui-change="import-audit-log:1"></div></div><div id="auditArchiveNotice" class="audit-archive-notice" hidden></div>
 <div class="card audit-filters">
-  <div class="field grow"><label for="auditSearch">Pesquisar item ou usuário</label><input id="auditSearch" placeholder="Produto, equipamento, série, usuário..." oninput="scheduleAuditSearch()"></div>
-  <div class="field"><label for="auditEntity">Categoria</label><select id="auditEntity" onchange="loadAuditHistory(true)"><option value="">Todas</option><option value="equipment">Equipamentos</option><option value="product">Produtos</option></select></div>
-  <div class="field"><label for="auditOperation">Operação</label><select id="auditOperation" onchange="loadAuditHistory(true)"><option value="">Todas</option><option value="created">Adicionado</option><option value="updated">Editado</option><option value="duplicated">Duplicado</option><option value="deleted">Excluído</option></select></div>
-  <div class="field"><label for="auditFrom">A partir de</label><input id="auditFrom" type="date" onchange="loadAuditHistory(true)"></div>
-  <div class="field"><label for="auditTo">Até</label><input id="auditTo" type="date" onchange="loadAuditHistory(true)"></div>
-  <button class="btn" type="button" onclick="clearAuditFilters()">LIMPAR</button>
+  <div class="field grow"><label for="auditSearch">Pesquisar item ou usuário</label><input id="auditSearch" placeholder="Produto, equipamento, série, usuário..." data-ui-input="schedule-audit-search:1"></div>
+  <div class="field"><label for="auditEntity">Categoria</label><select id="auditEntity" data-ui-change="load-audit-history:1"><option value="">Todas</option><option value="equipment">Equipamentos</option><option value="product">Produtos</option></select></div>
+  <div class="field"><label for="auditOperation">Operação</label><select id="auditOperation" data-ui-change="load-audit-history:1"><option value="">Todas</option><option value="created">Adicionado</option><option value="updated">Editado</option><option value="duplicated">Duplicado</option><option value="deleted">Excluído</option></select></div>
+  <div class="field"><label for="auditFrom">A partir de</label><input id="auditFrom" type="date" data-ui-change="load-audit-history:1"></div>
+  <div class="field"><label for="auditTo">Até</label><input id="auditTo" type="date" data-ui-change="load-audit-history:1"></div>
+  <button class="btn" type="button" data-ui-click="clear-audit-filters:1">LIMPAR</button>
 </div>
 <div id="auditHistoryList" class="audit-history-list"><div class="empty">Abra a aba para consultar os registros.</div></div>
-<div class="audit-list-footer"><span id="auditHistoryCount" class="hint"></span><button id="auditHistoryMore" class="btn btn-primary" type="button" hidden onclick="loadAuditHistory(false)">CARREGAR MAIS</button></div>
+<div class="audit-list-footer"><span id="auditHistoryCount" class="hint"></span><button id="auditHistoryMore" class="btn btn-primary" type="button" hidden data-ui-click="load-audit-history:2">CARREGAR MAIS</button></div>
 <div class="hint audit-info" id="auditHistoryHint">O registro é feito no Supabase após o salvamento bem-sucedido. Alterações de administradores não são incluídas. A consulta mostra somente os registros dos últimos 30 dias.</div>
 </section>
 
 <section id="conta" class="page">
 <div class="page-title">
   <div><h2>Minha conta</h2><p>Consulte seus dados e gerencie sua senha e nome de exibição.</p></div>
-  <button class="btn" type="button" onclick="closeAccountPage()">VOLTAR</button>
+  <button class="btn" type="button" data-ui-click="close-account-page:1">VOLTAR</button>
 </div>
 <div class="account-grid">
   <div class="card account-card">
@@ -1366,23 +1388,23 @@ body.access-blocked #mainApp,body.access-blocked .modal-backdrop,body.access-blo
       <dt>Cargo</dt><dd id="accountRole">-</dd>
       <dt>Conta criada em</dt><dd id="accountCreatedAt">-</dd>
     </dl>
-    <div class="actions" style="margin-top:20px"><button class="btn btn-danger" type="button" onclick="logoutUser()">SAIR</button></div>
+    <div class="actions" data-layout="margin-top-20px"><button class="btn btn-danger" type="button" data-ui-click="logout-user:1">SAIR</button></div>
   </div>
   <div class="card account-card">
     <h3>Alterar nome de exibição</h3>
-    <div class="field"><label for="accountRequestedName">Novo nome</label><div class="account-name-change"><input id="accountRequestedName" minlength="3" maxlength="40" placeholder="EX.: João Silva" oninput="sanitizeProfileDisplayNameInput(this)"><button id="accountNameRequestButton" class="btn btn-primary" type="button" onclick="requestDisplayNameChange()">PEDIR APROVAÇÃO</button></div><div class="hint">Use apenas letras e espaços. A alteração precisa ser aprovada por um administrador.</div></div>
+    <div class="field"><label for="accountRequestedName">Novo nome</label><div class="account-name-change"><input id="accountRequestedName" minlength="3" maxlength="40" placeholder="EX.: João Silva" data-ui-input="sanitize-profile-display-name-input:1"><button id="accountNameRequestButton" class="btn btn-primary" type="button" data-ui-click="request-display-name-change:1">PEDIR APROVAÇÃO</button></div><div class="hint">Use apenas letras e espaços. A alteração precisa ser aprovada por um administrador.</div></div>
   </div>
   <div class="card account-card">
     <h3>Segurança</h3>
-    <p class="hint" style="margin-top:0">A troca de senha exige a confirmação da senha atual.</p>
-    <button class="btn btn-primary" type="button" onclick="openChangePasswordModal()">TROCAR SENHA</button>
+    <p class="hint" data-layout="margin-top-0">A troca de senha exige a confirmação da senha atual.</p>
+    <button class="btn btn-primary" type="button" data-ui-click="open-change-password-modal:1">TROCAR SENHA</button>
   </div>
 </div>
 </section>
 <section id="dados" class="page">
 <div class="page-title"><div><h2>Dados</h2><p>Indicadores gerais, gráficos e ferramentas de segurança dos dados locais.</p></div></div>
 <div class="charts"><div class="card chart-card"><h3>Equipamentos</h3><div class="chart-content"><div id="equipmentPie" class="pie"></div><div id="equipmentLegend" class="legend"></div></div></div><div class="card chart-card"><h3>Kits ativos</h3><div class="chart-content"><div id="kitPie" class="pie"></div><div id="kitLegend" class="legend"></div></div></div></div>
-<div class="card panel" style="margin-top:16px"><h3>Backup e dados locais</h3><p class="hint">Os dados ficam armazenados no navegador. O backup JSON permite levar os cadastros para outro navegador ou computador.</p><div class="actions" style="margin-top:13px"><button class="btn btn-primary" data-permission="data.export" onclick="exportData()">EXPORTAR JSON</button><button class="btn" data-permission="data.import" onclick="document.getElementById('importFile').click()">IMPORTAR JSON</button><button class="btn btn-danger" data-permission="data.clear" onclick="clearAllData()">APAGAR TODOS OS DADOS</button></div></div>
+<div class="card panel" data-layout="margin-top-16px"><h3>Backup e dados locais</h3><p class="hint">Os dados ficam armazenados no navegador. O backup JSON permite levar os cadastros para outro navegador ou computador.</p><div class="actions" data-layout="margin-top-13px"><button class="btn btn-primary" data-permission="data.export" data-ui-click="export-data:1">EXPORTAR JSON</button><button class="btn" data-permission="data.import" data-ui-click="get-element-by-id:3">IMPORTAR JSON</button><button class="btn btn-danger" data-permission="data.clear" data-ui-click="clear-all-data:1">APAGAR TODOS OS DADOS</button></div></div>
 </section>
 </main>
 <footer class="site-footer">
@@ -1390,35 +1412,35 @@ body.access-blocked #mainApp,body.access-blocked .modal-backdrop,body.access-blo
 </footer>
 </div>
 
-<div id="equipmentModal" class="modal-backdrop"><div class="modal"><div class="modal-head"><h3 id="equipmentModalTitle">Cadastrar equipamento</h3><button class="close" onclick="closeModal('equipmentModal')">×</button></div><div class="modal-body"><form id="equipmentForm" onsubmit="saveEquipment(event)"><input type="hidden" id="equipmentId"><div class="form-grid"><div class="field"><label>Código</label><input id="eqCodeInput" autocomplete="off" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="Ex.: 7797, 0217..." required><input type="hidden" id="eqCode"><div class="hint">Digite os 4 dígitos do código.</div></div><div class="field"><label>Local</label><input id="eqLocation" required></div><div class="field full"><label>Produto</label><div class="product-combobox"><input id="eqProductInput" autocomplete="off" placeholder="Selecione ou digite o produto..." onclick="openProductDropdown()" onkeydown="handleProductInputKeydown(event)" oninput="handleProductInputChange()" onfocus="openProductDropdown()" required><input type="hidden" id="eqProduct"><div id="productDropdown" class="product-dropdown"></div></div><div class="hint">Digite para localizar um produto e selecione uma opção da lista.</div><div class="actions" style="margin-top:7px"><button type="button" class="btn btn-small" onclick="openProductModal()">+ CADASTRAR NOVO PRODUTO</button><button type="button" class="btn btn-small" onclick="openProductManager()">GERENCIAR PRODUTOS</button></div></div><div class="field" id="typeField" style="display:none"><label>Tipo</label><select id="eqType"><option value="">Selecione</option><option>TX/RX</option><option>RX</option><option>RX*</option></select></div><div class="field" id="hceField" style="display:none"><label>Plataforma da Coletora</label><div class="checkboxes"><label class="check"><input id="eqLandstar" type="checkbox"> Landstar</label><label class="check"><input id="eqSmartGO" type="checkbox"> SmartGO</label></div><div class="hint">É possível marcar Landstar e SmartGO simultaneamente.</div></div><div class="field" id="seriesField"><label>Série</label><input id="eqSeries" required></div></div></form></div><div class="modal-footer"><button class="btn" onclick="closeModal('equipmentModal')">CANCELAR</button><button id="equipmentSubmitButton" class="btn btn-primary" onclick="document.getElementById('equipmentForm').requestSubmit()">SALVAR</button></div></div></div>
+<div id="equipmentModal" class="modal-backdrop"><div class="modal"><div class="modal-head"><h3 id="equipmentModalTitle">Cadastrar equipamento</h3><button class="close" data-ui-click="close-modal:2">×</button></div><div class="modal-body"><form id="equipmentForm" data-ui-submit="save-equipment:1"><input type="hidden" id="equipmentId"><div class="form-grid"><div class="field"><label>Código</label><input id="eqCodeInput" autocomplete="off" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="Ex.: 7797, 0217..." required><input type="hidden" id="eqCode"><div class="hint">Digite os 4 dígitos do código.</div></div><div class="field"><label>Local</label><input id="eqLocation" required></div><div class="field full"><label>Produto</label><div class="product-combobox"><input id="eqProductInput" autocomplete="off" placeholder="Selecione ou digite o produto..." data-ui-click="open-product-dropdown:1" data-ui-keydown="handle-product-input-keydown:1" data-ui-input="handle-product-input-change:1" data-ui-focus="open-product-dropdown:2" required><input type="hidden" id="eqProduct"><div id="productDropdown" class="product-dropdown"></div></div><div class="hint">Digite para localizar um produto e selecione uma opção da lista.</div><div class="actions" data-layout="margin-top-7px"><button type="button" class="btn btn-small" data-ui-click="open-product-modal:1">+ CADASTRAR NOVO PRODUTO</button><button type="button" class="btn btn-small" data-ui-click="open-product-manager:1">GERENCIAR PRODUTOS</button></div></div><div class="field" id="typeField" data-layout="display-none"><label>Tipo</label><select id="eqType"><option value="">Selecione</option><option>TX/RX</option><option>RX</option><option>RX*</option></select></div><div class="field" id="hceField" data-layout="display-none"><label>Plataforma da Coletora</label><div class="checkboxes"><label class="check"><input id="eqLandstar" type="checkbox"> Landstar</label><label class="check"><input id="eqSmartGO" type="checkbox"> SmartGO</label></div><div class="hint">É possível marcar Landstar e SmartGO simultaneamente.</div></div><div class="field" id="seriesField"><label>Série</label><input id="eqSeries" required></div></div></form></div><div class="modal-footer"><button class="btn" data-ui-click="close-modal:2">CANCELAR</button><button id="equipmentSubmitButton" class="btn btn-primary" data-ui-click="get-element-by-id:4">SALVAR</button></div></div></div>
 
-<div id="codeModal" class="modal-backdrop"><div class="modal"><div class="modal-head"><h3 id="codeModalTitle">Cadastrar código</h3><button class="close" onclick="closeModal('codeModal')">×</button></div><div class="modal-body"><form id="codeForm" onsubmit="saveCode(event)"><input type="hidden" id="codeId"><div class="form-grid"><div class="field"><label>Código</label><input id="codeValue" required placeholder="Ex.: 7796"></div><div class="field"><label>EAN-13</label><input id="codeEanPreview" disabled placeholder="Gerado automaticamente"></div></div><p class="hint">O EAN-13 é gerado automaticamente a partir do código usando o prefixo interno 12345678.</p></form></div><div class="modal-footer"><button class="btn" onclick="closeModal('codeModal')">CANCELAR</button><button class="btn btn-primary" onclick="document.getElementById('codeForm').requestSubmit()">SALVAR CÓDIGO</button></div></div></div>
+<div id="codeModal" class="modal-backdrop"><div class="modal"><div class="modal-head"><h3 id="codeModalTitle">Cadastrar código</h3><button class="close" data-ui-click="close-modal:3">×</button></div><div class="modal-body"><form id="codeForm" data-ui-submit="save-code:1"><input type="hidden" id="codeId"><div class="form-grid"><div class="field"><label>Código</label><input id="codeValue" required placeholder="Ex.: 7796"></div><div class="field"><label>EAN-13</label><input id="codeEanPreview" disabled placeholder="Gerado automaticamente"></div></div><p class="hint">O EAN-13 é gerado automaticamente a partir do código usando o prefixo interno 12345678.</p></form></div><div class="modal-footer"><button class="btn" data-ui-click="close-modal:3">CANCELAR</button><button class="btn btn-primary" data-ui-click="get-element-by-id:5">SALVAR CÓDIGO</button></div></div></div>
 
-<div id="codeManagerModal" class="modal-backdrop"><div class="modal wide"><div class="modal-head"><h3>Gerenciar códigos</h3><button class="close" onclick="closeModal('codeManagerModal')">×</button></div><div class="modal-body"><div id="codeManager"></div></div><div class="modal-footer"><button class="btn" onclick="closeModal('codeManagerModal')">FECHAR</button></div></div></div>
+<div id="codeManagerModal" class="modal-backdrop"><div class="modal wide"><div class="modal-head"><h3>Gerenciar códigos</h3><button class="close" data-ui-click="close-modal:4">×</button></div><div class="modal-body"><div id="codeManager"></div></div><div class="modal-footer"><button class="btn" data-ui-click="close-modal:4">FECHAR</button></div></div></div>
 
-<div id="productModal" class="modal-backdrop"><div class="modal"><div class="modal-head"><h3 id="productModalTitle">Cadastrar produto</h3><button class="close" onclick="closeModal('productModal')">×</button></div><div class="modal-body"><form id="productForm" onsubmit="saveProduct(event)"><input type="hidden" id="productId"><div class="field"><label>Nome do produto</label><input id="productName" required placeholder="Ex.: Adap. P/Base Niv."><div class="hint">Nome de exibição nas etiquetas.</div></div><div style="height:12px"></div><div class="field"><label>Nome de exibição <span style="font-weight:400">(opcional)</span></label><input id="productDisplayName" placeholder="Ex.: Adaptador para base nivelante com prumo óptico"><div class="hint">Quando preenchido, este será o nome exibido no site.</div></div><div style="height:15px"></div><div class="field"><label>Variáveis do produto</label><div class="checkboxes"><label class="check"><input id="varReceiver" class="product-category" type="checkbox" onchange="selectSingleProductCategory(this)"> Receptor</label><label class="check"><input id="varCollector" class="product-category" type="checkbox" onchange="selectSingleProductCategory(this)"> Coletora</label><label class="check"><input id="varTotalStation" class="product-category" type="checkbox" onchange="selectSingleProductCategory(this)"> Estação Total</label><label class="check"><input id="varLaser" class="product-category" type="checkbox" onchange="selectSingleProductCategory(this)"> Laser</label><label class="check"><input id="varDrone" class="product-category" type="checkbox" onchange="selectSingleProductCategory(this)"> Drone</label><label class="check"><input id="varEcho" class="product-category" type="checkbox" onchange="selectSingleProductCategory(this)"> Ecobatímetro</label><label class="check"><input id="varLevel" class="product-category" type="checkbox" onchange="selectSingleProductCategory(this)"> Nível</label><label class="check"><input id="varRadio" class="product-category" type="checkbox" onchange="selectSingleProductCategory(this)"> Rádio</label><label class="check"><input id="varBattery" class="product-category" type="checkbox" onchange="selectSingleProductCategory(this)"> Bateria</label><label class="check"><input id="varLidar" class="product-category" type="checkbox" onchange="selectSingleProductCategory(this)"> Lidar</label><label class="check"><input id="varAccessory" class="product-category" type="checkbox" onchange="selectSingleProductCategory(this)"> Acessório</label></div></div><p class="hint">Selecione apenas uma categoria por produto.</p></form></div><div class="modal-footer"><button class="btn" onclick="closeModal('productModal')">CANCELAR</button><button class="btn btn-primary" onclick="document.getElementById('productForm').requestSubmit()">SALVAR PRODUTO</button></div></div></div>
+<div id="productModal" class="modal-backdrop"><div class="modal"><div class="modal-head"><h3 id="productModalTitle">Cadastrar produto</h3><button class="close" data-ui-click="close-modal:5">×</button></div><div class="modal-body"><form id="productForm" data-ui-submit="save-product:1"><input type="hidden" id="productId"><div class="field"><label>Nome do produto</label><input id="productName" required placeholder="Ex.: Adap. P/Base Niv."><div class="hint">Nome de exibição nas etiquetas.</div></div><div data-layout="height-12px"></div><div class="field"><label>Nome de exibição <span data-layout="font-weight-400">(opcional)</span></label><input id="productDisplayName" placeholder="Ex.: Adaptador para base nivelante com prumo óptico"><div class="hint">Quando preenchido, este será o nome exibido no site.</div></div><div data-layout="height-15px"></div><div class="field"><label>Variáveis do produto</label><div class="checkboxes"><label class="check"><input id="varReceiver" class="product-category" type="checkbox" data-ui-change="select-single-product-category:1"> Receptor</label><label class="check"><input id="varCollector" class="product-category" type="checkbox" data-ui-change="select-single-product-category:1"> Coletora</label><label class="check"><input id="varTotalStation" class="product-category" type="checkbox" data-ui-change="select-single-product-category:1"> Estação Total</label><label class="check"><input id="varLaser" class="product-category" type="checkbox" data-ui-change="select-single-product-category:1"> Laser</label><label class="check"><input id="varDrone" class="product-category" type="checkbox" data-ui-change="select-single-product-category:1"> Drone</label><label class="check"><input id="varEcho" class="product-category" type="checkbox" data-ui-change="select-single-product-category:1"> Ecobatímetro</label><label class="check"><input id="varLevel" class="product-category" type="checkbox" data-ui-change="select-single-product-category:1"> Nível</label><label class="check"><input id="varRadio" class="product-category" type="checkbox" data-ui-change="select-single-product-category:1"> Rádio</label><label class="check"><input id="varBattery" class="product-category" type="checkbox" data-ui-change="select-single-product-category:1"> Bateria</label><label class="check"><input id="varLidar" class="product-category" type="checkbox" data-ui-change="select-single-product-category:1"> Lidar</label><label class="check"><input id="varAccessory" class="product-category" type="checkbox" data-ui-change="select-single-product-category:1"> Acessório</label></div></div><p class="hint">Selecione apenas uma categoria por produto.</p></form></div><div class="modal-footer"><button class="btn" data-ui-click="close-modal:5">CANCELAR</button><button class="btn btn-primary" data-ui-click="get-element-by-id:6">SALVAR PRODUTO</button></div></div></div>
 
-<div id="productManagerModal" class="modal-backdrop"><div class="modal"><div class="modal-head"><h3>Gerenciar produtos</h3><button class="close" onclick="closeModal('productManagerModal')">×</button></div><div class="modal-body"><div class="field product-manager-search"><label for="productManagerSearch">Buscar produto</label><input id="productManagerSearch" type="search" placeholder="Nome ou variável do produto" oninput="renderProductManager()" autocomplete="off"></div><div class="product-manager" id="productManager"></div></div></div></div>
+<div id="productManagerModal" class="modal-backdrop"><div class="modal"><div class="modal-head"><h3>Gerenciar produtos</h3><button class="close" data-ui-click="close-modal:6">×</button></div><div class="modal-body"><div class="field product-manager-search"><label for="productManagerSearch">Buscar produto</label><input id="productManagerSearch" type="search" placeholder="Nome ou variável do produto" data-ui-input="render-product-manager:1" autocomplete="off"></div><div class="product-manager" id="productManager"></div></div></div></div>
 
-<div id="kitEditModal" class="modal-backdrop"><div class="modal wide"><div class="modal-head"><h3 id="kitEditTitle">Editar kit</h3><button class="close" onclick="closeModal('kitEditModal')">×</button></div><div class="modal-body"><div class="form-grid"><div class="field full"><label>Nome do kit</label><input id="editKitName"></div><div class="field full edit-kit-add-field"><select id="editKitAdd" hidden aria-hidden="true" tabindex="-1"><option value="">Selecione um equipamento...</option></select><button type="button" class="btn btn-primary edit-kit-add-mobile-button" onclick="openEditKitPicker()">Adicionar equipamento disponível</button></div></div><div style="height:15px"></div><h3>Equipamentos do kit</h3><div id="editKitList" class="selected-list"></div></div><div class="modal-footer"><button class="btn" onclick="closeModal('kitEditModal')">CANCELAR</button><button class="btn btn-primary" onclick="saveKitEdit()">SALVAR ALTERAÇÕES</button></div></div></div>
-
-
-<div id="editKitPickerModal" class="modal-backdrop"><div class="modal wide"><div class="modal-head"><h3>Editar Kit</h3><button class="close" type="button" aria-label="Fechar seleção de equipamentos" onclick="closeModal('editKitPickerModal')">×</button></div><div class="modal-body"><div class="edit-kit-picker-stack"><div class="card panel edit-kit-picker-search"><div class="field"><label>Pesquisar equipamentos</label><input id="editKitPickerSearch" placeholder="Produto, código, local ou série" oninput="renderEditKitPicker()" autocomplete="off"></div></div><div class="card panel edit-kit-picker-selected"><h3>Equipamentos selecionados <span id="editKitPickerCount" class="badge badge-blue">0</span></h3><div id="editKitPickerSelected" class="selected-list"></div></div><div class="card panel edit-kit-picker-available"><h3>Equipamentos disponíveis</h3><div id="editKitPickerAvailable" class="available-list"></div></div></div></div></div></div>
-
-<div id="printLocalModal" class="modal-backdrop"><div class="modal"><div class="modal-head"><h3>Imprimir local</h3><button class="close" onclick="closeModal('printLocalModal')">×</button></div><div class="modal-body"><form id="printLocalForm" onsubmit="printLocalLabel(event)"><div class="field"><label>Local</label><input id="printLocalValue" maxlength="16" autocomplete="off" required placeholder="Ex.: 1501, 1503..."><div class="hint">Insira o código do local imobilizado ou de terceiros acima.</div></div></form></div><div class="modal-footer"><button class="btn" onclick="closeModal('printLocalModal')">CANCELAR</button><button class="btn btn-primary" onclick="submitPrintForm('printLocalForm',event)" title="Clique: imprimir · Ctrl+clique: abrir PDF">IMPRIMIR</button></div></div></div>
-
-<div id="printOsModal" class="modal-backdrop"><div class="modal"><div class="modal-head"><h3>Imprimir O.S.</h3><button class="close" onclick="closeModal('printOsModal')">×</button></div><div class="modal-body"><form id="printOsForm" onsubmit="printOsLabel(event)"><div class="field"><label>Ordem de serviço</label><input id="printOsValue" maxlength="16" inputmode="numeric" autocomplete="off" required placeholder="EX.: 50670, 51067..."><div class="hint">Insira o número da ordem de serviço acima.</div></div></form></div><div class="modal-footer"><button class="btn" onclick="closeModal('printOsModal')">CANCELAR</button><button class="btn btn-primary" onclick="submitPrintForm('printOsForm',event)" title="Clique: imprimir · Ctrl+clique: abrir PDF">IMPRIMIR</button></div></div></div>
-
-<div id="printLabelModal" class="modal-backdrop"><div class="modal wide"><div class="modal-head"><h3 id="printLabelTitle">Imprimir identificação</h3><button class="close" onclick="closeModal('printLabelModal')">×</button></div><div class="modal-body"><p class="hint" style="margin-top:0">Selecione o equipamento que será destacado na etiqueta. A identificação completa do kit ficará na etiqueta esquerda.</p><div id="printLabelEquipmentList" class="selected-list"></div></div><div class="modal-footer"><button class="btn btn-primary" onclick="printCompleteKitFromModal(event)" title="Clique: imprimir · Ctrl+clique: abrir PDF">IMPRIMIR KIT COMPLETO</button><button class="btn" onclick="closeModal('printLabelModal')">FECHAR</button></div></div></div>
+<div id="kitEditModal" class="modal-backdrop"><div class="modal wide"><div class="modal-head"><h3 id="kitEditTitle">Editar kit</h3><button class="close" data-ui-click="close-modal:7">×</button></div><div class="modal-body"><div class="form-grid"><div class="field full"><label>Nome do kit</label><input id="editKitName"></div><div class="field full edit-kit-add-field"><select id="editKitAdd" hidden aria-hidden="true" tabindex="-1"><option value="">Selecione um equipamento...</option></select><button type="button" class="btn btn-primary edit-kit-add-mobile-button" data-ui-click="open-edit-kit-picker:1">Adicionar equipamento disponível</button></div></div><div data-layout="height-15px"></div><h3>Equipamentos do kit</h3><div id="editKitList" class="selected-list"></div></div><div class="modal-footer"><button class="btn" data-ui-click="close-modal:7">CANCELAR</button><button class="btn btn-primary" data-ui-click="save-kit-edit:1">SALVAR ALTERAÇÕES</button></div></div></div>
 
 
-<div id="changePasswordModal" class="modal-backdrop"><div class="modal"><div class="modal-head"><h3>Trocar senha</h3><button class="close" onclick="closeModal('changePasswordModal')">×</button></div><div class="modal-body"><form id="changePasswordForm" onsubmit="changeOwnPassword(event)"><div class="form-grid"><div class="field full"><label>Senha atual</label><div class="auth-input-wrap"><input id="currentPasswordValue" class="auth-password-input" type="password" autocomplete="current-password" required><button class="auth-eye" type="button" onclick="togglePasswordVisibility('currentPasswordValue',this)" aria-label="Mostrar ou ocultar senha">◉</button></div></div><div class="field full"><label>Nova senha</label><div class="auth-input-wrap"><input id="newPasswordValue" class="auth-password-input" type="password" autocomplete="new-password" minlength="8" required oninput="updatePasswordStrength('newPasswordValue','changePasswordStrength')"><button class="auth-eye" type="button" onclick="togglePasswordVisibility('newPasswordValue',this)" aria-label="Mostrar ou ocultar senha">◉</button></div><div id="changePasswordStrength" class="password-strength" data-level="0"><div class="password-strength-track"><div class="password-strength-fill"></div></div><div class="password-strength-label">Use 8+ caracteres, maiúscula, minúscula e número.</div></div></div><div class="field full"><label>Confirmar nova senha</label><div class="auth-input-wrap"><input id="confirmNewPasswordValue" class="auth-password-input" type="password" autocomplete="new-password" minlength="8" required><button class="auth-eye" type="button" onclick="togglePasswordVisibility('confirmNewPasswordValue',this)" aria-label="Mostrar ou ocultar senha">◉</button></div></div></div></form><div id="changePasswordMessage" class="auth-message"></div></div><div class="modal-footer"><button class="btn" onclick="closeModal('changePasswordModal')">CANCELAR</button><button id="changePasswordButton" class="btn btn-primary" onclick="document.getElementById('changePasswordForm').requestSubmit()">ALTERAR SENHA</button></div></div></div>
+<div id="editKitPickerModal" class="modal-backdrop"><div class="modal wide"><div class="modal-head"><h3>Editar Kit</h3><button class="close" type="button" aria-label="Fechar seleção de equipamentos" data-ui-click="close-modal:8">×</button></div><div class="modal-body"><div class="edit-kit-picker-stack"><div class="card panel edit-kit-picker-search"><div class="field"><label>Pesquisar equipamentos</label><input id="editKitPickerSearch" placeholder="Produto, código, local ou série" data-ui-input="render-edit-kit-picker:1" autocomplete="off"></div></div><div class="card panel edit-kit-picker-selected"><h3>Equipamentos selecionados <span id="editKitPickerCount" class="badge badge-blue">0</span></h3><div id="editKitPickerSelected" class="selected-list"></div></div><div class="card panel edit-kit-picker-available"><h3>Equipamentos disponíveis</h3><div id="editKitPickerAvailable" class="available-list"></div></div></div></div></div></div>
 
-<div id="pendingApprovalsModal" class="modal-backdrop"><div class="modal wide"><div class="modal-head"><h3>Aprovações pendentes</h3><button class="close" onclick="closeModal('pendingApprovalsModal')">×</button></div><div class="modal-body"><div class="approval-tabs"><button class="btn active" data-approval-tab="all" onclick="setApprovalTab('all',this)">TODOS</button><button class="btn" data-approval-tab="activation" onclick="setApprovalTab('activation',this)">NOVOS USUÁRIOS</button><button class="btn" data-approval-tab="display_name" onclick="setApprovalTab('display_name',this)">ALTERAÇÃO DE NOME</button></div><div id="pendingApprovalsList" class="approval-list"></div></div><div class="modal-footer"><button class="btn" onclick="closeModal('pendingApprovalsModal')">FECHAR</button></div></div></div>
-<div id="userPermissionsModal" class="modal-backdrop"><div class="modal wide"><div class="modal-head"><h3>Permissões personalizadas</h3><button class="close" type="button" onclick="cancelUserPermissionsEditor()" aria-label="Cancelar alterações">×</button></div><div class="modal-body"><p class="user-permission-description" id="userPermissionDescription"></p><div id="userPermissionEditor" class="user-permission-editor"></div><p class="permission-fixed-note">Permissões administrativas podem ser delegadas individualmente; o administrador mantém a proteção de sua própria conta.</p></div><div class="modal-footer"><button class="btn" type="button" onclick="cancelUserPermissionsEditor()">CANCELAR</button><button class="btn btn-primary" type="button" id="saveUserPermissionsButton" onclick="saveUserCustomPermissions()">SALVAR PERMISSÕES</button></div></div></div>
-<div id="deleteUserConfirmModal" class="modal-backdrop"><div class="modal"><div class="modal-head"><h3>Excluir usuário permanentemente</h3><button class="close" type="button" onclick="closeModal('deleteUserConfirmModal')" aria-label="Cancelar exclusão">×</button></div><div class="modal-body"><p><strong>Atenção:</strong> esta operação é irreversível. A conta será excluída do <strong>Supabase Auth</strong> e do cadastro de usuários do ERP.</p><p>Usuário: <span id="deleteUserConfirmName"></span><br>E-mail: <span id="deleteUserConfirmEmail"></span></p><p>As alterações administrativas permanecerão registradas, mas referências de aprovação e atualização poderão ficar sem o ID do responsável.</p><div class="field"><label for="deleteUserConfirmInput">Digite <strong>EXCLUIR</strong> para confirmar (maiúsculas ou minúsculas)</label><input type="text" id="deleteUserConfirmInput" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="EXCLUIR" oninput="updateDeleteUserConfirmation()"></div></div><div class="modal-footer"><button class="btn" type="button" onclick="closeModal('deleteUserConfirmModal')">CANCELAR</button><button class="btn btn-danger" type="button" id="deleteUserConfirmButton" disabled onclick="executeUserDeletion()">EXCLUIR PERMANENTEMENTE</button></div></div></div>
-<div id="confirmModal" class="modal-backdrop"><div class="modal"><div class="modal-head"><h3>Confirmar ação</h3><button class="close" onclick="closeModal('confirmModal')">×</button></div><div class="modal-body"><p id="confirmText"></p></div><div class="modal-footer"><button class="btn" onclick="closeModal('confirmModal')">CANCELAR</button><button id="confirmAction" class="btn btn-danger">CONFIRMAR</button></div></div></div>
-<div id="modalHora" class="calc-time-modal"><div class="calc-time-dialog"><h3>Informe a hora</h3><div class="calc-time-body"><input type="text" id="horaManual" maxlength="4" inputmode="numeric" placeholder="HHMM" oninput="atualizarPreviewHora()" onkeydown="if(event.key==='Enter') confirmarHora()"><div class="calc-time-preview" id="previewHora">--:--</div><div class="calc-time-actions"><button type="button" class="btn" onclick="cancelarHora()">CANCELAR</button><button type="button" class="btn btn-primary" onclick="confirmarHora()">CONFIRMAR</button></div></div></div></div>
+<div id="printLocalModal" class="modal-backdrop"><div class="modal"><div class="modal-head"><h3>Imprimir local</h3><button class="close" data-ui-click="close-modal:9">×</button></div><div class="modal-body"><form id="printLocalForm" data-ui-submit="print-local-label:1"><div class="field"><label>Local</label><input id="printLocalValue" maxlength="16" autocomplete="off" required placeholder="Ex.: 1501, 1503..."><div class="hint">Insira o código do local imobilizado ou de terceiros acima.</div></div></form></div><div class="modal-footer"><button class="btn" data-ui-click="close-modal:9">CANCELAR</button><button class="btn btn-primary" data-ui-click="submit-print-form:1" title="Clique: imprimir · Ctrl+clique: abrir PDF">IMPRIMIR</button></div></div></div>
+
+<div id="printOsModal" class="modal-backdrop"><div class="modal"><div class="modal-head"><h3>Imprimir O.S.</h3><button class="close" data-ui-click="close-modal:10">×</button></div><div class="modal-body"><form id="printOsForm" data-ui-submit="print-os-label:1"><div class="field"><label>Ordem de serviço</label><input id="printOsValue" maxlength="16" inputmode="numeric" autocomplete="off" required placeholder="EX.: 50670, 51067..."><div class="hint">Insira o número da ordem de serviço acima.</div></div></form></div><div class="modal-footer"><button class="btn" data-ui-click="close-modal:10">CANCELAR</button><button class="btn btn-primary" data-ui-click="submit-print-form:2" title="Clique: imprimir · Ctrl+clique: abrir PDF">IMPRIMIR</button></div></div></div>
+
+<div id="printLabelModal" class="modal-backdrop"><div class="modal wide"><div class="modal-head"><h3 id="printLabelTitle">Imprimir identificação</h3><button class="close" data-ui-click="close-modal:11">×</button></div><div class="modal-body"><p class="hint" data-layout="margin-top-0">Selecione o equipamento que será destacado na etiqueta. A identificação completa do kit ficará na etiqueta esquerda.</p><div id="printLabelEquipmentList" class="selected-list"></div></div><div class="modal-footer"><button class="btn btn-primary" data-ui-click="print-complete-kit-from-modal:1" title="Clique: imprimir · Ctrl+clique: abrir PDF">IMPRIMIR KIT COMPLETO</button><button class="btn" data-ui-click="close-modal:11">FECHAR</button></div></div></div>
+
+
+<div id="changePasswordModal" class="modal-backdrop"><div class="modal"><div class="modal-head"><h3>Trocar senha</h3><button class="close" data-ui-click="close-modal:12">×</button></div><div class="modal-body"><form id="changePasswordForm" data-ui-submit="change-own-password:1"><div class="form-grid"><div class="field full"><label>Senha atual</label><div class="auth-input-wrap"><input id="currentPasswordValue" class="auth-password-input" type="password" autocomplete="current-password" required><button class="auth-eye" type="button" data-ui-click="toggle-password-visibility:6" aria-label="Mostrar ou ocultar senha">◉</button></div></div><div class="field full"><label>Nova senha</label><div class="auth-input-wrap"><input id="newPasswordValue" class="auth-password-input" type="password" autocomplete="new-password" minlength="8" required data-ui-input="update-password-strength:3"><button class="auth-eye" type="button" data-ui-click="toggle-password-visibility:7" aria-label="Mostrar ou ocultar senha">◉</button></div><div id="changePasswordStrength" class="password-strength" data-level="0"><div class="password-strength-track"><div class="password-strength-fill"></div></div><div class="password-strength-label">Use 8+ caracteres, maiúscula, minúscula e número.</div></div></div><div class="field full"><label>Confirmar nova senha</label><div class="auth-input-wrap"><input id="confirmNewPasswordValue" class="auth-password-input" type="password" autocomplete="new-password" minlength="8" required><button class="auth-eye" type="button" data-ui-click="toggle-password-visibility:8" aria-label="Mostrar ou ocultar senha">◉</button></div></div></div></form><div id="changePasswordMessage" class="auth-message"></div></div><div class="modal-footer"><button class="btn" data-ui-click="close-modal:12">CANCELAR</button><button id="changePasswordButton" class="btn btn-primary" data-ui-click="get-element-by-id:7">ALTERAR SENHA</button></div></div></div>
+
+<div id="pendingApprovalsModal" class="modal-backdrop"><div class="modal wide"><div class="modal-head"><h3>Aprovações pendentes</h3><button class="close" data-ui-click="close-modal:13">×</button></div><div class="modal-body"><div class="approval-tabs"><button class="btn active" data-approval-tab="all" data-ui-click="set-approval-tab:1">TODOS</button><button class="btn" data-approval-tab="activation" data-ui-click="set-approval-tab:2">NOVOS USUÁRIOS</button><button class="btn" data-approval-tab="display_name" data-ui-click="set-approval-tab:3">ALTERAÇÃO DE NOME</button></div><div id="pendingApprovalsList" class="approval-list"></div></div><div class="modal-footer"><button class="btn" data-ui-click="close-modal:13">FECHAR</button></div></div></div>
+<div id="userPermissionsModal" class="modal-backdrop"><div class="modal wide"><div class="modal-head"><h3>Permissões personalizadas</h3><button class="close" type="button" data-ui-click="cancel-user-permissions-editor:1" aria-label="Cancelar alterações">×</button></div><div class="modal-body"><p class="user-permission-description" id="userPermissionDescription"></p><div id="userPermissionEditor" class="user-permission-editor"></div><p class="permission-fixed-note">Permissões administrativas podem ser delegadas individualmente; o administrador mantém a proteção de sua própria conta.</p></div><div class="modal-footer"><button class="btn" type="button" data-ui-click="cancel-user-permissions-editor:1">CANCELAR</button><button class="btn btn-primary" type="button" id="saveUserPermissionsButton" data-ui-click="save-user-custom-permissions:1">SALVAR PERMISSÕES</button></div></div></div>
+<div id="deleteUserConfirmModal" class="modal-backdrop"><div class="modal"><div class="modal-head"><h3>Excluir usuário permanentemente</h3><button class="close" type="button" data-ui-click="close-modal:14" aria-label="Cancelar exclusão">×</button></div><div class="modal-body"><p><strong>Atenção:</strong> esta operação é irreversível. A conta será excluída do <strong>Supabase Auth</strong> e do cadastro de usuários do ERP.</p><p>Usuário: <span id="deleteUserConfirmName"></span><br>E-mail: <span id="deleteUserConfirmEmail"></span></p><p>As alterações administrativas permanecerão registradas, mas referências de aprovação e atualização poderão ficar sem o ID do responsável.</p><div class="field"><label for="deleteUserConfirmInput">Digite <strong>EXCLUIR</strong> para confirmar (maiúsculas ou minúsculas)</label><input type="text" id="deleteUserConfirmInput" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="EXCLUIR" data-ui-input="update-delete-user-confirmation:1"></div></div><div class="modal-footer"><button class="btn" type="button" data-ui-click="close-modal:14">CANCELAR</button><button class="btn btn-danger" type="button" id="deleteUserConfirmButton" disabled data-ui-click="execute-user-deletion:1">EXCLUIR PERMANENTEMENTE</button></div></div></div>
+<div id="confirmModal" class="modal-backdrop"><div class="modal"><div class="modal-head"><h3>Confirmar ação</h3><button class="close" data-ui-click="close-modal:15">×</button></div><div class="modal-body"><p id="confirmText"></p></div><div class="modal-footer"><button class="btn" data-ui-click="close-modal:15">CANCELAR</button><button id="confirmAction" class="btn btn-danger">CONFIRMAR</button></div></div></div>
+<div id="modalHora" class="calc-time-modal"><div class="calc-time-dialog"><h3>Informe a hora</h3><div class="calc-time-body"><input type="text" id="horaManual" maxlength="4" inputmode="numeric" placeholder="HHMM" data-ui-input="atualizar-preview-hora:1" data-ui-keydown="if:1"><div class="calc-time-preview" id="previewHora">--:--</div><div class="calc-time-actions"><button type="button" class="btn" data-ui-click="cancelar-hora:1">CANCELAR</button><button type="button" class="btn btn-primary" data-ui-click="confirmar-hora:1">CONFIRMAR</button></div></div></div></div>
 <div id="labelPrintLoading" class="label-print-loading" role="status" aria-live="polite" aria-hidden="true">
   <div class="label-print-loading-card">
     <div class="label-print-loading-spinner" aria-hidden="true"></div>
@@ -2697,7 +2719,7 @@ module.exports = QRCode;
  window.StockQRErrorCorrectLevel=require("./QRErrorCorrectLevel");
 })();
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js" integrity="sha384-Rj26LVGvoeRVR6+mwQmFfcR3QOBEwT+ZmuCWpuiqeTzJpCs0ER4ITAWGb4Hiy3Ok" crossorigin="anonymous"></script>
 <script>
 
 const SUPABASE_CONFIG={
@@ -2705,6 +2727,14 @@ const SUPABASE_CONFIG={
   PUBLISHABLE_KEY:'sb_publishable_yr3mZzzXlitwFuTCmcP2Pg__kUZIP1h',
   STATE_ID:'main'
 };
+if (!window.supabase?.createClient) {
+  const gate = document.getElementById('bootGate');
+  gate.querySelector('.boot-spinner').hidden = true;
+  gate.querySelector('.boot-text span').textContent = 'Não foi possível carregar a conexão do ERP. Verifique a internet e recarregue a página.';
+  throw new Error('Biblioteca de conexão indisponível.');
+}
+const authReturnParams = new URLSearchParams(location.hash.slice(1));
+const authReturnError = authReturnParams.get('error_code') || authReturnParams.get('error');
 const supabaseClient=window.supabase.createClient(SUPABASE_CONFIG.URL,SUPABASE_CONFIG.PUBLISHABLE_KEY,{
   auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
 });
@@ -2861,6 +2891,420 @@ function dispatchSafeEvent(event){
   }
  }catch(error){console.error('Falha na ação do ERP:',error);toast('Não foi possível concluir a ação.');}
 }
+document.querySelectorAll('[data-ui-submit="login-with-email:1"]').forEach(element => {
+  element.addEventListener('submit', event => { loginWithEmail(event); });
+});
+document.querySelectorAll('[data-ui-click="toggle-password-visibility:1"]').forEach(element => {
+  element.addEventListener('click', event => { togglePasswordVisibility('authPassword',element); });
+});
+document.querySelectorAll('[data-ui-click="open-forgot-password-modal:1"]').forEach(element => {
+  element.addEventListener('click', event => { openForgotPasswordModal(); });
+});
+document.querySelectorAll('[data-ui-click="show-signup-view:1"]').forEach(element => {
+  element.addEventListener('click', event => { showSignupView(); });
+});
+document.querySelectorAll('[data-ui-click="open-guest-calculator:1"]').forEach(element => {
+  element.addEventListener('click', event => { openGuestCalculator(); });
+});
+document.querySelectorAll('[data-ui-click="show-login-view:1"]').forEach(element => {
+  element.addEventListener('click', event => { showLoginView(); });
+});
+document.querySelectorAll('[data-ui-submit="signup-with-email:1"]').forEach(element => {
+  element.addEventListener('submit', event => { signupWithEmail(event); });
+});
+document.querySelectorAll('[data-ui-input="sanitize-display-name-input:1"]').forEach(element => {
+  element.addEventListener('input', event => { sanitizeDisplayNameInput(element); });
+});
+document.querySelectorAll('[data-ui-input="update-password-strength:1"]').forEach(element => {
+  element.addEventListener('input', event => { updatePasswordStrength('signupPassword','signupPasswordStrength'); });
+});
+document.querySelectorAll('[data-ui-click="toggle-password-visibility:2"]').forEach(element => {
+  element.addEventListener('click', event => { togglePasswordVisibility('signupPassword',element); });
+});
+document.querySelectorAll('[data-ui-click="toggle-password-visibility:3"]').forEach(element => {
+  element.addEventListener('click', event => { togglePasswordVisibility('signupPasswordConfirm',element); });
+});
+document.querySelectorAll('[data-ui-submit="finish-password-recovery:1"]').forEach(element => {
+  element.addEventListener('submit', event => { finishPasswordRecovery(event); });
+});
+document.querySelectorAll('[data-ui-input="update-password-strength:2"]').forEach(element => {
+  element.addEventListener('input', event => { updatePasswordStrength('recoveryNewPassword','recoveryPasswordStrength'); });
+});
+document.querySelectorAll('[data-ui-click="toggle-password-visibility:4"]').forEach(element => {
+  element.addEventListener('click', event => { togglePasswordVisibility('recoveryNewPassword',element); });
+});
+document.querySelectorAll('[data-ui-click="toggle-password-visibility:5"]').forEach(element => {
+  element.addEventListener('click', event => { togglePasswordVisibility('recoveryConfirmPassword',element); });
+});
+document.querySelectorAll('[data-ui-click="close-modal:1"]').forEach(element => {
+  element.addEventListener('click', event => { closeModal('forgotPasswordModal'); });
+});
+document.querySelectorAll('[data-ui-submit="send-password-recovery:1"]').forEach(element => {
+  element.addEventListener('submit', event => { sendPasswordRecovery(event); });
+});
+document.querySelectorAll('[data-ui-click="get-element-by-id:1"]').forEach(element => {
+  element.addEventListener('click', event => { document.getElementById('forgotPasswordForm').requestSubmit(); });
+});
+document.querySelectorAll('[data-ui-click="toggle-header-profile-menu:1"]').forEach(element => {
+  element.addEventListener('click', event => { toggleHeaderProfileMenu(event); });
+});
+document.querySelectorAll('[data-ui-click="open-header-profile-account:1"]').forEach(element => {
+  element.addEventListener('click', event => { openHeaderProfileAccount(); });
+});
+document.querySelectorAll('[data-ui-click="logout-from-header-profile:1"]').forEach(element => {
+  element.addEventListener('click', event => { logoutFromHeaderProfile(); });
+});
+document.querySelectorAll('[data-ui-change="import-data:1"]').forEach(element => {
+  element.addEventListener('change', event => { importData(event); });
+});
+document.querySelectorAll('[data-ui-click="toggle-sidebar-pin:1"]').forEach(element => {
+  element.addEventListener('click', event => { toggleSidebarPin(); });
+});
+document.querySelectorAll('[data-ui-click="open-equipment-modal:1"]').forEach(element => {
+  element.addEventListener('click', event => { openEquipmentModal(); });
+});
+document.querySelectorAll('[data-ui-input="render-equipment-table:1"]').forEach(element => {
+  element.addEventListener('input', event => { renderEquipmentTable(); });
+});
+document.querySelectorAll('[data-ui-change="render-equipment-table:2"]').forEach(element => {
+  element.addEventListener('change', event => { renderEquipmentTable(); });
+});
+document.querySelectorAll('[data-ui-click="clear-equipment-filters:1"]').forEach(element => {
+  element.addEventListener('click', event => { clearEquipmentFilters(); });
+});
+document.querySelectorAll('[data-ui-click="toggle-equipment-print-menu:1"]').forEach(element => {
+  element.addEventListener('click', event => { toggleEquipmentPrintMenu(event); });
+});
+document.querySelectorAll('[data-ui-click="close-equipment-print-menu:1"]').forEach(element => {
+  element.addEventListener('click', event => { closeEquipmentPrintMenu();openPrintOsModal(); });
+});
+document.querySelectorAll('[data-ui-click="close-equipment-print-menu:2"]').forEach(element => {
+  element.addEventListener('click', event => { closeEquipmentPrintMenu();openPrintLocalModal(); });
+});
+document.querySelectorAll('[data-ui-click="print-consumption-label:1"]').forEach(element => {
+  element.addEventListener('click', event => { printConsumptionLabel(event); });
+});
+document.querySelectorAll('[data-ui-click="toggle-equipment-column-sort:1"]').forEach(element => {
+  element.addEventListener('click', event => { toggleEquipmentColumnSort('code'); });
+});
+document.querySelectorAll('[data-ui-click="toggle-equipment-column-sort:2"]').forEach(element => {
+  element.addEventListener('click', event => { toggleEquipmentColumnSort('location'); });
+});
+document.querySelectorAll('[data-ui-click="toggle-equipment-column-sort:3"]').forEach(element => {
+  element.addEventListener('click', event => { toggleEquipmentColumnSort('product'); });
+});
+document.querySelectorAll('[data-ui-click="toggle-equipment-column-sort:4"]').forEach(element => {
+  element.addEventListener('click', event => { toggleEquipmentColumnSort('software'); });
+});
+document.querySelectorAll('[data-ui-click="toggle-equipment-column-sort:5"]').forEach(element => {
+  element.addEventListener('click', event => { toggleEquipmentColumnSort('series'); });
+});
+document.querySelectorAll('[data-ui-click="toggle-equipment-column-sort:6"]').forEach(element => {
+  element.addEventListener('click', event => { toggleEquipmentColumnSort('type'); });
+});
+document.querySelectorAll('[data-ui-click="toggle-equipment-column-sort:7"]').forEach(element => {
+  element.addEventListener('click', event => { toggleEquipmentColumnSort('status'); });
+});
+document.querySelectorAll('[data-ui-click="open-product-modal:1"]').forEach(element => {
+  element.addEventListener('click', event => { openProductModal(); });
+});
+document.querySelectorAll('[data-ui-input="render-product-page:1"]').forEach(element => {
+  element.addEventListener('input', event => { renderProductPage(); });
+});
+document.querySelectorAll('[data-ui-click="clear-product-page-search:1"]').forEach(element => {
+  element.addEventListener('click', event => { clearProductPageSearch(); });
+});
+document.querySelectorAll('[data-ui-input="render-builder:1"]').forEach(element => {
+  element.addEventListener('input', event => { renderBuilder(); });
+});
+document.querySelectorAll('[data-ui-change="render-builder:2"]').forEach(element => {
+  element.addEventListener('change', event => { renderBuilder(); });
+});
+document.querySelectorAll('[data-ui-click="create-kit:1"]').forEach(element => {
+  element.addEventListener('click', event => { createKit(); });
+});
+document.querySelectorAll('[data-ui-input="render-kits:1"]').forEach(element => {
+  element.addEventListener('input', event => { renderKits(); });
+});
+document.querySelectorAll('[data-ui-click="close-guest-calculator:1"]').forEach(element => {
+  element.addEventListener('click', event => { closeGuestCalculator(); });
+});
+document.querySelectorAll('[data-ui-focus="campo-entrou:1"]').forEach(element => {
+  element.addEventListener('focus', event => { campoEntrou(element); });
+});
+document.querySelectorAll('[data-ui-blur="campo-saiu:1"]').forEach(element => {
+  element.addEventListener('blur', event => { campoSaiu(element); });
+});
+document.querySelectorAll('[data-ui-click="abrir-calendario:1"]').forEach(element => {
+  element.addEventListener('click', event => { abrirCalendario('retirada'); });
+});
+document.querySelectorAll('[data-ui-change="data-selecionada:1"]').forEach(element => {
+  element.addEventListener('change', event => { dataSelecionada('retirada'); });
+});
+document.querySelectorAll('[data-ui-click="abrir-calendario:2"]').forEach(element => {
+  element.addEventListener('click', event => { abrirCalendario('devolucao'); });
+});
+document.querySelectorAll('[data-ui-change="data-selecionada:2"]').forEach(element => {
+  element.addEventListener('change', event => { dataSelecionada('devolucao'); });
+});
+document.querySelectorAll('[data-ui-click="preencher-automaticamente:1"]').forEach(element => {
+  element.addEventListener('click', event => { preencherAutomaticamente(); });
+});
+document.querySelectorAll('[data-ui-click="calcular-diarias:1"]').forEach(element => {
+  element.addEventListener('click', event => { calcularDiarias(); });
+});
+document.querySelectorAll('[data-ui-click="limpar-calculadora:1"]').forEach(element => {
+  element.addEventListener('click', event => { limparCalculadora(); });
+});
+document.querySelectorAll('[data-ui-click="copiar-resultado:1"]').forEach(element => {
+  element.addEventListener('click', event => { copiarResultado(); });
+});
+document.querySelectorAll('[data-ui-click="open-pending-approvals:1"]').forEach(element => {
+  element.addEventListener('click', event => { openPendingApprovals(); });
+});
+document.querySelectorAll('[data-ui-click="render-users-page:1"]').forEach(element => {
+  element.addEventListener('click', event => { renderUsersPage(); });
+});
+document.querySelectorAll('[data-ui-input="filter-users-page:1"]').forEach(element => {
+  element.addEventListener('input', event => { filterUsersPage(); });
+});
+document.querySelectorAll('[data-ui-click="render-permissions-page:1"]').forEach(element => {
+  element.addEventListener('click', event => { renderPermissionsPage(); });
+});
+document.querySelectorAll('[data-ui-click="save-role-permissions:1"]').forEach(element => {
+  element.addEventListener('click', event => { saveRolePermissions(); });
+});
+document.querySelectorAll('[data-ui-click="export-audit-history:1"]').forEach(element => {
+  element.addEventListener('click', event => { exportAuditHistory(); });
+});
+document.querySelectorAll('[data-ui-click="get-element-by-id:2"]').forEach(element => {
+  element.addEventListener('click', event => { document.getElementById('auditLogUpload').click(); });
+});
+document.querySelectorAll('[data-ui-change="import-audit-log:1"]').forEach(element => {
+  element.addEventListener('change', event => { importAuditLog(event); });
+});
+document.querySelectorAll('[data-ui-input="schedule-audit-search:1"]').forEach(element => {
+  element.addEventListener('input', event => { scheduleAuditSearch(); });
+});
+document.querySelectorAll('[data-ui-change="load-audit-history:1"]').forEach(element => {
+  element.addEventListener('change', event => { loadAuditHistory(true); });
+});
+document.querySelectorAll('[data-ui-click="clear-audit-filters:1"]').forEach(element => {
+  element.addEventListener('click', event => { clearAuditFilters(); });
+});
+document.querySelectorAll('[data-ui-click="load-audit-history:2"]').forEach(element => {
+  element.addEventListener('click', event => { loadAuditHistory(false); });
+});
+document.querySelectorAll('[data-ui-click="close-account-page:1"]').forEach(element => {
+  element.addEventListener('click', event => { closeAccountPage(); });
+});
+document.querySelectorAll('[data-ui-click="logout-user:1"]').forEach(element => {
+  element.addEventListener('click', event => { logoutUser(); });
+});
+document.addEventListener('input', event => {
+  const element = event.target.closest?.('[data-ui-input="sanitize-profile-display-name-input:1"]');
+  if (element) { sanitizeProfileDisplayNameInput(element); }
+});
+document.querySelectorAll('[data-ui-click="request-display-name-change:1"]').forEach(element => {
+  element.addEventListener('click', event => { requestDisplayNameChange(); });
+});
+document.querySelectorAll('[data-ui-click="open-change-password-modal:1"]').forEach(element => {
+  element.addEventListener('click', event => { openChangePasswordModal(); });
+});
+document.querySelectorAll('[data-ui-click="export-data:1"]').forEach(element => {
+  element.addEventListener('click', event => { exportData(); });
+});
+document.querySelectorAll('[data-ui-click="get-element-by-id:3"]').forEach(element => {
+  element.addEventListener('click', event => { document.getElementById('importFile').click(); });
+});
+document.querySelectorAll('[data-ui-click="clear-all-data:1"]').forEach(element => {
+  element.addEventListener('click', event => { clearAllData(); });
+});
+document.querySelectorAll('[data-ui-click="close-modal:2"]').forEach(element => {
+  element.addEventListener('click', event => { closeModal('equipmentModal'); });
+});
+document.querySelectorAll('[data-ui-submit="save-equipment:1"]').forEach(element => {
+  element.addEventListener('submit', event => { saveEquipment(event); });
+});
+document.querySelectorAll('[data-ui-click="open-product-dropdown:1"]').forEach(element => {
+  element.addEventListener('click', event => { openProductDropdown(); });
+});
+document.querySelectorAll('[data-ui-keydown="handle-product-input-keydown:1"]').forEach(element => {
+  element.addEventListener('keydown', event => { handleProductInputKeydown(event); });
+});
+document.querySelectorAll('[data-ui-input="handle-product-input-change:1"]').forEach(element => {
+  element.addEventListener('input', event => { handleProductInputChange(); });
+});
+document.querySelectorAll('[data-ui-focus="open-product-dropdown:2"]').forEach(element => {
+  element.addEventListener('focus', event => { openProductDropdown(); });
+});
+document.querySelectorAll('[data-ui-click="open-product-manager:1"]').forEach(element => {
+  element.addEventListener('click', event => { openProductManager(); });
+});
+document.querySelectorAll('[data-ui-click="get-element-by-id:4"]').forEach(element => {
+  element.addEventListener('click', event => { document.getElementById('equipmentForm').requestSubmit(); });
+});
+document.querySelectorAll('[data-ui-click="close-modal:3"]').forEach(element => {
+  element.addEventListener('click', event => { closeModal('codeModal'); });
+});
+document.querySelectorAll('[data-ui-submit="save-code:1"]').forEach(element => {
+  element.addEventListener('submit', event => { saveCode(event); });
+});
+document.querySelectorAll('[data-ui-click="get-element-by-id:5"]').forEach(element => {
+  element.addEventListener('click', event => { document.getElementById('codeForm').requestSubmit(); });
+});
+document.querySelectorAll('[data-ui-click="close-modal:4"]').forEach(element => {
+  element.addEventListener('click', event => { closeModal('codeManagerModal'); });
+});
+document.querySelectorAll('[data-ui-click="close-modal:5"]').forEach(element => {
+  element.addEventListener('click', event => { closeModal('productModal'); });
+});
+document.querySelectorAll('[data-ui-submit="save-product:1"]').forEach(element => {
+  element.addEventListener('submit', event => { saveProduct(event); });
+});
+document.querySelectorAll('[data-ui-change="select-single-product-category:1"]').forEach(element => {
+  element.addEventListener('change', event => { selectSingleProductCategory(element); });
+});
+document.querySelectorAll('[data-ui-click="get-element-by-id:6"]').forEach(element => {
+  element.addEventListener('click', event => { document.getElementById('productForm').requestSubmit(); });
+});
+document.querySelectorAll('[data-ui-click="close-modal:6"]').forEach(element => {
+  element.addEventListener('click', event => { closeModal('productManagerModal'); });
+});
+document.querySelectorAll('[data-ui-input="render-product-manager:1"]').forEach(element => {
+  element.addEventListener('input', event => { renderProductManager(); });
+});
+document.querySelectorAll('[data-ui-click="close-modal:7"]').forEach(element => {
+  element.addEventListener('click', event => { closeModal('kitEditModal'); });
+});
+document.querySelectorAll('[data-ui-click="open-edit-kit-picker:1"]').forEach(element => {
+  element.addEventListener('click', event => { openEditKitPicker(); });
+});
+document.querySelectorAll('[data-ui-click="save-kit-edit:1"]').forEach(element => {
+  element.addEventListener('click', event => { saveKitEdit(); });
+});
+document.querySelectorAll('[data-ui-click="close-modal:8"]').forEach(element => {
+  element.addEventListener('click', event => { closeModal('editKitPickerModal'); });
+});
+document.querySelectorAll('[data-ui-input="render-edit-kit-picker:1"]').forEach(element => {
+  element.addEventListener('input', event => { renderEditKitPicker(); });
+});
+document.querySelectorAll('[data-ui-click="close-modal:9"]').forEach(element => {
+  element.addEventListener('click', event => { closeModal('printLocalModal'); });
+});
+document.querySelectorAll('[data-ui-submit="print-local-label:1"]').forEach(element => {
+  element.addEventListener('submit', event => { printLocalLabel(event); });
+});
+document.querySelectorAll('[data-ui-click="submit-print-form:1"]').forEach(element => {
+  element.addEventListener('click', event => { submitPrintForm('printLocalForm',event); });
+});
+document.querySelectorAll('[data-ui-click="close-modal:10"]').forEach(element => {
+  element.addEventListener('click', event => { closeModal('printOsModal'); });
+});
+document.querySelectorAll('[data-ui-submit="print-os-label:1"]').forEach(element => {
+  element.addEventListener('submit', event => { printOsLabel(event); });
+});
+document.querySelectorAll('[data-ui-click="submit-print-form:2"]').forEach(element => {
+  element.addEventListener('click', event => { submitPrintForm('printOsForm',event); });
+});
+document.querySelectorAll('[data-ui-click="close-modal:11"]').forEach(element => {
+  element.addEventListener('click', event => { closeModal('printLabelModal'); });
+});
+document.querySelectorAll('[data-ui-click="print-complete-kit-from-modal:1"]').forEach(element => {
+  element.addEventListener('click', event => { printCompleteKitFromModal(event); });
+});
+document.querySelectorAll('[data-ui-click="close-modal:12"]').forEach(element => {
+  element.addEventListener('click', event => { closeModal('changePasswordModal'); });
+});
+document.querySelectorAll('[data-ui-submit="change-own-password:1"]').forEach(element => {
+  element.addEventListener('submit', event => { changeOwnPassword(event); });
+});
+document.querySelectorAll('[data-ui-click="toggle-password-visibility:6"]').forEach(element => {
+  element.addEventListener('click', event => { togglePasswordVisibility('currentPasswordValue',element); });
+});
+document.querySelectorAll('[data-ui-input="update-password-strength:3"]').forEach(element => {
+  element.addEventListener('input', event => { updatePasswordStrength('newPasswordValue','changePasswordStrength'); });
+});
+document.querySelectorAll('[data-ui-click="toggle-password-visibility:7"]').forEach(element => {
+  element.addEventListener('click', event => { togglePasswordVisibility('newPasswordValue',element); });
+});
+document.querySelectorAll('[data-ui-click="toggle-password-visibility:8"]').forEach(element => {
+  element.addEventListener('click', event => { togglePasswordVisibility('confirmNewPasswordValue',element); });
+});
+document.querySelectorAll('[data-ui-click="get-element-by-id:7"]').forEach(element => {
+  element.addEventListener('click', event => { document.getElementById('changePasswordForm').requestSubmit(); });
+});
+document.querySelectorAll('[data-ui-click="close-modal:13"]').forEach(element => {
+  element.addEventListener('click', event => { closeModal('pendingApprovalsModal'); });
+});
+document.querySelectorAll('[data-ui-click="set-approval-tab:1"]').forEach(element => {
+  element.addEventListener('click', event => { setApprovalTab('all',element); });
+});
+document.querySelectorAll('[data-ui-click="set-approval-tab:2"]').forEach(element => {
+  element.addEventListener('click', event => { setApprovalTab('activation',element); });
+});
+document.querySelectorAll('[data-ui-click="set-approval-tab:3"]').forEach(element => {
+  element.addEventListener('click', event => { setApprovalTab('display_name',element); });
+});
+document.querySelectorAll('[data-ui-click="cancel-user-permissions-editor:1"]').forEach(element => {
+  element.addEventListener('click', event => { cancelUserPermissionsEditor(); });
+});
+document.querySelectorAll('[data-ui-click="save-user-custom-permissions:1"]').forEach(element => {
+  element.addEventListener('click', event => { saveUserCustomPermissions(); });
+});
+document.querySelectorAll('[data-ui-click="close-modal:14"]').forEach(element => {
+  element.addEventListener('click', event => { closeModal('deleteUserConfirmModal'); });
+});
+document.querySelectorAll('[data-ui-input="update-delete-user-confirmation:1"]').forEach(element => {
+  element.addEventListener('input', event => { updateDeleteUserConfirmation(); });
+});
+document.querySelectorAll('[data-ui-click="execute-user-deletion:1"]').forEach(element => {
+  element.addEventListener('click', event => { executeUserDeletion(); });
+});
+document.querySelectorAll('[data-ui-click="close-modal:15"]').forEach(element => {
+  element.addEventListener('click', event => { closeModal('confirmModal'); });
+});
+document.querySelectorAll('[data-ui-input="atualizar-preview-hora:1"]').forEach(element => {
+  element.addEventListener('input', event => { atualizarPreviewHora(); });
+});
+document.querySelectorAll('[data-ui-keydown="if:1"]').forEach(element => {
+  element.addEventListener('keydown', event => { if(event.key==='Enter') confirmarHora(); });
+});
+document.querySelectorAll('[data-ui-click="cancelar-hora:1"]').forEach(element => {
+  element.addEventListener('click', event => { cancelarHora(); });
+});
+document.querySelectorAll('[data-ui-click="confirmar-hora:1"]').forEach(element => {
+  element.addEventListener('click', event => { confirmarHora(); });
+});
+document.addEventListener('click', event => {
+  const element = event.target.closest?.('[data-ui-click="toggle-permission-info:1"]');
+  if (element) { togglePermissionInfo(event,element); }
+});
+document.addEventListener('input', event => {
+  const element = event.target.closest?.('[data-ui-input="sanitize-stock-adjust-input:1"]');
+  if (element) { sanitizeStockAdjustInput(element); }
+});
+document.addEventListener('mouseenter', event => {
+  const element = event.target;
+  if (element?.matches?.('[data-ui-mouseenter="show-equipment-overflow-tooltip:1"]')) { showEquipmentOverflowTooltip(element); }
+}, true);
+document.addEventListener('mouseleave', event => {
+  const element = event.target;
+  if (element?.matches?.('[data-ui-mouseleave="hide-equipment-overflow-tooltip:1"]')) { hideEquipmentOverflowTooltip(); }
+}, true);
+document.addEventListener('click', event => {
+  const element = event.target.closest?.('[data-ui-click="copy-equipment-cell:1"]');
+  if (element) { copyEquipmentCell(element); }
+});
+document.addEventListener('click', event => {
+  const element = event.target.closest?.('[data-ui-click="toggle-mobile-equipment-detail:1"]');
+  if (element) { toggleMobileEquipmentDetail(element); }
+});
+document.addEventListener('click', event => {
+  const element = event.target.closest?.('[data-ui-click="leave-audit-archive:1"]');
+  if (element) { leaveAuditArchive(true); }
+});
+
 for(const type of ['click','change','mousedown'])document.addEventListener(type,dispatchSafeEvent);
 function validateStateIdentifiers(data,allowLegacyMissing=false){
  if(!data||typeof data!=='object'||Array.isArray(data))throw new Error('Estrutura de dados inválida');
@@ -3555,7 +3999,7 @@ function renderPermissionsMatrixGroup(group){
       ${roles.map(r=>`<div class="permissions-role"><span class="permissions-role-long">${names[r]}</span><span class="permissions-role-short">${r==='admin'?'ADM':r==='operator'?'OPE':'CON'}</span></div>`).join('')}
     </div>
     ${group.items.map(item=>`<div class="permissions-row">
-      <div class="permissions-label"><strong>${esc(item.label)}</strong><button type="button" class="permission-info-button" aria-label="Informação: ${esc(item.label)}" aria-expanded="false" onclick="togglePermissionInfo(event,this)" data-description="${esc(item.desc)}">i</button></div>
+      <div class="permissions-label"><strong>${esc(item.label)}</strong><button type="button" class="permission-info-button" aria-label="Informação: ${esc(item.label)}" aria-expanded="false" data-ui-click="toggle-permission-info:1" data-description="${esc(item.desc)}">i</button></div>
       ${roles.map(role=>{
         const fixed=role==='admin'||group.fixed;
         const checked=role==='admin'?true:!!rolePermissionsCache[role]?.[item.key];
@@ -3745,7 +4189,7 @@ function renderUsersPageRows(list){
     return `<div class="user-row">
       <div class="user-main user-name-editor">
         <div class="user-role-label">Nome de exibição</div>
-        <input id="userDisplayName_${esc(u.user_id)}" type="text" minlength="3" maxlength="40" value="${esc(u.display_name||'')}" placeholder="Nome de exibição" ${editable?'':'disabled'} oninput="sanitizeProfileDisplayNameInput(this)">
+        <input id="userDisplayName_${esc(u.user_id)}" type="text" minlength="3" maxlength="40" value="${esc(u.display_name||'')}" placeholder="Nome de exibição" ${editable?'':'disabled'} data-ui-input="sanitize-profile-display-name-input:1">
         <small>${esc(u.email||'E-mail indisponível')}${self?' · você':''}</small>
       </div>
       <div>
@@ -3770,7 +4214,7 @@ function renderUsersPageRows(list){
         ${(()=>{const connections=getOnlineConnectionCount(u.user_id);return connections?`<div class="user-presence online"><span class="user-presence-dot"></span><span>Online agora${connections>1?` · ${connections} conexões`:''}</span></div>`:`<div class="user-presence offline"><span class="user-presence-dot"></span><span>${esc(formatLastSeen(u.last_seen_at))}</span></div>`})()}
       </div>
       <div>
-        <label class="check" style="justify-content:center">
+        <label class="check" data-layout="justify-content-center">
           <input id="userActive_${esc(u.user_id)}" type="checkbox" ${u.active?'checked':''} ${editable?'':'disabled'} ${safeEventAttrs("change","a2",[u.user_id])}>
           Ativo
         </label>
@@ -4162,10 +4606,10 @@ function renderPendingApprovals(){
   const el=$('pendingApprovalsList');if(!el)return;
   const blocks=[];
   if(hasPermission('approvals.activation')&&(currentApprovalTab==='all'||currentApprovalTab==='activation')){
-    pendingApprovalCache.activations.forEach(u=>blocks.push(`<div class="approval-card"><div class="approval-card-head"><strong>${esc(u.display_name||'Novo usuário')}</strong><span class="approval-kind">Novo usuário</span></div><div class="approval-fields"><div class="field"><label>E-mail</label><input value="${esc(u.email||'')}" disabled></div><div class="field"><label>Solicitado em</label><input value="${esc(formatDateTime(u.created_at))}" disabled></div><div class="field"><label>Cargo inicial</label><select id="approvalRole_${esc(u.user_id)}"><option value="viewer">Consulta</option><option value="operator">Operador</option>${canAdmin()?'<option value="admin">Administrador</option>':''}</select></div><div class="field"><label>Observação <span style="font-weight:400">(opcional)</span></label><input id="approvalActivationNote_${esc(u.user_id)}" maxlength="250"></div></div><div class="approval-actions"><button class="btn btn-danger" ${safeEventAttrs("click","a5",[u.user_id])}>REJEITAR</button><button class="btn btn-primary" ${safeEventAttrs("click","a6",[u.user_id])}>APROVAR</button></div></div>`));
+    pendingApprovalCache.activations.forEach(u=>blocks.push(`<div class="approval-card"><div class="approval-card-head"><strong>${esc(u.display_name||'Novo usuário')}</strong><span class="approval-kind">Novo usuário</span></div><div class="approval-fields"><div class="field"><label>E-mail</label><input value="${esc(u.email||'')}" disabled></div><div class="field"><label>Solicitado em</label><input value="${esc(formatDateTime(u.created_at))}" disabled></div><div class="field"><label>Cargo inicial</label><select id="approvalRole_${esc(u.user_id)}"><option value="viewer">Consulta</option><option value="operator">Operador</option>${canAdmin()?'<option value="admin">Administrador</option>':''}</select></div><div class="field"><label>Observação <span data-layout="font-weight-400">(opcional)</span></label><input id="approvalActivationNote_${esc(u.user_id)}" maxlength="250"></div></div><div class="approval-actions"><button class="btn btn-danger" ${safeEventAttrs("click","a5",[u.user_id])}>REJEITAR</button><button class="btn btn-primary" ${safeEventAttrs("click","a6",[u.user_id])}>APROVAR</button></div></div>`));
   }
   if(hasPermission('approvals.name')&&(currentApprovalTab==='all'||currentApprovalTab==='display_name')){
-    pendingApprovalCache.changes.forEach(r=>blocks.push(`<div class="approval-card"><div class="approval-card-head"><strong>${esc(r.user?.email||'Conta')}</strong><span class="approval-kind">Alteração de nome</span></div><div class="approval-fields"><div class="field"><label>E-mail</label><input value="${esc(r.user?.email||'')}" disabled></div><div class="field"><label>Nome atual</label><input value="${esc(r.user?.display_name||'')}" disabled></div><div class="field full"><label>Nome solicitado</label><input id="approvalName_${esc(r.id)}" minlength="3" maxlength="40" value="${esc(r.requested_value||'')}" oninput="sanitizeProfileDisplayNameInput(this)"></div><div class="field full"><label>Observação <span style="font-weight:400">(opcional)</span></label><input id="approvalNameNote_${esc(r.id)}" maxlength="250"></div></div><div class="approval-actions"><button class="btn btn-danger" ${safeEventAttrs("click","a7",[r.id])}>REJEITAR</button><button class="btn btn-primary" ${safeEventAttrs("click","a8",[r.id])}>APROVAR</button></div></div>`));
+    pendingApprovalCache.changes.forEach(r=>blocks.push(`<div class="approval-card"><div class="approval-card-head"><strong>${esc(r.user?.email||'Conta')}</strong><span class="approval-kind">Alteração de nome</span></div><div class="approval-fields"><div class="field"><label>E-mail</label><input value="${esc(r.user?.email||'')}" disabled></div><div class="field"><label>Nome atual</label><input value="${esc(r.user?.display_name||'')}" disabled></div><div class="field full"><label>Nome solicitado</label><input id="approvalName_${esc(r.id)}" minlength="3" maxlength="40" value="${esc(r.requested_value||'')}" data-ui-input="sanitize-profile-display-name-input:1"></div><div class="field full"><label>Observação <span data-layout="font-weight-400">(opcional)</span></label><input id="approvalNameNote_${esc(r.id)}" maxlength="250"></div></div><div class="approval-actions"><button class="btn btn-danger" ${safeEventAttrs("click","a7",[r.id])}>REJEITAR</button><button class="btn btn-primary" ${safeEventAttrs("click","a8",[r.id])}>APROVAR</button></div></div>`));
   }
   el.innerHTML=blocks.length?blocks.join(''):'<div class="card empty">Nenhuma aprovação pendente nesta categoria.</div>';
 }
@@ -4628,20 +5072,43 @@ async function signupWithEmail(ev){
 async function logoutUser(){return returnToLogin();}
 
 async function bootApp(){
+  let recoverySession = null;
+  supabaseClient.auth.onAuthStateChange((event,session)=>{
+    if(event==='PASSWORD_RECOVERY'){
+      recoverySession = session;
+      passwordRecoveryMode = true;
+      setTimeout(()=>showRecoveryPasswordView(session),0);
+      return;
+    }
+    if(event==='SIGNED_OUT')setTimeout(()=>activateAuthenticatedSession(null),0);
+  });
   try{
     const {data:{session},error}=await supabaseClient.auth.getSession();
+    if(authReturnError){
+      await activateAuthenticatedSession(null);
+      history.replaceState(null,'',location.pathname+location.search);
+      setAuthMessage(authReturnError==='otp_expired'
+        ? 'Este link é inválido, já foi utilizado ou expirou. Clique em “Esqueci minha senha” e solicite um novo e-mail.'
+        : 'Não foi possível validar o link do e-mail. Solicite um novo link e tente novamente.');
+      return;
+    }
     if(error)throw error;
+    if(recoverySession){
+      showRecoveryPasswordView(recoverySession);
+      return;
+    }
     await activateAuthenticatedSession(session);
+    if(recoverySession){
+      showRecoveryPasswordView(recoverySession);
+      return;
+    }
     if(session&&hasPermission('history.view'))restoreAuditArchiveRoute();
   }catch(err){
     console.error('Falha ao verificar sessão:',err);
     showLoginGate('Não foi possível verificar a sessão. Tente entrar novamente.');
   }
-  supabaseClient.auth.onAuthStateChange((event,session)=>{
-    if(event==='PASSWORD_RECOVERY'){setTimeout(()=>showRecoveryPasswordView(session),0);return}
-    if(event==='SIGNED_OUT')activateAuthenticatedSession(null);
-  });
 }
+
 window.addEventListener('online',async()=>{
   if(currentSession){await recheckAccess();if(!operationalAccessAllowed())return;}
   if(pendingCloudSave)await flushCloudSave();
@@ -4946,7 +5413,7 @@ function commonEquipmentGroupValue(items,getter){
 function accessoryBalanceActions(e){
     if(!isAccessoryEquipment(e))return '';
     const inputId=`stock-adjust-${e.id}`;
-    const input=`<input id="${esc(inputId)}" class="stock-adjust-input" value="1" maxlength="2" inputmode="numeric" aria-label="Quantidade para ajustar" oninput="sanitizeStockAdjustInput(this)">`;
+    const input=`<input id="${esc(inputId)}" class="stock-adjust-input" value="1" maxlength="2" inputmode="numeric" aria-label="Quantidade para ajustar" data-ui-input="sanitize-stock-adjust-input:1">`;
     const add=hasPermission('equipment.add_stock')
         ?`<button type="button" class="btn btn-small stock-adjust-btn" title="Adicionar ao saldo" ${safeEventAttrs("click","a11",[e.id,inputId])}>+</button>`:'';
     const remove=hasPermission('equipment.delete')
@@ -4990,13 +5457,13 @@ function equipmentCellChipHtml(content,status=false,mode='copy'){
     const statusClass=status?(String(content).includes('badge-yellow')?' equipment-status-chip equipment-status-warning':' equipment-status-chip'):'';
     const wrapped=`<span class="equipment-cell-chip-text">${content}</span>`;
     if(mode==='disabled'){
-        return `<div class="equipment-cell-chip no-copy${statusClass}" onmouseenter="showEquipmentOverflowTooltip(this)" onmouseleave="hideEquipmentOverflowTooltip()">${wrapped}</div>`;
+        return `<div class="equipment-cell-chip no-copy${statusClass}" data-ui-mouseenter="show-equipment-overflow-tooltip:1" data-ui-mouseleave="hide-equipment-overflow-tooltip:1">${wrapped}</div>`;
     }
     const noSeries=mode==='no-series';
     const noInfo=mode==='no-info';
     const copyMode=noSeries?'no-series':(noInfo?'no-info':'copy');
     const ariaLabel=noSeries?'Sem série para copiar':(noInfo?'Sem informação para copiar':`Copiar ${copyText}`);
-    return `<button type="button" class="equipment-cell-chip${statusClass}" data-copy="${copyText}" data-copy-mode="${copyMode}" aria-label="${ariaLabel}" onmouseenter="showEquipmentOverflowTooltip(this)" onmouseleave="hideEquipmentOverflowTooltip()" onclick="copyEquipmentCell(this)">${wrapped}</button>`;
+    return `<button type="button" class="equipment-cell-chip${statusClass}" data-copy="${copyText}" data-copy-mode="${copyMode}" aria-label="${ariaLabel}" data-ui-mouseenter="show-equipment-overflow-tooltip:1" data-ui-mouseleave="hide-equipment-overflow-tooltip:1" data-ui-click="copy-equipment-cell:1">${wrapped}</button>`;
 }
 
 let equipmentOverflowTooltip=null;
@@ -5299,7 +5766,7 @@ function renderMobileEquipmentItem(e){
   mobileEquipmentDetailLine(isAccessory?'Saldo':'Status',equipmentStatusHtml(e)),
   `<div class="mobile-equipment-detail-line"><span class="mobile-equipment-detail-label">Ações:</span>${mobileEquipmentActions(e)}</div>`
  ].join('');
- return `<div class="mobile-equipment-item${opened?' open':''}" data-mobile-equipment-id="${esc(String(e.id))}"><div class="mobile-equipment-row">${main}<button type="button" class="mobile-equipment-toggle" aria-label="${opened?'Fechar':'Abrir'} detalhes do equipamento" aria-expanded="${opened?'true':'false'}" onclick="toggleMobileEquipmentDetail(this)"><span aria-hidden="true">▼</span></button></div><div class="mobile-equipment-details">${details}</div></div>`;
+ return `<div class="mobile-equipment-item${opened?' open':''}" data-mobile-equipment-id="${esc(String(e.id))}"><div class="mobile-equipment-row">${main}<button type="button" class="mobile-equipment-toggle" aria-label="${opened?'Fechar':'Abrir'} detalhes do equipamento" aria-expanded="${opened?'true':'false'}" data-ui-click="toggle-mobile-equipment-detail:1"><span aria-hidden="true">▼</span></button></div><div class="mobile-equipment-details">${details}</div></div>`;
 }
 function toggleMobileEquipmentDetail(button){
  const item=button.closest('.mobile-equipment-item');
@@ -5555,7 +6022,7 @@ function disassembleKit(id){if(!requirePermission('kits.disassemble'))return;con
 function renderKits(){
     const name=($('kitFilterName').value||'').toLowerCase().trim();
     const kits=state.kits.filter(k=>!name||`${k.id} ${k.name}`.toLowerCase().includes(name)).sort((a,b)=>new Date(b.updatedAt)-new Date(a.updatedAt));
-    $('kitGrid').innerHTML=kits.length?kits.map(k=>`<div class="card kit-card"><div class="kit-head"><div><h3>${esc(k.name)}</h3><div class="kit-meta">${esc(k.id)} · Criado ${fmtDate(k.createdAt)}</div><div class="kit-meta">Última alteração ${fmtDate(k.updatedAt)}</div></div><span class="badge ${k.ntrip?'badge-blue':'badge-green'}">${k.ntrip?'NTrip':'Completo'}</span></div><div class="kit-equipments">${k.equipmentIds.map(id=>{const e=getEquipment(id);const p=getProduct(e?.productId);return `<div class="kit-eq"><strong>${esc(productSiteName(p))}</strong><span>${esc(e?.series||'')} ${e?.type?'· Tipo: '+esc(e.type):''}${hceText(e)?' · '+esc(hceText(e)):''} · Cód. ${esc(e?.code||'')}</span></div>`}).join('')}</div><div class="kit-footer"><span class="hint">${k.equipmentIds.length} equipamento${k.equipmentIds.length===1?'':'s'}</span><div class="table-actions">${hasPermission('kits.print')?`<button class="btn btn-small btn-primary kit-print-button" ${safeEventAttrs("click","a34",[k.id])}>IMPRIMIR IDENTIFICAÇÃO</button>`:''}${hasPermission('kits.edit')?`<button class="btn btn-small" ${safeEventAttrs("click","a35",[k.id])}>EDITAR</button>`:''}${hasPermission('kits.disassemble')?`<button class="btn btn-small btn-danger" ${safeEventAttrs("click","a36",[k.id])}>DESMONTAR</button>`:''}</div></div></div>`).join(''):'<div class="card empty" style="grid-column:1/-1">Nenhum kit encontrado.</div>';
+    $('kitGrid').innerHTML=kits.length?kits.map(k=>`<div class="card kit-card"><div class="kit-head"><div><h3>${esc(k.name)}</h3><div class="kit-meta">${esc(k.id)} · Criado ${fmtDate(k.createdAt)}</div><div class="kit-meta">Última alteração ${fmtDate(k.updatedAt)}</div></div><span class="badge ${k.ntrip?'badge-blue':'badge-green'}">${k.ntrip?'NTrip':'Completo'}</span></div><div class="kit-equipments">${k.equipmentIds.map(id=>{const e=getEquipment(id);const p=getProduct(e?.productId);return `<div class="kit-eq"><strong>${esc(productSiteName(p))}</strong><span>${esc(e?.series||'')} ${e?.type?'· Tipo: '+esc(e.type):''}${hceText(e)?' · '+esc(hceText(e)):''} · Cód. ${esc(e?.code||'')}</span></div>`}).join('')}</div><div class="kit-footer"><span class="hint">${k.equipmentIds.length} equipamento${k.equipmentIds.length===1?'':'s'}</span><div class="table-actions">${hasPermission('kits.print')?`<button class="btn btn-small btn-primary kit-print-button" ${safeEventAttrs("click","a34",[k.id])}>IMPRIMIR IDENTIFICAÇÃO</button>`:''}${hasPermission('kits.edit')?`<button class="btn btn-small" ${safeEventAttrs("click","a35",[k.id])}>EDITAR</button>`:''}${hasPermission('kits.disassemble')?`<button class="btn btn-small btn-danger" ${safeEventAttrs("click","a36",[k.id])}>DESMONTAR</button>`:''}</div></div></div>`).join(''):'<div class="card empty" data-layout="grid-column-1-1">Nenhum kit encontrado.</div>';
 }
 
 function pdfEscapeText(value){
@@ -5991,7 +6458,7 @@ function openPdfBytes(bytes,title,preview=false){
  frame.title=title;
  frame.setAttribute('aria-hidden','true');
  frame.setAttribute('tabindex','-1');
- frame.style.cssText='position:fixed;left:-10000px;top:0;width:800px;height:600px;border:0;pointer-events:none;';
+ frame.className='label-print-frame';
  let started=false,disposed=false,watchdog=null,disposeTimer=null;
  const cleanup=()=>{
   if(disposed)return;
@@ -6687,7 +7154,7 @@ function showAuditArchive(){
  if(!auditArchive)return;
  const note=$('auditArchiveNotice');note.hidden=false;
  const when=new Date(auditArchive.exportedAt);const date=Number.isNaN(+when)?auditArchive.id:fmtDate(when);
- note.innerHTML=`<div><strong>Registro arquivado ${esc(auditArchive.id)}</strong><div>Histórico exportado em ${esc(date)} · ${auditArchive.records.length} registros · Somente leitura.</div></div><button class="btn" type="button" onclick="leaveAuditArchive(true)">VOLTAR AO HISTÓRICO ATUAL</button>`;
+ note.innerHTML=`<div><strong>Registro arquivado ${esc(auditArchive.id)}</strong><div>Histórico exportado em ${esc(date)} · ${auditArchive.records.length} registros · Somente leitura.</div></div><button class="btn" type="button" data-ui-click="leave-audit-archive:1">VOLTAR AO HISTÓRICO ATUAL</button>`;
  $('auditExport').style.display='none';
  $('auditHistoryHint').textContent='Visualizando arquivo importado. Estes registros não fazem parte do histórico atual do Supabase.';
  document.querySelectorAll('.nav button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page==='historico'));
