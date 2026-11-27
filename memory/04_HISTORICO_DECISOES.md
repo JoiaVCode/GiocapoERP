@@ -30,7 +30,17 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A liberdade permanente concedida aqui cobre os Markdown necessários em `memory/` e os commits diretos de documentação. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
-**Versão atual aprovada: v6.18.5 — aprovação explícita em 10/11/2026.**
+**Versão atual aprovada: v6.18.7 — aprovação explícita em 27/11/2026.**
+
+Implementação registrada na `main` no commit [`9fce08f`](https://github.com/JoiaVCode/GiocapoERP/commit/9fce08f92431a98678bf71dbc84070f15804b5f9).
+
+## Decisões e aprovação da v6.18.7
+
+A `v6.18.5_fix_patch` corrigiu o carregamento preso ao retornar à guia. A v6.18.6 preparou a CSP e teve revisão do retorno de recuperação de senha. Na v6.18.7 adotou-se CSP por meta tag para os dois HTMLs do ERP. O usuário optou por pular a homologação manual antes de aplicar a política, pediu um único commit direto na `main` e aprovou a versão em 27/11/2026.
+
+## Histórico preservado — aprovação anterior da v6.18.5
+
+**Versão aprovada naquele momento: v6.18.5 — aprovação explícita em 10/11/2026.**
 
 Base: `v6.18.4` aprovada; entrega aprovada é a revisão de `v6.18.5.html` com carregamento discreto e mensagens específicas. O usuário informou funcionamento geral e aprovou a revisão. Isso não comprova individualmente todos os testes físicos ou de dispositivos.
 
@@ -50,7 +60,7 @@ O usuário declarou “versão aprovada” em 10/11/2026. Essa aprovação cobre
 
 ## Histórico preservado — estado anterior à aprovação da v6.18.5
 
-As seções seguintes descrevem versões e decisões anteriores. O estado vigente é o registrado acima; referências a v6.18.5 como futura são históricas.
+As seções seguintes descrevem versões e decisões anteriores. Referências a versões futuras nestas seções descrevem o planejamento daquela época.
 
 **Versão atual aprovada: v6.18.4 — aprovação explícita em 09/11/2026.**
 
