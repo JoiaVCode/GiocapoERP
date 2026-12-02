@@ -1,5 +1,9 @@
 # Giocapo ERP — visão geral
 
+## Preferência de entrega de arquivos
+
+Ao entregar arquivos ao Eduardo, apresentar sempre o link direto para baixar o arquivo na conversa (por exemplo, `sandbox:/.../v6.18.8.html`). Priorizar esse link no lugar de um redirecionamento para a página da Biblioteca.
+
 ## Regra vigente de memory e acesso ao GitHub — 09/11/2026
 
 Esta regra substitui as orientações anteriores de manter documentação somente nos anexos/contexto e de exigir branch temporária para atualizar Markdown.
