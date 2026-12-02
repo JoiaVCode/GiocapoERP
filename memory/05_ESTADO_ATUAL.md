@@ -30,7 +30,13 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
-**Versão atual aprovada: v6.18.8 — aprovação explícita em 02/12/2026.**
+**Versão atual aprovada: v6.18.9 — aprovação explícita em 02/12/2026.**
+
+O index.html da main contém o HTML aprovado. Os testes em Chromium com CSP ativa cobriram a animação inicial, a transição para login, a falha de conexão e os estados de acesso da conta.
+
+## Histórico preservado — v6.18.8
+
+**Versão aprovada em 02/12/2026.** Publicação no commit `18113a4`.
 
 Os quatro atalhos foram verificados no Chromium com CSP ativa, conferindo a contagem de páginas do PDF e o modo de abertura selecionado. Também foi verificada a geração com local ausente. A impressão física na Zebra não foi validada nesses testes.
 

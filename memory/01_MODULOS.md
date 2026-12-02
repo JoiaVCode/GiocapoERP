@@ -30,7 +30,13 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
-**Versão atual aprovada: v6.18.8 — aprovação explícita em 02/12/2026.**
+**Versão atual aprovada: v6.18.9 — aprovação explícita em 02/12/2026.**
+
+O carregamento reproduz o cabeçalho cinza, a lateral amarela, os indicadores, os filtros e a tabela de Equipamentos. Os espaços reservados se adaptam à largura da tela e respeitam a preferência por movimento reduzido.
+
+## Histórico preservado — v6.18.8
+
+**Versão aprovada em 02/12/2026.** Publicação no commit `18113a4`.
 
 Na lista de Equipamentos, a ação **IMPRIMIR** dos seriados permite incluir a segunda página, com a etiqueta de local, usando Shift. A primeira página contém a identificação com série e EAN.
 

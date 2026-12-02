@@ -30,7 +30,13 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
-**Versão atual aprovada: v6.18.8 — aprovação explícita em 02/12/2026.**
+**Versão atual aprovada: v6.18.9 — aprovação explícita em 02/12/2026.**
+
+Em 02/12/2026, Eduardo aprovou o skeleton baseado na tela de Equipamentos. O carregamento ocupa a área do ERP e as ações de recuperação aparecem quando há falha na verificação.
+
+## Histórico preservado — v6.18.8
+
+**Versão aprovada em 02/12/2026.** Publicação no commit `18113a4`.
 
 Aprovada em 02/12/2026. A etiqueta de local passa a ser opcional para evitar gerar a segunda página em toda impressão. Shift controla a inclusão do local e Ctrl controla a abertura em nova aba.
 

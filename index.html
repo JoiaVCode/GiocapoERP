@@ -2,12 +2,12 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AKrSIDuHZYSPf0gJzb1Ze385PuOaUXgUHTCXH6RdpFM=' 'sha256-ElczhStqfoNzgw8eTrA2Wxg8vjpPOjyjAwn+dbRGRe4=' 'sha384-Rj26LVGvoeRVR6+mwQmFfcR3QOBEwT+ZmuCWpuiqeTzJpCs0ER4ITAWGb4Hiy3Ok'; script-src-attr 'none'; style-src 'sha256-UrO/94ylLUHt30DU/IOMBEMMJu5y6CBF/Lw0p32eAl8='; style-src-attr 'none'; img-src 'self' data:; connect-src https://dqmntzvnmfnlyjqbhffz.supabase.co wss://dqmntzvnmfnlyjqbhffz.supabase.co; frame-src blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AKrSIDuHZYSPf0gJzb1Ze385PuOaUXgUHTCXH6RdpFM=' 'sha256-l4GgOYdTAdhpYbLzqHmis1XF014WgzWwUWOETcUU9SY=' 'sha384-Rj26LVGvoeRVR6+mwQmFfcR3QOBEwT+ZmuCWpuiqeTzJpCs0ER4ITAWGb4Hiy3Ok'; script-src-attr 'none'; style-src 'sha256-TEi0uMucRct43i+YMT1DFGB2629MtC3qhSPyeVCkQfU='; style-src-attr 'none'; img-src 'self' data:; connect-src https://dqmntzvnmfnlyjqbhffz.supabase.co wss://dqmntzvnmfnlyjqbhffz.supabase.co; frame-src blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ERP | Giocapo</title>
-<!-- v6.18.8 -->
+<!-- v6.18.9 -->
 
 
 <style>
@@ -480,10 +480,59 @@ body.role-admin .admin-only.grid{display:grid!important}
  border-radius:12px;box-shadow:0 18px 55px rgba(0,0,0,.10);
  display:flex;align-items:center;gap:13px
 }
-.boot-spinner{
- width:22px;height:22px;border:3px solid #ddd;border-top-color:var(--primary);
- border-radius:50%;animation:giocapo-spin .75s linear infinite;flex:0 0 auto
+.boot-gate [hidden]{display:none}
+
+.boot-skeleton{position:absolute;inset:0;display:grid;grid-template-columns:var(--app-content-inset) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);overflow:hidden;pointer-events:none}
+.boot-head{grid-column:1/-1;background:#3a3a3a;padding:18px 24px;display:flex;align-items:center;gap:12px;height:82px}
+.boot-placeholder{display:block;height:12px;border-radius:5px;background-color:var(--bone,#e6e9eb);background-image:linear-gradient(100deg,transparent 27%,rgba(255,255,255,.4) 50%,transparent 73%);background-size:220% 100%;animation:giocapo-skeleton-wave 1.55s ease-in-out infinite}
+.boot-head{--bone:#626262}
+.boot-logo{width:120px;height:42px}
+.boot-brand{flex:1;min-width:0}
+.boot-title{width:min(135px,80%);height:20px}
+.boot-description{width:min(330px,90%);margin-top:8px}
+.boot-sync{width:96px;height:28px}
+.boot-avatar{width:42px;height:42px;border-radius:50%;--bone:var(--sidebar-color)}
+.boot-rail{background:var(--sidebar-color);padding:13px 6px 4px;display:flex;flex-direction:column;align-items:stretch;gap:5px;overflow:hidden}
+.boot-rail span{height:45px;flex:none;border-radius:8px;--bone:var(--sidebar-button)}
+.boot-rail span:first-child{--bone:#fff0a6;box-shadow:inset 3px 0 #7a5200}
+.boot-rail span:last-child{margin-top:auto}
+.boot-content{min-width:0;overflow:hidden}
+.boot-content .page-title>div{flex:1;min-width:0}
+.boot-heading{height:25px;width:min(155px,80%)}
+.boot-subtitle{height:15px;margin-top:7px;width:min(395px,95%)}
+.boot-action{height:37px;width:235px;max-width:100%;--bone:var(--primary)}
+.boot-metric-label{height:14px;width:74px;max-width:100%}
+.boot-value{height:30px;width:44px;margin-top:6px;--bone:#ffe39a}
+.boot-field-label{height:14px;width:63px}
+.boot-input,.boot-clear,.boot-print{height:37px;border:1px solid var(--border);border-radius:7px}
+.boot-clear{width:80px}
+.boot-print{width:142px;--bone:var(--primary);border:0}
+.boot-content .table-wrap{overflow:hidden}
+.boot-content th .boot-placeholder{width:46px;max-width:100%;margin:6px auto}
+.boot-content th:last-child .boot-placeholder{margin-left:0}
+.boot-content td .boot-placeholder{height:30px;border-radius:8px}
+.boot-content td:last-child .boot-placeholder{max-width:90px}
+.boot-content td:nth-child(7){--bone:#e6efdf}
+@media(max-width:700px){
+ .boot-head{grid-column:2;grid-row:1;height:64px;padding:9px 12px;gap:10px}
+ .boot-logo{width:72px;height:30px}
+ .boot-title{height:15px}
+ .boot-brand .boot-description{height:10px;width:70px}
+ .boot-sync{display:none}
+ .boot-rail{grid-row:1/3;padding:0}
+ .boot-rail span{display:none}
+ .boot-content.container{padding:12px 12px 24px 14px}
+ .boot-content .dashboard{grid-template-columns:1fr}
+ .boot-content .metric~.metric,.boot-content .toolbar>:not(.grow){display:none}
+ .boot-content .toolbar{padding:10px}
+ .boot-content .page-title>div{width:100%}
+ .boot-content .equipment-table{min-width:0}
+ .boot-content .equipment-table :is(th,td){width:auto;padding:8px 3px}
+ .boot-content .equipment-table :is(th,td):nth-child(n+5):nth-child(-n+7){display:none}
+ .boot-content .equipment-table :is(th,td):last-child{width:26px}
 }
+@keyframes giocapo-skeleton-wave{from{background-position:100% 0}to{background-position:-100% 0}}
+@media(prefers-reduced-motion:reduce){.boot-placeholder{animation:none;background-image:none}}
 .boot-text strong{display:block;font-size:13px}
 .boot-text span{display:block;margin-top:3px;color:var(--muted);font-size:11px}
 @keyframes giocapo-spin{to{transform:rotate(360deg)}}
@@ -1141,11 +1190,37 @@ body.access-blocked #mainApp,body.access-blocked .modal-backdrop,body.access-blo
 
 
 <div id="bootGate" class="boot-gate">
-  <div class="boot-card">
-    <div class="boot-spinner" aria-hidden="true"></div>
+  <div id="bootSkeleton" class="boot-skeleton" role="status" aria-label="Verificando sessão">
+<div class="boot-head" aria-hidden="true"><span class="boot-placeholder boot-logo"></span><div class="boot-brand"><span class="boot-placeholder boot-title"></span><span class="boot-placeholder boot-description"></span></div><span class="boot-placeholder boot-sync"></span><span class="boot-placeholder boot-avatar"></span></div>
+<div class="boot-rail" aria-hidden="true"><span class="boot-placeholder"></span><span class="boot-placeholder"></span><span class="boot-placeholder"></span><span class="boot-placeholder"></span><span class="boot-placeholder"></span><span class="boot-placeholder"></span><span class="boot-placeholder"></span><span class="boot-placeholder"></span><span class="boot-placeholder"></span></div>
+<div class="boot-content container" aria-hidden="true"><div class="page-title"><div><span class="boot-placeholder boot-heading"></span><span class="boot-placeholder boot-subtitle"></span></div><span class="boot-placeholder boot-action"></span></div><div class="dashboard"><div class="card metric"><span class="boot-placeholder boot-metric-label"></span><span class="boot-placeholder boot-value"></span></div><div class="card metric"><span class="boot-placeholder boot-metric-label"></span><span class="boot-placeholder boot-value"></span></div><div class="card metric"><span class="boot-placeholder boot-metric-label"></span><span class="boot-placeholder boot-value"></span></div><div class="card metric"><span class="boot-placeholder boot-metric-label"></span><span class="boot-placeholder boot-value"></span></div></div><div class="card toolbar"><div class="field grow"><span class="boot-placeholder boot-field-label"></span><span class="boot-placeholder boot-input"></span></div><div class="field"><span class="boot-placeholder boot-field-label"></span><span class="boot-placeholder boot-input"></span></div><div class="field"><span class="boot-placeholder boot-field-label"></span><span class="boot-placeholder boot-input"></span></div><span class="boot-placeholder boot-clear"></span><span class="boot-placeholder boot-print"></span></div><div class="card table-wrap"><table class="table equipment-table"><thead><tr><th><span class="boot-placeholder"></span></th><th><span class="boot-placeholder"></span></th><th><span class="boot-placeholder"></span></th><th><span class="boot-placeholder"></span></th><th><span class="boot-placeholder"></span></th><th><span class="boot-placeholder"></span></th><th><span class="boot-placeholder"></span></th><th><span class="boot-placeholder"></span></th></tr></thead><tbody>
+<tr><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td></tr>
+<tr><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td></tr>
+<tr><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td></tr>
+<tr><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td></tr>
+<tr><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td></tr>
+<tr><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td></tr>
+<tr><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td></tr>
+<tr><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td></tr>
+<tr><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td></tr>
+<tr><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td></tr>
+<tr><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td></tr>
+<tr><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td></tr>
+<tr><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td></tr>
+<tr><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td></tr>
+<tr><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td></tr>
+<tr><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td></tr>
+<tr><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td></tr>
+<tr><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td></tr>
+<tr><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td></tr>
+<tr><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td></tr>
+<tr><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td></tr>
+<tr><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td><td><span class="boot-placeholder"></span></td></tr></tbody></table></div></div>
+  </div>
+  <div id="bootFailure" class="boot-card" hidden>
     <div class="boot-text">
       <strong>Giocapo</strong>
-      <span>Verificando sessão...</span>
+      <span id="bootFailureMessage" role="status"></span>
       <div id="bootAccessActions" hidden data-layout="margin-top-12px"><button id="bootAccessRetry" type="button" class="btn btn-small">TENTAR NOVAMENTE</button><button id="bootAccessLogout" type="button" class="btn btn-small" data-layout="margin-top-8px">VOLTAR AO LOGIN</button></div>
     </div>
   </div>
@@ -2729,8 +2804,12 @@ const SUPABASE_CONFIG={
 };
 if (!window.supabase?.createClient) {
   const gate = document.getElementById('bootGate');
-  gate.querySelector('.boot-spinner').hidden = true;
-  gate.querySelector('.boot-text span').textContent = 'Não foi possível carregar a conexão do ERP. Verifique a internet e recarregue a página.';
+  document.getElementById('bootSkeleton').hidden = true;
+  document.getElementById('bootFailure').hidden = false;
+  document.getElementById('bootAccessActions').hidden = false;
+  document.getElementById('bootAccessRetry').addEventListener('click', () => location.reload());
+  document.getElementById('bootAccessLogout').hidden = true;
+  gate.querySelector('#bootFailureMessage').textContent = 'Não foi possível carregar a conexão do ERP. Verifique a internet e recarregue a página.';
   throw new Error('Biblioteca de conexão indisponível.');
 }
 const authReturnParams = new URLSearchParams(location.hash.slice(1));
@@ -3356,10 +3435,9 @@ function showAccessStatus(reason){
  if(!Object.hasOwn(accountMessages,reason)){
   $('accessStatus').hidden=true;
   const checking=reason==='checking';
-  const text=$('bootGate').querySelector('.boot-text');
-  text.querySelector('strong').textContent='Giocapo';
-  text.querySelector('span').textContent=checking?'Verificando sessão...':reason==='offline'?'Sem conexão. Conecte-se para verificar seu acesso.':'Não foi possível verificar seu acesso. Tente novamente.';
-  $('bootGate').querySelector('.boot-spinner').style.display=checking?'':'none';
+  $('bootSkeleton').hidden=!checking;
+  $('bootFailure').hidden=checking;
+  $('bootFailureMessage').textContent=checking?'':reason==='offline'?'Sem conexão. Conecte-se para verificar seu acesso.':'Não foi possível verificar seu acesso. Tente novamente.';
   $('bootAccessActions').hidden=checking;
   $('bootGate').classList.remove('hidden');
   return;
@@ -3429,6 +3507,7 @@ async function recheckAccess(){
  if(!currentSession||accessCheckBusy)return;
  accessCheckBusy=true;const check=++accessCheckSequence;const generation=accessGeneration;const userId=currentSession.user.id;
  try{
+  if(accessBlocked&&navigator.onLine)showAccessStatus('checking');
   const profile=await readAccessProfile(userId);
   if(check!==accessCheckSequence||generation!==accessGeneration||currentSession?.user?.id!==userId)return;
   if(!isApprovedAccess(profile)){blockOperationalAccess(profile);return;}
@@ -5083,7 +5162,7 @@ async function bootApp(){
     if(event==='SIGNED_OUT')setTimeout(()=>activateAuthenticatedSession(null),0);
   });
   try{
-    const {data:{session},error}=await supabaseClient.auth.getSession();
+    const {data:{session},error}=await awaitAccessStep(()=>supabaseClient.auth.getSession());
     if(authReturnError){
       await activateAuthenticatedSession(null);
       history.replaceState(null,'',location.pathname+location.search);
@@ -5105,7 +5184,7 @@ async function bootApp(){
     if(session&&hasPermission('history.view'))restoreAuditArchiveRoute();
   }catch(err){
     console.error('Falha ao verificar sessão:',err);
-    showLoginGate('Não foi possível verificar a sessão. Tente entrar novamente.');
+    if(!passwordRecoveryMode)showAccessStatus(navigator.onLine?'unverified':'offline');
   }
 }
 
@@ -7493,7 +7572,7 @@ document.querySelectorAll('.nav button[data-page]').forEach(btn=>{
   else renderSelected();
  });
 });
-$('bootAccessRetry').addEventListener('click',()=>recheckAccess());
+$('bootAccessRetry').addEventListener('click',()=>currentSession?recheckAccess():location.reload());
 $('bootAccessLogout').addEventListener('click',returnToLogin);
 $('accessRetry').addEventListener('click',()=>recheckAccess());
 $('accessLogout').addEventListener('click',returnToLogin);
