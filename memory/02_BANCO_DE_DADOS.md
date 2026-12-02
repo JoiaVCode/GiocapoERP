@@ -30,7 +30,15 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A liberdade permanente concedida aqui cobre os Markdown necessários em `memory/` e os commits diretos de documentação. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
-**Versão atual aprovada: v6.18.7 — aprovação explícita em 27/11/2026.**
+**Versão atual aprovada: v6.18.8 — aprovação explícita em 02/12/2026.**
+
+A v6.18.8 altera a geração local do PDF e o hash do script na CSP. A entrega não exige migração ou alteração no Supabase.
+
+Na data da aprovação, o `index.html` da `main` ainda estava na v6.18.7 (commit `9fce08f`). A v6.18.8 tem o HTML entregue, com publicação pendente.
+
+## Histórico preservado — aprovação anterior da v6.18.7
+
+**Versão aprovada naquele momento: v6.18.7 — aprovação explícita em 27/11/2026.**
 
 Implementação registrada na `main` no commit [`9fce08f`](https://github.com/JoiaVCode/GiocapoERP/commit/9fce08f92431a98678bf71dbc84070f15804b5f9).
 
