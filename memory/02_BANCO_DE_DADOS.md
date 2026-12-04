@@ -30,7 +30,13 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
-**Versão atual aprovada: v6.18.9 — aprovação explícita em 02/12/2026.**
+**Versão atual aprovada: v6.19.9-teste-zebra — aprovação explícita em 04/12/2026.**
+
+A migração `giocapo_zebra_pilot_queue` criou o schema `giocapo_print`, com `zebra_anchor` e `zebra_jobs`. As RPCs `giocapo_zebra_enqueue` e `giocapo_zebra_status` verificam a conta ativa e aprovada e as permissões de Equipamentos. A consulta de status é limitada ao solicitante. As RPCs `giocapo_zebra_claim` e `giocapo_zebra_finish` validam a credencial da estação. O cadastro armazena a impressão digital da credencial, gerada no PC da Zebra.
+
+## Histórico preservado — v6.18.9
+
+**Versão aprovada em 02/12/2026.** Publicação no [commit `1defe95`](https://github.com/JoiaVCode/GiocapoERP/commit/1defe95d10ecf8ab988e3f50608e0f79b32f417e).
 
 A v6.18.9 altera a interface e o tratamento da verificação de sessão no navegador. A publicação dispensa migrações no Supabase.
 

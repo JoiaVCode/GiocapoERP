@@ -2,12 +2,12 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AKrSIDuHZYSPf0gJzb1Ze385PuOaUXgUHTCXH6RdpFM=' 'sha256-l4GgOYdTAdhpYbLzqHmis1XF014WgzWwUWOETcUU9SY=' 'sha384-Rj26LVGvoeRVR6+mwQmFfcR3QOBEwT+ZmuCWpuiqeTzJpCs0ER4ITAWGb4Hiy3Ok'; script-src-attr 'none'; style-src 'sha256-TEi0uMucRct43i+YMT1DFGB2629MtC3qhSPyeVCkQfU='; style-src-attr 'none'; img-src 'self' data:; connect-src https://dqmntzvnmfnlyjqbhffz.supabase.co wss://dqmntzvnmfnlyjqbhffz.supabase.co; frame-src blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AKrSIDuHZYSPf0gJzb1Ze385PuOaUXgUHTCXH6RdpFM=' 'sha256-f4uzWPZUQBuHXyBR2Wr8F/l4MAkxRSyXrjcPyirpzpg=' 'sha384-Rj26LVGvoeRVR6+mwQmFfcR3QOBEwT+ZmuCWpuiqeTzJpCs0ER4ITAWGb4Hiy3Ok'; script-src-attr 'none'; style-src 'sha256-ZPHRCDjCSvbf+FpgiVhHvYn//OlsPreWUQAA0zKy8NU='; style-src-attr 'none'; img-src 'self' data:; connect-src https://dqmntzvnmfnlyjqbhffz.supabase.co wss://dqmntzvnmfnlyjqbhffz.supabase.co; frame-src blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ERP | Giocapo</title>
-<!-- v6.18.9 -->
+<title>ERP | Giocapo - Teste Zebra</title>
+<!-- v6.19.9-teste-zebra -->
 
 
 <style>
@@ -1183,6 +1183,8 @@ body.access-blocked #mainApp,body.access-blocked .modal-backdrop,body.access-blo
 [data-layout="font-weight-400"] { font-weight:400; }
 [data-layout="justify-content-center"] { justify-content:center; }
 [data-layout="grid-column-1-1"] { grid-column:1/-1; }
+#zebraPilotStatus[hidden] { display: none; }
+#zebraPilotStatus { align-items: center; justify-content: space-between; }
 .label-print-frame { position:fixed; left:-10000px; top:0; width:800px; height:600px; border:0; pointer-events:none; }
 </style>
 </head>
@@ -1369,6 +1371,10 @@ body.access-blocked #mainApp,body.access-blocked .modal-backdrop,body.access-blo
 <section id="equipamentos" class="page active">
 <div class="page-title"><div><h2>Equipamentos</h2><p>Cadastre, pesquise e acompanhe os equipamentos do estoque.</p></div><button class="btn btn-primary" data-permission="equipment.create" data-ui-click="open-equipment-modal:1">+ CADASTRAR EQUIPAMENTO</button></div>
 <div class="dashboard"><div class="card metric"><div class="label">Equipamentos</div><div class="value" id="mTotal">0</div></div><div class="card metric"><div class="label">Disponíveis</div><div class="value" id="mAvailable">0</div></div><div class="card metric"><div class="label">Em kits</div><div class="value" id="mInKit">0</div></div><div class="card metric"><div class="label">Kits ativos</div><div class="value" id="mKits">0</div></div></div>
+<div id="zebraPilotStatus" class="card toolbar" hidden>
+ <span id="zebraPilotMessage" role="status" aria-live="polite"></span>
+ <button type="button" class="btn btn-small" data-erp-click="zebra-status">Atualizar status</button>
+</div>
 <div class="card toolbar"><div class="field grow"><label>Pesquisar</label><input id="filterSearch" placeholder="Produto, código, local, série..." data-ui-input="render-equipment-table:1"></div><div class="field"><label>Disponibilidade</label><select id="filterStatus" data-ui-change="render-equipment-table:2"><option value="">Todos</option><option value="available">Disponível</option><option value="kit">Em kit</option></select></div><div class="field"><label>Categoria</label><select id="filterVariable" data-ui-change="render-equipment-table:2"><option value="">Todas</option><option value="Receptor">Receptor</option><option value="Coletora">Coletora</option><option value="Estação Total">Estação Total</option><option value="Laser">Laser</option><option value="Drone">Drone</option><option value="Ecobatímetro">Ecobatímetro</option><option value="Nível">Nível</option><option value="Rádio">Rádio</option><option value="Bateria">Bateria</option><option value="Lidar">Lidar</option><option value="Acessório">Acessório</option></select></div><button class="btn" data-ui-click="clear-equipment-filters:1">LIMPAR</button><div class="equipment-print-actions" data-permission="equipment.print"><button type="button" id="equipmentPrintToggle" class="btn btn-primary" aria-haspopup="true" aria-expanded="false" aria-controls="equipmentPrintMenu" data-ui-click="toggle-equipment-print-menu:1">Impressão ▼</button><div id="equipmentPrintMenu" class="equipment-print-menu" aria-label="Etiquetas avulsas"><button type="button" data-ui-click="close-equipment-print-menu:1">Imprimir O.S.</button><button type="button" data-ui-click="close-equipment-print-menu:2">Imprimir local</button><button type="button" title="Clique: imprimir · Ctrl+clique: abrir PDF" data-ui-click="print-consumption-label:1">Imprimir consumo</button></div></div></div>
 <div class="card table-wrap"><table class="table equipment-table"><thead><tr><th><div class="equipment-th-inner"><button type="button" class="equipment-column-sort" data-sort-field="code" aria-label="Classificar Código de A a Z" data-ui-click="toggle-equipment-column-sort:1"><span>Código</span><span class="equipment-column-arrow" aria-hidden="true">▼</span></button></div></th><th><div class="equipment-th-inner"><button type="button" class="equipment-column-sort" data-sort-field="location" aria-label="Classificar Local de A a Z" data-ui-click="toggle-equipment-column-sort:2"><span>Local</span><span class="equipment-column-arrow" aria-hidden="true">▼</span></button></div></th><th><div class="equipment-th-inner"><button type="button" class="equipment-column-sort" data-sort-field="product" aria-label="Classificar Produto de A a Z" data-ui-click="toggle-equipment-column-sort:3"><span>Produto</span><span class="equipment-column-arrow" aria-hidden="true">▼</span></button></div></th><th><div class="equipment-th-inner"><button type="button" class="equipment-column-sort" data-sort-field="software" aria-label="Classificar Software de A a Z" data-ui-click="toggle-equipment-column-sort:4"><span>Software</span><span class="equipment-column-arrow" aria-hidden="true">▼</span></button></div></th><th><div class="equipment-th-inner"><button type="button" class="equipment-column-sort" data-sort-field="series" aria-label="Classificar Série de A a Z" data-ui-click="toggle-equipment-column-sort:5"><span>Série</span><span class="equipment-column-arrow" aria-hidden="true">▼</span></button></div></th><th><div class="equipment-th-inner"><button type="button" class="equipment-column-sort" data-sort-field="type" aria-label="Classificar Tipo de A a Z" data-ui-click="toggle-equipment-column-sort:6"><span>Tipo</span><span class="equipment-column-arrow" aria-hidden="true">▼</span></button></div></th><th><div class="equipment-th-inner"><button type="button" class="equipment-column-sort" data-sort-field="status" aria-label="Classificar Status de A a Z" data-ui-click="toggle-equipment-column-sort:7"><span>Status</span><span class="equipment-column-arrow" aria-hidden="true">▼</span></button></div></th><th><div class="equipment-th-inner"><span>Ações</span></div></th></tr></thead><tbody id="equipmentTable"></tbody></table></div>
 <div id="equipmentMobileList" class="equipment-mobile-list" aria-label="Equipamentos em tabela compacta"></div>
@@ -2944,6 +2950,8 @@ function dispatchSafeEvent(event){
    case "a14": deleteEquipment(args[0]); break;
    case "a15": openDuplicateEquipment(args[0]); break;
    case "a16": printStandaloneEquipmentLabel(args[0],event); break;
+   case "zebra-send": sendZebraPilotJob(args[0],element); break;
+   case "zebra-status": refreshZebraPilotStatus(); break;
    case "a17": toggleEquipmentActions(args[0],element,args[1]); break;
    case "a18": toggleEquipmentGroup(args[0]); break;
    case "a19": openEquipmentModal(args[0]); break;
@@ -3448,6 +3456,7 @@ function showAccessStatus(reason){
  $('accessStatus').hidden=false;
 }
 function clearOperationalData(){
+ resetZebraPilot();
  for(const cleanup of activePdfCleanups)cleanup();activePdfCleanups.clear();
  cloudReady=false;pendingCloudSave=false;pendingCloudAction='';clearTimeout(syncTimer);syncTimer=null;
  stopRealtimeSync();stopUserPresence();
@@ -5507,7 +5516,7 @@ function equipmentRowActions(e){
     const duplicateBtn=hasPermission('equipment.duplicate')?`<button class="btn btn-small" ${safeEventAttrs("click","a15",[e.id])}>DUPLICAR</button>`:'';
     const balanceControls=accessoryBalanceActions(e);
     const printBtn=hasPermission('equipment.print')?`<button class="btn btn-small btn-primary" ${safeEventAttrs("click","a16",[e.id])} title="${isAccessoryEquipment(e)?'Clique: imprimir · Ctrl+clique: abrir PDF':'Clique: imprimir identificação · Shift+clique: incluir local · Ctrl+clique: abrir PDF em nova aba · Ctrl+Shift+clique: abrir PDF com local'}">IMPRIMIR</button>`:'';
-    const actions=[editBtn,deleteBtn,duplicateBtn,balanceControls,printBtn].filter(Boolean).join('');
+    const actions=[editBtn,deleteBtn,duplicateBtn,balanceControls,printBtn,zebraPilotButton(e)].filter(Boolean).join('');
     if(!actions)return '';
     const wrapperId=`equipment-actions-${e.id}`;
     const expanded=expandedEquipmentActions.has(e.id);
@@ -5822,7 +5831,7 @@ function mobileEquipmentActions(e){
   const top=[edit,duplicate].filter(Boolean).join('');
   return `<div class="mobile-equipment-actions mobile-accessory-actions">${top?`<div class="mobile-accessory-actions-primary">${top}</div>`:''}<div class="mobile-accessory-actions-bottom">${remove}${balance}</div></div>`;
  }
- const actions=[edit,duplicate,remove,balance].filter(Boolean).join('');
+ const actions=[edit,duplicate,remove,balance,zebraPilotButton(e)].filter(Boolean).join('');
  return actions?`<div class="mobile-equipment-actions">${actions}</div>`:'<span class="mobile-equipment-detail-label">Sem ações disponíveis</span>';
 }
 function mobileEquipmentDetailLine(label,content,mode='copy'){
@@ -6478,6 +6487,104 @@ function printOsLabel(ev){
  }catch(err){
    console.error(err);
    toast('Não foi possível gerar a etiqueta de O.S.');
+ }
+}
+
+const zebraRequestIds=new Map();
+let zebraLatestJob=null;
+let zebraRefreshTimer;
+let zebraStatusInFlight=null;
+
+function zebraPilotButton(equipment){
+ if(!hasPermission('equipment.print')||!hasPermission('equipment.view')||
+    isAccessoryEquipment(equipment)||!equipment.series||equipment.series==='N/S')return '';
+ return `<button type="button" class="btn btn-small" ${safeEventAttrs("click","zebra-send",[equipment.id])}>IMPRIMIR NA ZEBRA</button>`;
+}
+
+function resetZebraPilot(){
+ clearTimeout(zebraRefreshTimer);
+ zebraRequestIds.clear();
+ zebraLatestJob=null;
+ zebraStatusInFlight=null;
+ $('zebraPilotMessage').textContent='';
+ $('zebraPilotStatus').hidden=true;
+}
+
+function showZebraPilotMessage(message){
+ $('zebraPilotMessage').textContent=message;
+ $('zebraPilotStatus').hidden=false;
+}
+
+function updateZebraPilotStatus(data,job){
+ if(zebraLatestJob!==job||!accessTicketValid(job.ticket))return;
+ const labels={
+   queued:data.anchor_online?'Na fila da Zebra do estoque.':'Na fila. O PC da Zebra está sem conexão recente.',
+   processing:'O PC da Zebra está enviando a etiqueta.',
+   submitted:`Enviada à fila do Windows (trabalho ${data.spooler_job_id}).`,
+   failed:data.error_code==='label_invalid'?'Falha ao montar a etiqueta.':'O Windows não iniciou a impressão. Confira a fila local da Zebra.',
+   uncertain:'Envio sem confirmação. Confira a Zebra antes de imprimir outra vez.',
+   expired:'O pedido expirou sem ser enviado à Zebra.'
+ };
+ showZebraPilotMessage(`Zebra · ${job.code} · ${labels[data.status]||'Status indisponível.'}`);
+ const waiting=data.status==='queued'||data.status==='processing';
+ if(!waiting&&zebraRequestIds.get(job.equipmentId)===job.id)zebraRequestIds.delete(job.equipmentId);
+ if(waiting&&Date.now()<job.watchUntil){
+   zebraRefreshTimer=setTimeout(refreshZebraPilotStatus,3000);
+ }
+}
+
+async function refreshZebraPilotStatus(){
+ const job=zebraLatestJob;
+ if(!job||!accessTicketValid(job.ticket)||!hasPermission('equipment.print')||!hasPermission('equipment.view')||zebraStatusInFlight===job)return;
+ zebraStatusInFlight=job;
+ clearTimeout(zebraRefreshTimer);
+ try{
+   const {data,error}=await supabaseClient.rpc('giocapo_zebra_status',{p_job_id:job.id}).abortSignal(AbortSignal.timeout(10000));
+   if(zebraLatestJob!==job||!accessTicketValid(job.ticket))return;
+   if(error||!data)throw error||new Error('status');
+   updateZebraPilotStatus(data,job);
+ }catch(_){
+   if(zebraLatestJob!==job||!accessTicketValid(job.ticket))return;
+   showZebraPilotMessage(`Zebra · ${job.code} · Consulta indisponível. Use Atualizar status.`);
+ }finally{
+   if(zebraStatusInFlight===job)zebraStatusInFlight=null;
+ }
+}
+
+async function sendZebraPilotJob(equipmentId,button){
+ if(!requirePermission('equipment.print')||!requirePermission('equipment.view'))return;
+ const equipment=getEquipment(equipmentId);
+ if(!equipment){
+   toast('Equipamento não encontrado.');
+   return;
+ }
+ const ticket=accessGeneration;
+ let requestId;
+ try{
+   requestId=zebraRequestIds.get(equipmentId)||crypto.randomUUID();
+ }catch(_){
+   toast('Abra o Giocapo por HTTPS ou localhost para usar a Zebra.');
+   return;
+ }
+ zebraRequestIds.set(equipmentId,requestId);
+ const job={id:requestId,equipmentId,ticket,code:equipment.code,watchUntil:Date.now()+300000};
+ zebraLatestJob=job;
+ clearTimeout(zebraRefreshTimer);
+ button.disabled=true;
+ showZebraPilotMessage(`Zebra · ${job.code} · Enviando pedido…`);
+ try{
+   const {data,error}=await supabaseClient.rpc('giocapo_zebra_enqueue',{
+     p_request_id:requestId,p_equipment_id:equipmentId
+   }).abortSignal(AbortSignal.timeout(10000));
+   if(error)throw error;
+   if(accessTicketValid(ticket))updateZebraPilotStatus(data,job);
+ }catch(error){
+   if(!accessTicketValid(ticket)||zebraLatestJob!==job)return;
+   const known=['22023','42501'].includes(error?.code);
+   if(known&&zebraRequestIds.get(equipmentId)===requestId)zebraRequestIds.delete(equipmentId);
+   showZebraPilotMessage(`Zebra · ${job.code} · ${known?error.message:'Envio sem confirmação. Clique no mesmo equipamento para consultar ou reenviar o mesmo pedido.'}`);
+ }finally{
+   button.disabled=false;
  }
 }
 

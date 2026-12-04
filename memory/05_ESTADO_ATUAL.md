@@ -30,7 +30,13 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
-**Versão atual aprovada: v6.18.9 — aprovação explícita em 02/12/2026.**
+**Versão atual aprovada: v6.19.9-teste-zebra — aprovação explícita em 04/12/2026.**
+
+O usuário confirmou a impressão física no piloto e aprovou o fluxo remoto. O `index.html` recebe o mesmo HTML que foi testado. **Pendência:** ajustar a formatação da etiqueta ZPL para corresponder à etiqueta de identificação impressa pelo navegador e validar o resultado na Zebra.
+
+## Histórico preservado — v6.18.9
+
+**Versão aprovada em 02/12/2026.** Publicação no [commit `1defe95`](https://github.com/JoiaVCode/GiocapoERP/commit/1defe95d10ecf8ab988e3f50608e0f79b32f417e).
 
 O index.html da main contém o HTML aprovado. Os testes em Chromium com CSP ativa cobriram a animação inicial, a transição para login, a falha de conexão e os estados de acesso da conta.
 

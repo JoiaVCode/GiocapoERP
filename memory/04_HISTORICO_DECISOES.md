@@ -30,7 +30,13 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
-**Versão atual aprovada: v6.18.9 — aprovação explícita em 02/12/2026.**
+**Versão atual aprovada: v6.19.9-teste-zebra — aprovação explícita em 04/12/2026.**
+
+O [commit do piloto](https://github.com/JoiaVCode/GiocapoERP/commit/fff5938aaacb71cc3944e10544476f2c2d74560c) publicou a versão para validação. Em 04/12/2026 o usuário confirmou que a etiqueta impressa chegou à Zebra, relatou divergência na formatação e aprovou a versão testada. A aprovação promove o mesmo HTML ao `index.html`.
+
+## Histórico preservado — v6.18.9
+
+**Versão aprovada em 02/12/2026.** Publicação no [commit `1defe95`](https://github.com/JoiaVCode/GiocapoERP/commit/1defe95d10ecf8ab988e3f50608e0f79b32f417e).
 
 Em 02/12/2026, Eduardo aprovou o skeleton baseado na tela de Equipamentos. O carregamento ocupa a área do ERP e as ações de recuperação aparecem quando há falha na verificação.
 
