@@ -30,7 +30,19 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
-**Versão atual aprovada: v6.19.9-teste-zebra — aprovação explícita em 04/12/2026.**
+## Versão vigente — v6.19.13
+
+Aprovação em 04/12/2026. O commit desta atualização publica no `index.html` da `main` o mesmo HTML entregue para validação.
+
+- **ERP.** Botão único por ação e escolha de destino no perfil do computador. No celular, todas as ações de etiqueta autorizadas usam LAN.
+- **PC âncora.** GiocapoZebra v6.19.11, com suporte a páginas rasterizadas a partir dos PDFs da impressão local.
+- **Supabase.** Fila de impressão com suporte a todos os tipos de etiqueta desta versão e preferências protegidas por conta. As migrações já foram aplicadas.
+- **Validação registrada.** Testes em navegador com fila simulada cobriram nove fluxos, igualdade da imagem derivada do PDF local, sincronização entre contextos, contas distintas, falha de gravação e impressão móvel em LAN com a conta configurada para impressão local no computador. Os testes SQL cobriram isolamento, validação dos valores e perda de acesso após desativação.
+- **Validação física.** O piloto teve confirmação de saída na Zebra. O registro de aprovação da v6.19.13 não detalha uma nova conferência física de cada tipo de etiqueta e dos respectivos códigos.
+
+## Histórico preservado — piloto v6.19.9
+
+**Aprovação anterior em 04/12/2026.** [Commit de publicação do piloto](https://github.com/JoiaVCode/GiocapoERP/commit/d22490f39b1201de42858fbb018a266d59d930ca).
 
 O usuário confirmou a impressão física no piloto e aprovou o fluxo remoto. O `index.html` recebe o mesmo HTML que foi testado. **Pendência:** ajustar a formatação da etiqueta ZPL para corresponder à etiqueta de identificação impressa pelo navegador e validar o resultado na Zebra.
 

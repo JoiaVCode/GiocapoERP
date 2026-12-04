@@ -30,7 +30,18 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
-**Versão atual aprovada: v6.19.9-teste-zebra — aprovação explícita em 04/12/2026.**
+## Aprovação — v6.19.13, 04/12/2026
+
+O usuário aprovou a v6.19.13. Esta versão consolida o alinhamento com a impressão local iniciado na v6.19.11 e o botão único da v6.19.12. A aprovação vale para a v6.19.13, que incorpora as mudanças intermediárias.
+
+- **Layout.** Gerar o mesmo PDF para os dois destinos e rasterizá-lo para a Zebra na LAN. Aplicar a mesma regra também aos acessórios, equipamentos sem série, kits e etiquetas avulsas.
+- **Interface.** Concentrar a escolha de destino no menu do perfil no computador. Exibir as ações de impressão no celular e encaminhá-las via LAN.
+- **Preferências.** Salvar no Supabase por conta, com reuso da mesma estrutura pelas futuras preferências individuais. A regra mobile de impressão é aplicada no dispositivo.
+- **Publicação.** O HTML aprovado e a atualização da memória entram juntos no commit de publicação na `main`.
+
+## Histórico preservado — piloto v6.19.9
+
+**Aprovação anterior em 04/12/2026.** [Commit de publicação do piloto](https://github.com/JoiaVCode/GiocapoERP/commit/d22490f39b1201de42858fbb018a266d59d930ca).
 
 O [commit do piloto](https://github.com/JoiaVCode/GiocapoERP/commit/fff5938aaacb71cc3944e10544476f2c2d74560c) publicou a versão para validação. Em 04/12/2026 o usuário confirmou que a etiqueta impressa chegou à Zebra, relatou divergência na formatação e aprovou a versão testada. A aprovação promove o mesmo HTML ao `index.html`.
 

@@ -30,7 +30,21 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
-**Versão atual aprovada: v6.19.9-teste-zebra — aprovação explícita em 04/12/2026.**
+## Preferências por conta e impressão LAN — v6.19.13
+
+Aprovação em 04/12/2026. Migrações confirmadas no Supabase do Giocapo.
+
+| Migração | Efeito |
+|---|---|
+| `20261204164620` · `giocapo_zebra_pdf_bitmap` | Acrescenta trabalhos com páginas rasterizadas à fila já usada pela estação Zebra. |
+| `20261204170510` · `giocapo_zebra_all_label_types` | Publica `giocapo_zebra_enqueue_label` e `giocapo_zebra_label_status`. A solicitação valida o tipo de etiqueta, a conta, as permissões do módulo e os vínculos exigidos para equipamentos e kits. O status fica disponível ao solicitante. |
+| `20261204171432` · `giocapo_account_preferences` | Cria `public.account_preferences`. A chave primária é `(user_id, preference_key)` e o valor usa JSONB. A primeira chave, `print_destination`, aceita `local` ou `lan`. |
+
+A tabela de preferências mantém uma linha por conta e configuração. A FK para `app_users` exclui as preferências junto com a conta. A política RLS permite leitura e gravação somente ao titular com conta ativa e aprovada. As permissões para impressão continuam nas regras de cada módulo. Para adicionar uma preferência, incluir a chave e a validação correspondente na restrição do banco e usar a mesma rotina de gravação no ERP.
+
+## Histórico preservado — piloto v6.19.9
+
+**Aprovação anterior em 04/12/2026.** [Commit de publicação do piloto](https://github.com/JoiaVCode/GiocapoERP/commit/d22490f39b1201de42858fbb018a266d59d930ca).
 
 A migração `giocapo_zebra_pilot_queue` criou o schema `giocapo_print`, com `zebra_anchor` e `zebra_jobs`. As RPCs `giocapo_zebra_enqueue` e `giocapo_zebra_status` verificam a conta ativa e aprovada e as permissões de Equipamentos. A consulta de status é limitada ao solicitante. As RPCs `giocapo_zebra_claim` e `giocapo_zebra_finish` validam a credencial da estação. O cadastro armazena a impressão digital da credencial, gerada no PC da Zebra.
 

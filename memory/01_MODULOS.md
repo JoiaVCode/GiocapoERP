@@ -30,7 +30,19 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
-**Versão atual aprovada: v6.19.9-teste-zebra — aprovação explícita em 04/12/2026.**
+## Impressão e preferências — v6.19.13
+
+Aprovação em 04/12/2026.
+
+- **Perfil.** Abaixo de **Minha conta**, **Configuração de impressão** permite escolher entre impressão local e LAN no computador. A escolha é exclusiva e sincroniza pela conta.
+- **Equipamentos.** O botão único imprime seriados, equipamentos sem série e acessórios. O menu **Impressão** continua oferecendo as etiquetas avulsas de Local, O.S. e Consumo.
+- **Kits ativos.** O botão de identificação abre as opções de kit completo, identificação individual e etiqueta de local do equipamento.
+- **Celular.** Equipamentos, etiquetas avulsas e kits exibem as ações para quem tem as permissões correspondentes. A impressão usa LAN, e o seletor de destino fica oculto.
+- **PC âncora.** GiocapoZebra v6.19.11 recebe a versão rasterizada do mesmo PDF usado pelo navegador na impressão local. O painel acompanha os trabalhos da Zebra em todas as páginas.
+
+## Histórico preservado — piloto v6.19.9
+
+**Aprovação anterior em 04/12/2026.** [Commit de publicação do piloto](https://github.com/JoiaVCode/GiocapoERP/commit/d22490f39b1201de42858fbb018a266d59d930ca).
 
 Nas ações de Equipamentos, usuários com permissões de visualização e impressão podem solicitar a identificação remota de um seriado. O painel mostra fila, envio ao Windows, falha, expiração ou envio sem confirmação. A impressão pelo navegador segue disponível para conferir o modelo de referência.
 

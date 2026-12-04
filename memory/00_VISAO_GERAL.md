@@ -34,7 +34,19 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
-**Versão atual aprovada: v6.19.9-teste-zebra — aprovação explícita em 04/12/2026.**
+## Versão aprovada — v6.19.13
+
+Aprovação em 04/12/2026.
+
+O ERP usa um botão por ação de impressão. No computador, o destino é escolhido no menu do perfil em **Configuração de impressão**. No celular, as mesmas ações enviam as etiquetas via LAN ao PC que hospeda o GiocapoZebra.
+
+O navegador gera o mesmo PDF nos dois modos. Na LAN, o navegador rasteriza o PDF e envia as páginas pela fila do Supabase. O GiocapoZebra v6.19.11 recebe as páginas e as envia à Zebra conectada ao PC âncora.
+
+O Supabase sincroniza as preferências pessoais pelo ID da conta. A nova configuração de impressão é a primeira a usar essa estrutura, que também serve para futuras configurações como o tema da interface.
+
+## Histórico preservado — piloto v6.19.9
+
+**Aprovação anterior em 04/12/2026.** [Commit de publicação do piloto](https://github.com/JoiaVCode/GiocapoERP/commit/d22490f39b1201de42858fbb018a266d59d930ca).
 
 O Giocapo ganhou a opção **Imprimir na Zebra** para etiquetas de seriados. O navegador registra a solicitação no Supabase. O aplicativo Windows GiocapoZebra recebe o trabalho e o envia em ZPL para a Zebra ZD230 conectada por USB.
 

@@ -30,7 +30,20 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
-**Versão atual aprovada: v6.19.9-teste-zebra — aprovação explícita em 04/12/2026.**
+## Destino de impressão e preferências individuais — v6.19.13
+
+Aprovação em 04/12/2026.
+
+- Toda nova preferência individual do ERP deve sincronizar pela conta no Supabase. A conta deve recuperar a preferência ao entrar por outro computador ou navegador. Tema claro/escuro é um exemplo futuro.
+- No computador, a conta escolhe impressão local ou LAN em **Perfil → Configuração de impressão**. A impressão local é o padrão até a primeira escolha. O navegador pode importar a opção da v6.19.12 se a conta ainda não tiver uma escolha no Supabase. Uma opção já salva no Supabase tem prioridade.
+- No celular, o destino é sempre LAN. A preferência de computador da conta é preservada.
+- O destino se aplica a equipamentos seriados, sem série e acessórios, kit completo, identificação e local em kits, e etiquetas avulsas de Local, O.S. e Consumo. Cada ação continua sujeita à permissão do respectivo módulo.
+- Nos seriados, o clique normal gera a primeira página e `Shift` inclui a etiqueta de local. Na impressão local, `Ctrl` ou `Cmd` abre a prévia do PDF. Os dois destinos usam o mesmo PDF de origem.
+- **Enviada à fila do Windows** indica aceite pelo spooler. Se o envio ficar sem confirmação, conferir a Zebra ou consultar o pedido no painel antes de solicitar outra impressão.
+
+## Histórico preservado — piloto v6.19.9
+
+**Aprovação anterior em 04/12/2026.** [Commit de publicação do piloto](https://github.com/JoiaVCode/GiocapoERP/commit/d22490f39b1201de42858fbb018a266d59d930ca).
 
 A impressão remota cobre a identificação de seriados com QR da série e EAN-13. A estação busca a fila e usa a Zebra cadastrada no Windows. Pedidos ainda na fila expiram após 15 minutos. **Enviada à fila do Windows** indica aceite pelo spooler. Se o envio ficar sem confirmação, confira a impressora antes de solicitar outra etiqueta.
 
