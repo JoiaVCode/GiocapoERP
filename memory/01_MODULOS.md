@@ -30,6 +30,10 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
+## Identificação de equipamentos — v6.19.15, 07/12/2026
+
+O PDF de 103 × 30 mm usa o padrão dos exemplos Sankhya para impressão local e LAN. Nos seriados, inclusive na identificação individual de kit, o QR contém a série e a legenda reúne série, código e descrição. O EAN-13 apresenta dígitos agrupados, código e descrição. Acessórios e N/S preservam Local à esquerda e recebem o novo EAN à direita. A página adicional de Local e as etiquetas avulsas de Local mantêm o desenho anterior.
+
 ## Navegação mobile — v6.19.14
 
 Aprovação em 07/12/2026. No celular, a área de início do gesto que puxa a barra lateral passou de 48 a 60 px CSS a partir da borda esquerda (+25% só para a direita). O limite esquerdo, a largura visível e o gesto de fechar permanecem iguais.

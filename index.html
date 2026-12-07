@@ -2,12 +2,12 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AKrSIDuHZYSPf0gJzb1Ze385PuOaUXgUHTCXH6RdpFM=' 'sha256-vTd4Wxsca8GtI/ColJBQHzAAw7ugtolG2WdKLg1TC1Y=' 'sha256-TuWOqi8fSRZg6RhLa43pBlBdLrHU8/EfvkWQL6DNNZM=' 'sha384-Rj26LVGvoeRVR6+mwQmFfcR3QOBEwT+ZmuCWpuiqeTzJpCs0ER4ITAWGb4Hiy3Ok'; script-src-attr 'none'; style-src 'sha256-jn5pFVDCvuBECkrhJKSNdo0Sreihq17KApnZ0HjUuZA='; style-src-attr 'none'; img-src 'self' data:; connect-src https://dqmntzvnmfnlyjqbhffz.supabase.co wss://dqmntzvnmfnlyjqbhffz.supabase.co; frame-src blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AKrSIDuHZYSPf0gJzb1Ze385PuOaUXgUHTCXH6RdpFM=' 'sha256-8F4a2z/Iev+lE71IFuoEx13qB+Og5PE6Ito//KXr21g=' 'sha256-TuWOqi8fSRZg6RhLa43pBlBdLrHU8/EfvkWQL6DNNZM=' 'sha384-Rj26LVGvoeRVR6+mwQmFfcR3QOBEwT+ZmuCWpuiqeTzJpCs0ER4ITAWGb4Hiy3Ok'; script-src-attr 'none'; style-src 'sha256-jn5pFVDCvuBECkrhJKSNdo0Sreihq17KApnZ0HjUuZA='; style-src-attr 'none'; img-src 'self' data:; connect-src https://dqmntzvnmfnlyjqbhffz.supabase.co wss://dqmntzvnmfnlyjqbhffz.supabase.co; frame-src blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ERP | Giocapo</title>
-<!-- v6.19.14 -->
+<!-- v6.19.15 -->
 
 
 <style>
@@ -6235,35 +6235,94 @@ function ean13Bits(ean){
     for(let i=7;i<=12;i++)bits+=R[Number(ean[i])];
     return bits+'101';
 }
-function pdfEan13Command(ean,x,y,width,height){
-    const bits=ean13Bits(ean);if(!bits)return '';
-    const quiet=9,moduleW=width/(bits.length+(quiet*2));
-    let out='0 g\n';
-    for(let i=0;i<bits.length;i++){
-        if(bits[i]==='1'){
-            const px=x+(quiet+i)*moduleW;
-            const guard=i<3||(i>=45&&i<50)||i>=92;
-            const h=guard?height:height*.88;
-            out+=`${px.toFixed(2)} ${y.toFixed(2)} ${Math.max(.45,moduleW+.05).toFixed(2)} ${h.toFixed(2)} re f\n`;
-        }
-    }
-    return out;
+const sankhyaDescriptions=new Map([
+ ['1709','BIPE C/CAPA GM2A NAC2'],
+ ['7796','RECEPTOR DE DADOS GNSS i73+ TX/Rx']
+]);
+const labelGlyphWidths=[278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 278, 278, 584, 584, 584, 556, 1015, 667, 667, 722, 722, 667, 611, 778, 722, 278, 500, 667, 556, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 278, 278, 278, 469, 556, 333, 556, 556, 500, 556, 556, 278, 556, 556, 222, 222, 500, 222, 833, 556, 556, 556, 556, 333, 500, 278, 556, 500, 722, 500, 500, 500, 334, 260, 334, 584, 278, 278, 278, 278, 278, 278, 278, 278, 278, 278, 278, 278, 278, 278, 278, 278, 278, 278, 278, 278, 278, 278, 278, 278, 278, 278, 278, 278, 278, 278, 278, 278, 278, 278, 333, 556, 556, 556, 556, 260, 556, 333, 737, 370, 556, 584, 333, 737, 333, 400, 584, 333, 333, 333, 556, 537, 278, 333, 333, 365, 556, 834, 834, 834, 611, 667, 667, 667, 667, 667, 667, 1000, 722, 667, 667, 667, 667, 278, 278, 278, 278, 722, 722, 778, 778, 778, 778, 778, 584, 778, 722, 722, 722, 722, 667, 667, 611, 556, 556, 556, 556, 556, 556, 889, 500, 556, 556, 556, 556, 278, 278, 278, 278, 556, 556, 556, 556, 556, 556, 556, 584, 611, 556, 556, 556, 556, 500, 556, 500];
+function labelUnits(text){
+ return Array.from(text).reduce((total,ch)=>total+(labelGlyphWidths[ch.charCodeAt(0)-32]||556),0)/1000;
+}
+function sankhyaText(text,center,baseline,size,width){
+ const scale=Math.min(1,width/(size*labelUnits(text)));
+ const left=center-size*labelUnits(text)*scale/2;
+ return `BT /F1 ${size} Tf ${(100*scale).toFixed(3)} Tz 1 0 0 1 ${left.toFixed(3)} ${baseline} Tm (${pdfEscapeText(text)}) Tj ET\n`;
+}
+function sankhyaCaption(text,serialSide){
+ const center=serialSide?149:457.5;
+ const width=serialSide?274:289;
+ const size=serialSide?14.6:16.5;
+ const words=text.trim().split(/\s+/);
+ let split=words.length;
+ if(labelUnits(text)*size>width){
+  split=1;
+  while(split<words.length-1&&labelUnits(words.slice(0,split+1).join(' '))*size<=width)split++;
+  while(split>1&&labelUnits(words.slice(split).join(' '))>width/size&&
+    labelUnits(words.slice(0,split+1).join(' '))<labelUnits(words.slice(split).join(' ')))split++;
+ }
+ const top=words.slice(0,split).join(' ');
+ const bottom=words.slice(split).join(' ');
+ if(!bottom)return sankhyaText(top,center,17,size,width);
+ const fit=Math.min(size,width/Math.max(labelUnits(top),labelUnits(bottom)));
+ const fontSize=Math.max(12,fit);
+ return sankhyaText(top,center,serialSide?25:26,fontSize,width)+sankhyaText(bottom,center,serialSide?8:6,fontSize,width);
+}
+function sankhyaBarcode(ean,serial){
+ const bits=ean13Bits(ean);
+ if(!bits)throw new Error('EAN inválido.');
+ const start=347.5,unit=185.5/95;
+ const top=serial?175:176;
+ let stream='';
+ for(let i=0;i<bits.length;){
+  if(bits[i]==='0'){i++;continue}
+  const from=i;
+  while(bits[i]==='1')i++;
+  const guard=from<3||(from>=45&&from<50)||from>=92;
+  const base=top-(guard?121:113);
+  stream+=`${(start+from*unit).toFixed(3)} ${base} ${((i-from)*unit).toFixed(3)} ${top-base} re f\n`;
+ }
+ for(let i=0;i<13;i++){
+  const x=i===0?335:start+unit*((i<=6?3:50)+7*((i-1)%6+.5));
+  stream+=sankhyaText(ean[i],x,top-128,17,10.6);
+ }
+ return stream;
+}
+function sankhyaQr(series){
+ const value=String(series).trim();
+ if(!value)throw new Error('Série vazia para o QR Code.');
+ const qr=new StockQRCode(-1,StockQRErrorCorrectLevel.L);
+ if(/^\d+$/.test(value)){
+  qr.dataList.push({mode:1,getLength:()=>value.length,write(buffer){
+   for(let i=0;i<value.length;i+=3){
+    const group=value.slice(i,i+3);
+    buffer.put(Number(group),group.length*3+1);
+   }
+  }});
+ }else qr.addData(value);
+ qr.make();
+ qr.makeImpl(false,0);
+ const n=qr.getModuleCount(),dx=143/n,dy=65/n;
+ let stream='';
+ for(let r=0;r<n;r++){
+  for(let c=0;c<n;c++){
+   if(qr.isDark(r,c))stream+=`${(76+c*dx).toFixed(3)} ${(143-(r+1)*dy).toFixed(3)} ${(dx+.02).toFixed(3)} ${(dy+.02).toFixed(3)} re f\n`;
+  }
+ }
+ return stream;
+}
+function sankhyaIdentification(e,serial){
+ const code=String(e.code);
+ const name=sankhyaDescriptions.get(code)||productLabelName(getProduct(e.productId));
+ const caption=code+' - '+name;
+ const ean=generateEanFromCode(code);
+ let stream='q 0 g 0.482593 0 0 0.480447 0 0 cm\n';
+ if(serial){
+  stream+=sankhyaQr(e.series);
+  stream+=sankhyaCaption('S/N: '+e.series+' - '+caption,true);
+ }
+ return stream+sankhyaBarcode(ean,serial)+sankhyaCaption(caption,false)+'Q\n';
 }
 
-function qrMatrix(text){
- const value=String(text??'').trim();
- if(!value)throw new Error('Série vazia para o QR Code.');
- const qr=new StockQRCode(-1,StockQRErrorCorrectLevel.M);
- qr.addData(value);
- qr.make();
- const n=qr.getModuleCount(),matrix=Array.from({length:n},()=>Array(n).fill(0));
- for(let row=0;row<n;row++)for(let col=0;col<n;col++)matrix[row][col]=qr.isDark(row,col)?1:0;
- return matrix;
-}
-function pdfQr(text,x,y,size){
- const m=qrMatrix(String(text)),q=4,u=size/(m.length+q*2);let s='0 g\n';
- for(let r=0;r<m.length;r++)for(let c=0;c<m.length;c++)if(m[r][c])s+=`${(x+(q+c)*u).toFixed(2)} ${(y+(q+m.length-1-r)*u).toFixed(2)} ${(u+.03).toFixed(2)} ${(u+.03).toFixed(2)} re f\n`;return s;
-}
 function pdfDoc(stream){
  const mm=72/25.4,W=103*mm,H=30*mm,o=[];
  o[1]='<< /Type /Catalog /Pages 2 0 R >>';o[2]='<< /Type /Pages /Kids [3 0 R] /Count 1 >>';
@@ -6298,42 +6357,7 @@ function pdfDocPages(streams){
 }
 
 function buildKitLabelPdf(k,serialized,e){
- const mm=72/25.4,H=30*mm,L=50*mm,RX=53*mm,R=50*mm,M=3*mm,lx=M,lw=L-2*M,rx=RX+M,rw=R-2*M;
- const product=productLabelName(getProduct(e.productId))||'';
- const info=`${e.code||''} S/N: ${e.series||''}`;
- const infoY=M+7.2,productY=M;
- let s='';
-
- s+=pdfTextCommand(k.name,lx,H-M-8.5,10,lw,true,'center');
- let qs=19*mm;
- s+=pdfQr(e.series,(L-qs)/2,M+7.4,qs);
-
- let infoFs=7.0;
- while(pdfApproxWidth(info,infoFs,true)>lw&&infoFs>5.2)infoFs-=.2;
- s+=pdfTextCommand(info,lx,infoY,infoFs,lw,true,'center');
-
- if(product){
-  let productFs=6.2;
-  while(pdfApproxWidth(product,productFs,true)>lw&&productFs>4.8)productFs-=.2;
-  s+=pdfTextCommand(product,lx,productY,productFs,lw,true,'center');
- }
-
- s+=pdfTextCommand(k.name,rx,H-M-8.5,10,rw,true,'center');
- let ean=getCode(e.codeId)?.ean||'',bh=11.5*mm,by=M+21.7;
- s+=pdfEan13Command(ean,rx,by,rw,bh);
- s+=pdfTextCommand(ean,rx,by-5.6,5.8,rw,true,'center');
-
- infoFs=7.0;
- while(pdfApproxWidth(info,infoFs,true)>rw&&infoFs>5.2)infoFs-=.2;
- s+=pdfTextCommand(info,rx,infoY,infoFs,rw,true,'center');
-
- if(product){
-  let productFs=6.2;
-  while(pdfApproxWidth(product,productFs,true)>rw&&productFs>4.8)productFs-=.2;
-  s+=pdfTextCommand(product,rx,productY,productFs,rw,true,'center');
- }
-
- return pdfDoc(s);
+ return buildStandaloneEquipmentLabelPdf(e);
 }
 
 function isAccessoryEquipment(e){
@@ -6342,75 +6366,20 @@ function isAccessoryEquipment(e){
 
 
 function buildStandaloneEquipmentLabelPdf(e,asStream=false){
- const mm=72/25.4,H=30*mm,L=50*mm,RX=53*mm,R=50*mm,M=3*mm,lx=M,lw=L-2*M,rx=RX+M,rw=R-2*M;
- const title='CPE - SP';
- const info=`${e.code||''} S/N: ${e.series||''}`;
- const product=productLabelName(getProduct(e.productId))||'';
- const infoY=M+7.2,productY=M;
- let s='';
-
- s+=pdfTextCommand(title,lx,H-M-8.5,10,lw,true,'center');
- let qs=19*mm;s+=pdfQr(e.series,(L-qs)/2,M+7.4,qs);
-
- let infoFs=7.0;
- while(pdfApproxWidth(info,infoFs,true)>lw&&infoFs>5.2)infoFs-=.2;
- s+=pdfTextCommand(info,lx,infoY,infoFs,lw,true,'center');
-
- if(product){
-  let productFs=6.2;
-  while(pdfApproxWidth(product,productFs,true)>lw&&productFs>4.8)productFs-=.2;
-  s+=pdfTextCommand(product,lx,productY,productFs,lw,true,'center');
- }
-
- s+=pdfTextCommand(title,rx,H-M-8.5,10,rw,true,'center');
- let ean=getCode(e.codeId)?.ean||'',bh=11.5*mm,by=M+21.7;
- s+=pdfEan13Command(ean,rx,by,rw,bh);
- s+=pdfTextCommand(ean,rx,by-5.6,5.8,rw,true,'center');
-
- infoFs=7.0;
- while(pdfApproxWidth(info,infoFs,true)>rw&&infoFs>5.2)infoFs-=.2;
- s+=pdfTextCommand(info,rx,infoY,infoFs,rw,true,'center');
-
- if(product){
-  let productFs=6.2;
-  while(pdfApproxWidth(product,productFs,true)>rw&&productFs>4.8)productFs-=.2;
-  s+=pdfTextCommand(product,rx,productY,productFs,rw,true,'center');
- }
-
- return asStream?s:pdfDoc(s);
+ const stream=sankhyaIdentification(e,true);
+ return asStream?stream:pdfDoc(stream);
 }
 
-
 function buildAccessoryEanLabelPdf(e){
- const mm=72/25.4,H=30*mm,L=50*mm,RX=53*mm,R=50*mm,M=3*mm,lx=M,lw=L-2*M,rx=RX+M,rw=R-2*M;
- const title='CPE - SP',ean=generateEanFromCode(e.code),product=productLabelName(getProduct(e.productId))||'';
- const info=[e.code,'N/S'].filter(Boolean).join(' ');
- const infoY=M+7.2,productY=M;
+ const mm=72/25.4,H=30*mm,L=50*mm,M=3*mm,lx=M,lw=L-2*M;
  let s='';
-
  s+=pdfTextCommand('LOCAL',lx,H-M-9.5,10,lw,true,'center');
  const location=String(e.location||'').trim()||'-';
  let locationFs=24;
  while(pdfApproxWidth(location,locationFs,true)>lw&&locationFs>12)locationFs-=.5;
  s+=pdfTextCommand(location,lx,(H-locationFs)/2,locationFs,lw,true,'center');
 
- s+=pdfTextCommand(title,rx,H-M-8.5,10,rw,true,'center');
- const barcodeHeight=11.8*mm;
- const barcodeY=M+21.4;
- s+=pdfEan13Command(ean,rx,barcodeY,rw,barcodeHeight);
- s+=pdfTextCommand(ean,rx,barcodeY-5.6,5.8,rw,true,'center');
-
- let infoFs=6.8;
- while(pdfApproxWidth(info,infoFs,true)>rw&&infoFs>5.0)infoFs-=.2;
- s+=pdfTextCommand(info,rx,infoY,infoFs,rw,true,'center');
-
- if(product){
-  let productFs=6.2;
-  while(pdfApproxWidth(product,productFs,true)>rw&&productFs>4.8)productFs-=.2;
-  s+=pdfTextCommand(product,rx,productY,productFs,rw,true,'center');
- }
-
- return pdfDoc(s);
+ return pdfDoc(s+sankhyaIdentification(e,false));
 }
 
 function pdfApproxWidthLabel(text,fontSize,bold=false){
