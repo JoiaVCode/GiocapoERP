@@ -30,6 +30,12 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
+## Em teste — v6.19.14 (07/12/2026)
+
+- **Navegação mobile.** A faixa para iniciar o gesto de abrir a barra pela borda esquerda vai de 48 a 60 px CSS (+25%). A borda inicial e o gesto de fechamento mantêm os limites existentes.
+- **Validação.** Chromium com sessão simulada verificou limites de abertura, fechamento, rolagem vertical, toque com modal aberto e ausência do gesto no desktop. Pendente validar no aparelho e obter aprovação.
+- **Base.** v6.19.13 no index da main em `fd92326`. O HTML candidato foi entregue separadamente com hash da CSP recalculado.
+
 ## Versão vigente — v6.19.13
 
 Aprovação em 04/12/2026. O commit desta atualização publica no `index.html` da `main` o mesmo HTML entregue para validação.
