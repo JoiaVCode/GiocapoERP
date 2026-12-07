@@ -30,6 +30,14 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
+## Em teste — v6.19.15, 07/12/2026
+
+Identificação de equipamentos, acessórios, N/S e itens individuais de kit conforme exemplos Sankhya. QR com a série e legenda com série, código e descrição. EAN-13 com dígitos agrupados, código e descrição. PDF de 103 × 30 mm compartilhado pelos destinos local e LAN. O resumo de kit completo, O.S. e Consumo têm finalidade própria.
+
+Os códigos 1709 e 7796 usam as descrições dos PDFs. Para outros códigos, o HTML utiliza o nome do produto até receber o catálogo de descrições por código. A base publicada é a v6.19.14 (`9e52788`).
+
+Teste em Chromium com dados simulados e leitura digital do bitmap LAN confirmou os dois EANs e o QR da série. Comparação com a base confirmou igualdade da área de Local no acessório, da página adicional e da etiqueta avulsa. Pendentes impressão física, comparação pelo usuário e aprovação.
+
 ## Versão vigente — v6.19.14
 
 Aprovação em 07/12/2026. O commit desta atualização promove ao `index.html` da `main` o mesmo HTML entregue para validação.
