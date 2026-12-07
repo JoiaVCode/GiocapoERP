@@ -30,13 +30,15 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
-## Em teste — v6.19.14 (07/12/2026)
+## Versão vigente — v6.19.14
 
-- **Navegação mobile.** A faixa para iniciar o gesto de abrir a barra pela borda esquerda vai de 48 a 60 px CSS (+25%). A borda inicial e o gesto de fechamento mantêm os limites existentes.
-- **Validação.** Chromium com sessão simulada verificou limites de abertura, fechamento, rolagem vertical, toque com modal aberto e ausência do gesto no desktop. Pendente validar no aparelho e obter aprovação.
-- **Base.** v6.19.13 no index da main em `fd92326`. O HTML candidato foi entregue separadamente com hash da CSP recalculado.
+Aprovação em 07/12/2026. O commit desta atualização promove ao `index.html` da `main` o mesmo HTML entregue para validação.
 
-## Versão vigente — v6.19.13
+- **Navegação.** No celular, a área de início do gesto que puxa a barra lateral passou de 48 a 60 px CSS a partir da borda esquerda (+25% só para a direita). O limite esquerdo, a largura visível e o gesto de fechar permanecem iguais.
+- **Validação.** Chromium com toque e sessão simulados verificou as bordas de abertura, o fechamento, a rolagem vertical, o modal aberto e a ausência do gesto no desktop. A aprovação foi explícita. Não houve relato detalhado de teste em aparelho nesta conversa.
+- **Base.** v6.19.13 na `main` em `fd92326`. Hash da CSP do script recalculado.
+
+## Histórico preservado — v6.19.13
 
 Aprovação em 04/12/2026. O commit desta atualização publica no `index.html` da `main` o mesmo HTML entregue para validação.
 
