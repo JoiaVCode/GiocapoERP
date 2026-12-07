@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "br.com.giocapo.erp",
+      "sha256_cert_fingerprints": [
+        "99:5E:3B:AB:90:69:99:04:01:19:96:D8:EA:15:EA:28:42:6F:5D:EB:4A:90:6B:F5:C8:3D:CB:64:37:F7:88:21"
+      ]
+    }
+  }
+]
