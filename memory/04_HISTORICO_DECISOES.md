@@ -30,6 +30,10 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
+## Aprovação — v6.19.17, 11/12/2026
+
+O usuário aprovou o novo login. A composição partiu do CPE Control como referência e adotou uma ilustração topográfica própria. Para limitar o custo de renderização, o acabamento de vidro usa uma superfície opaca com reflexos e grão estáticos no cartão de login, sem desfoque em tempo real.
+
 ## Aprovação — v6.19.16, 11/12/2026
 
 O usuário aprovou manter o skeleton nas verificações de sessão e nas falhas temporárias. O aviso genérico foi removido desse fluxo. Reprovação ou desativação confirmada passa a receber uma orientação de contato com um administrador. O HTML aprovado e a documentação são promovidos no mesmo commit.

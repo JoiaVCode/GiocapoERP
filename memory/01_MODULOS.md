@@ -30,6 +30,12 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
+## Interface de acesso — v6.19.17, 11/12/2026
+
+- Duas colunas em telas largas e marca acima do formulário em telas estreitas.
+- Vidro fosco simulado por gradientes e uma textura PNG estática de aproximadamente 3 KB. O efeito se limita ao fundo branco de “Acesse sua conta”. Os controles ficam em primeiro plano.
+- A autenticação continua por e-mail e senha. Cadastro, recuperação de senha, exibição de senha e calculadora de diárias preservam seus fluxos.
+
 ## Verificação de sessão — v6.19.16, 11/12/2026
 
 - A abertura do ERP e a revalidação de acesso usam o skeleton de Equipamentos enquanto aguardam uma confirmação.

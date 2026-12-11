@@ -30,9 +30,17 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
-## Versão vigente — v6.19.16
+## Versão vigente — v6.19.17
 
-Aprovada em 11/12/2026. O commit desta atualização promove o HTML aprovado a `index.html` na `main`. A base é a v6.19.15 (`0ccc7e5`).
+Aprovada em 11/12/2026. O commit desta atualização promove o HTML aprovado a `index.html` na `main`. A base é a v6.19.16 (`b9cd813`).
+
+- Login responsivo com identidade CPE/Giocapo e relevo topográfico estático. Grão e reflexos aparecem somente no fundo branco do cartão “Acesse sua conta”.
+- Chrome validou a navegação entre as telas de acesso, o controle de exibição de senha e a calculadora em quatro tamanhos de tela com autenticação simulada. O acabamento final foi conferido em desktop e celular.
+- Os scripts são idênticos aos da v6.19.16. A assinatura CSP do CSS foi conferida.
+
+## Histórico preservado — v6.19.16
+
+Aprovada em 11/12/2026. Publicação em `b9cd813`, com base na v6.19.15 (`0ccc7e5`).
 
 - O skeleton permanece visível durante a verificação e entre tentativas. Em caso de falha com conexão, o ERP tenta novamente após 2,5 segundos. A reconexão retoma a verificação.
 - Reprovação e desativação confirmadas mostram mensagens específicas com orientação de contato. Perfil pendente ou ausente continua bloqueado no skeleton. Ausência de sessão confirmada abre o login.
