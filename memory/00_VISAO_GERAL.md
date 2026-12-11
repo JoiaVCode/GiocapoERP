@@ -34,6 +34,10 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
+## Versão aprovada — v6.19.16
+
+Aprovada em 11/12/2026. O ERP mantém o skeleton de Equipamentos enquanto verifica a sessão e durante falhas temporárias. A tela de acesso orienta o contato com um administrador quando o cadastro está reprovado ou a conta está desativada.
+
 ## Versão aprovada — v6.19.13
 
 Aprovação em 04/12/2026.

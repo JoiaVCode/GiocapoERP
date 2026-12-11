@@ -30,6 +30,10 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
+## Aprovação — v6.19.16, 11/12/2026
+
+O usuário aprovou manter o skeleton nas verificações de sessão e nas falhas temporárias. O aviso genérico foi removido desse fluxo. Reprovação ou desativação confirmada passa a receber uma orientação de contato com um administrador. O HTML aprovado e a documentação são promovidos no mesmo commit.
+
 ## Aprovação — v6.19.15, 07/12/2026
 
 O usuário aprovou a padronização das identificações pelos modelos Sankhya em ambos os destinos. Os códigos 1709 e 7796 usam as descrições dos exemplos fornecidos. Para os demais, vale o nome cadastrado no Giocapo até a disponibilização do catálogo completo. A versão foi promovida junto com esta documentação.

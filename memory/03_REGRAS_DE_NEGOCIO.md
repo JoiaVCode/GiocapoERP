@@ -30,6 +30,12 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
+## Regras da verificação de sessão — v6.19.16, 11/12/2026
+
+- Falhas temporárias e perfis ausentes ou pendentes mantêm o skeleton e a área operacional bloqueada. Com conexão, a nova tentativa é agendada 2,5 segundos após a falha. Quando o navegador fica offline, a verificação retoma ao reconectar.
+- Somente cadastro reprovado ou conta aprovada com atividade desmarcada recebe a tela explicativa. A orientação é contatar um administrador para revisar a reprovação ou solicitar a reativação.
+- Em operação normal, o monitor mantém a consulta a cada 10 segundos e o bloqueio após mais de 30 segundos sem verificação válida. A liberação da área exige um perfil ativo e aprovado.
+
 ## Etiquetas — v6.19.15, 07/12/2026
 
 Os códigos 1709 e 7796 usam as descrições dos exemplos fornecidos. Para os demais, vale o nome cadastrado no Giocapo até a disponibilização do catálogo completo. O QR codifica somente a série. A descrição e o código aparecem nas legendas.
@@ -83,7 +89,7 @@ Base: `v6.18.4` aprovada; entrega aprovada é a revisão de `v6.18.5.html` com c
 
 A migração `giocapo_v6_18_5_require_active_approved_access` foi aplicada em 09/11/2026; o ajuste visual de 10/11 não exigiu nova alteração no banco. Commit de publicação do HTML v6.18.5 não conferido nesta aprovação; não presumir publicação por este registro.
 
-## Regras vigentes da sessão e bloqueio
+## Regras da sessão e bloqueio na v6.18.5
 
 - Operações e verificações administrativas pertinentes exigem conta ativa e aprovada. Contas pendentes/rejeitadas/desativadas/removidas não recebem dados operacionais.
 - Criação pendente: informar que ainda não foi aprovada por administrador, orientar aguardar 24 a 48 horas ou contatar administrador. O prazo é orientação textual, não aprovação automática nem SLA implementado.

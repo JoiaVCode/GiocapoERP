@@ -30,9 +30,18 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
-## Versão vigente — v6.19.15
+## Versão vigente — v6.19.16
 
-Aprovação em 07/12/2026. O commit desta atualização publica o HTML aprovado em `index.html`. Base v6.19.14 (`9e52788`).
+Aprovada em 11/12/2026. O commit desta atualização promove o HTML aprovado a `index.html` na `main`. A base é a v6.19.15 (`0ccc7e5`).
+
+- O skeleton permanece visível durante a verificação e entre tentativas. Em caso de falha com conexão, o ERP tenta novamente após 2,5 segundos. A reconexão retoma a verificação.
+- Reprovação e desativação confirmadas mostram mensagens específicas com orientação de contato. Perfil pendente ou ausente continua bloqueado no skeleton. Ausência de sessão confirmada abre o login.
+- Chrome com respostas simuladas validou novas tentativas de sessão e de perfil, reconexão, desativação, reprovação, perfil pendente ou ausente e recuperação de senha. A validação não usou contas de produção.
+- Foram atualizadas as assinaturas dos blocos CSS e JavaScript na CSP do HTML. A versão não exige migração de banco.
+
+## Histórico preservado — v6.19.15
+
+Aprovação em 07/12/2026. Publicação em `0ccc7e5`, com base na v6.19.14 (`9e52788`).
 
 O PDF de 103 × 30 mm usa o padrão dos exemplos Sankhya para impressão local e LAN. Nos seriados, inclusive na identificação individual de kit, o QR contém a série e a legenda reúne série, código e descrição. O EAN-13 apresenta dígitos agrupados, código e descrição. Acessórios e N/S preservam Local à esquerda e recebem o novo EAN à direita. A página adicional de Local e as etiquetas avulsas de Local mantêm o desenho anterior.
 

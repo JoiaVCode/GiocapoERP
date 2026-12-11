@@ -30,6 +30,12 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
+## Verificação de sessão — v6.19.16, 11/12/2026
+
+- A abertura do ERP e a revalidação de acesso usam o skeleton de Equipamentos enquanto aguardam uma confirmação.
+- Reprovação e desativação confirmadas exibem mensagens distintas, com orientação para contatar um administrador e opção de voltar ao login.
+- Quando a verificação confirma a ausência de sessão, o ERP abre o login. O fluxo de recuperação de senha continua acessível.
+
 ## Identificação de equipamentos — v6.19.15, 07/12/2026
 
 O PDF de 103 × 30 mm usa o padrão dos exemplos Sankhya para impressão local e LAN. Nos seriados, inclusive na identificação individual de kit, o QR contém a série e a legenda reúne série, código e descrição. O EAN-13 apresenta dígitos agrupados, código e descrição. Acessórios e N/S preservam Local à esquerda e recebem o novo EAN à direita. A página adicional de Local e as etiquetas avulsas de Local mantêm o desenho anterior.
