@@ -30,6 +30,12 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
+## Interface do ERP — v6.19.18, 11/12/2026
+
+- Fundos e painéis recebem vidro fosco. Em celulares, a aparência vem de gradientes estáticos, inclusive na barra lateral.
+- As curvas de nível aparecem no cabeçalho e no skeleton. A poligonal se realça com ponteiro, foco do perfil ou toque.
+- A marca do cabeçalho é um SVG embutido traçado a partir do PNG original. A sombra ampla do título usa desfoque de 6 px no desktop e 3 px no celular, com 44% de opacidade.
+
 ## Interface de acesso — v6.19.17, 11/12/2026
 
 - Duas colunas em telas largas e marca acima do formulário em telas estreitas.

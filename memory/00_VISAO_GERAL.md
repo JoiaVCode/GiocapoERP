@@ -34,7 +34,11 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
-## Versão aprovada — v6.19.17
+## Versão aprovada — v6.19.18
+
+Aprovada em 11/12/2026. O ERP ganhou vidro fosco nos fundos e painéis, com desfoque real no desktop compatível e acabamento estático no celular. O cabeçalho topográfico traz a marca CPE em SVG embutido e o título com sombra.
+
+## Histórico preservado — v6.19.17
 
 Aprovada em 11/12/2026. O login ganhou fundo escuro, ilustração topográfica estática, painel de acesso claro e botão amarelo. No celular, a marca aparece acima do formulário. O vidro fosco é simulado no fundo branco do cartão com reflexos e grão estático.
 

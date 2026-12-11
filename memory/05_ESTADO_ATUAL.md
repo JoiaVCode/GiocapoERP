@@ -30,7 +30,16 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
-## Versão vigente — v6.19.17
+## Versão vigente — v6.19.18
+
+Aprovada em 11/12/2026. O commit desta atualização promove a candidata aprovada a `index.html` na `main`, com base na v6.19.17 (`6a5fc0e`).
+
+- Vidro fosco nos fundos e painéis, com desfoque real no desktop compatível e gradientes estáticos no celular. A estrutura de exibição dos dados e os controles foram preservados.
+- Cabeçalho com curvas de nível e poligonal interativa, marca CPE em SVG embutido e sombras ajustadas na marca e no título. O mapa também aparece no skeleton de sessão.
+- A validação local no Chrome conferiu controles e dimensões, ausência de desfoque no mobile e realce por ponteiro, foco e toque emulado. O desempenho no Moto E7 físico segue sem validação documentada.
+- O `index.html` da v6.19.18 dispensa `assets/logo.png`. Um rollback isolado para a v6.19.17 exige restaurar o PNG junto com o HTML.
+
+## Histórico preservado — v6.19.17
 
 Aprovada em 11/12/2026. O commit desta atualização promove o HTML aprovado a `index.html` na `main`. A base é a v6.19.16 (`b9cd813`).
 
