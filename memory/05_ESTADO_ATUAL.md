@@ -30,7 +30,15 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
-## Versão vigente — v6.19.19
+## Versão vigente — v6.19.20
+
+Aprovada em 15/12/2026. O commit [8f69c93](https://github.com/JoiaVCode/GiocapoERP/commit/8f69c935d038a057334172746c090cf953cd7038) promoveu o HTML aprovado a `index.html` sobre a v6.19.19.
+
+- Tema claro por padrão e modo escuro em grafite, com seletor no perfil. Preferência local por conta e navegador, sem alteração no banco ou na estrutura dos registros.
+- Cabeçalho com marca branca sombreada, curvas de nível sem marcações fixas e medição manual no desktop. Novo ícone de Equipamentos e contraste reforçado nos diálogos do tema escuro.
+- Testes locais no Chrome com contas simuladas em 1440, 390 e 320 px verificaram CSP, troca de tema por clique e teclado, recarga, isolamento entre contas, estilos dos 17 diálogos, medição com Shift e Esc e ausência de medição por toque. O desempenho no Moto E7 físico ainda não foi validado.
+
+## Histórico preservado — v6.19.19
 
 Aprovada em 15/12/2026. O commit desta atualização promove o HTML aprovado a `index.html` na `main`, com base na v6.19.18 (`13affe8`).
 

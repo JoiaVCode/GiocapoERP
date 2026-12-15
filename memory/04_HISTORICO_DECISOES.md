@@ -30,6 +30,10 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
+## Aprovação — v6.19.20, 15/12/2026
+
+O usuário aprovou a interface com temas claro e escuro, o novo ícone vetorial de Equipamentos e o cabeçalho sem marcações fixas. A preferência é local por conta para manter o esquema de dados e as preferências de impressão existentes. Os gradientes são estáticos e a medição continua exclusiva do desktop.
+
 ## Aprovação — v6.19.19, 15/12/2026
 
 O usuário aprovou a substituição da arte rasterizada pelas curvas de nível em SVG e a medição ilustrativa no desktop. O cursor passa a usar a mira nativa na área do mapa e volta imediatamente ao ponteiro ao sair. A leitura mostra pixels CSS em tempo real, com texto sem contorno e alinhamento ao segmento. O mapa móvel é decorativo.

@@ -30,6 +30,13 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
+## Temas e navegação — v6.19.20, 15/12/2026
+
+- No menu do usuário, o seletor Claro/Escuro aparece abaixo de Configuração de impressão. No celular, aparece depois de Minha conta. O estado é anunciado como interruptor e pode ser alterado pelo teclado.
+- O navegador guarda a preferência em `giocapo_theme:<uid>` e usa `giocapo_theme` na entrada e no skeleton até identificar a conta. Uma conta sem preferência inicia no modo claro. Não há sincronização entre dispositivos.
+- A marca, o título e o subtítulo usam branco com sombra. No tema escuro, o cabeçalho combina #fac123 e grafite, a lateral tem amarelo mais suave, o indicador de sincronização tem fundo escuro e os diálogos sobre fundo escurecido têm contorno luminoso discreto.
+- O SVG de Equipamentos usa a cor do contexto na navegação e no histórico. Cabeçalho e skeleton mostram apenas o relevo como arte de fundo. As medições manuais mantêm o comportamento descrito na v6.19.19.
+
 ## Mapa do cabeçalho — v6.19.19, 15/12/2026
 
 - O SVG mantém as curvas de nível nítidas em diferentes resoluções. A mira nativa aparece sobre o mapa em computadores com mouse e volta imediatamente ao cursor comum ao sair.
