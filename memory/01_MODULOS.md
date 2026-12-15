@@ -30,6 +30,12 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
+## Mapa do cabeçalho — v6.19.19, 15/12/2026
+
+- O SVG mantém as curvas de nível nítidas em diferentes resoluções. A mira nativa aparece sobre o mapa em computadores com mouse e volta imediatamente ao cursor comum ao sair.
+- Até três cliques definem dois segmentos. A distância em pixels CSS acompanha a prévia e fica junto ao segmento confirmado. Shift trava a direção em passos de 45°. Esc limpa a medição. Um quarto clique inicia outra.
+- No celular, o mapa usa opacidade de 35% e a medição por toque fica desativada.
+
 ## Interface do ERP — v6.19.18, 11/12/2026
 
 - Fundos e painéis recebem vidro fosco. Em celulares, a aparência vem de gradientes estáticos, inclusive na barra lateral.

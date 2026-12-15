@@ -30,7 +30,15 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
-## Versão vigente — v6.19.18
+## Versão vigente — v6.19.19
+
+Aprovada em 15/12/2026. O commit desta atualização promove o HTML aprovado a `index.html` na `main`, com base na v6.19.18 (`13affe8`).
+
+- Cabeçalho e skeleton usam curvas de nível em SVG. No desktop, a medição mostra pixels CSS em tempo real, com até três pontos, trava angular de 45° via Shift e limpeza via Esc. As linhas confirmadas permanecem ao sair do mapa.
+- No celular, a arte fica com 35% de opacidade e sem interação por toque.
+- A validação local no Chrome cobriu a atualização das distâncias, os encaixes horizontal, vertical e diagonal, a troca imediata do cursor e a ausência de medição por toque em tamanhos de tela emulados.
+
+## Histórico preservado — v6.19.18
 
 Aprovada em 11/12/2026. O commit desta atualização promove a candidata aprovada a `index.html` na `main`, com base na v6.19.17 (`6a5fc0e`).
 

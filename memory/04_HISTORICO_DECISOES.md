@@ -30,6 +30,10 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
+## Aprovação — v6.19.19, 15/12/2026
+
+O usuário aprovou a substituição da arte rasterizada pelas curvas de nível em SVG e a medição ilustrativa no desktop. O cursor passa a usar a mira nativa na área do mapa e volta imediatamente ao ponteiro ao sair. A leitura mostra pixels CSS em tempo real, com texto sem contorno e alinhamento ao segmento. O mapa móvel é decorativo.
+
 ## Aprovação — v6.19.18, 11/12/2026
 
 O usuário aprovou o vidro fosco limitado aos fundos e painéis, o cabeçalho topográfico interativo e a vetorização da marca CPE. A versão móvel simula o vidro com gradientes estáticos devido ao histórico de lentidão da barra lateral em celulares do estoque. O usuário autorizou remover `assets/logo.png` após confirmar que a nova versão está no ar.
