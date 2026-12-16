@@ -2,12 +2,12 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ywFkCRcQEj7J9MwhvJYlGIk8dSogD8GbkMtMLZl0DI4=' 'sha256-wMk0Udxzvc8CdcbFMU9O09CioXJ+BhkNB5uvmGG66C0=' 'sha256-AKrSIDuHZYSPf0gJzb1Ze385PuOaUXgUHTCXH6RdpFM=' 'sha256-E4I+bZBfk7ixFSupM0lq+uN1i9fp7XsFpDhNjNFSqpA=' 'sha256-dvF4VFXu3zwSh8o5PibiyDrShcE7zvyreS/L2ZpucoM=' 'sha384-Rj26LVGvoeRVR6+mwQmFfcR3QOBEwT+ZmuCWpuiqeTzJpCs0ER4ITAWGb4Hiy3Ok'; script-src-attr 'none'; style-src 'sha256-rV5Fcpi4r56iV4YCRT7Fmrgf9XuLRNZbOgfhkBmU4h4='; style-src-attr 'none'; img-src 'self' data:; connect-src https://dqmntzvnmfnlyjqbhffz.supabase.co wss://dqmntzvnmfnlyjqbhffz.supabase.co; frame-src blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ywFkCRcQEj7J9MwhvJYlGIk8dSogD8GbkMtMLZl0DI4=' 'sha256-wMk0Udxzvc8CdcbFMU9O09CioXJ+BhkNB5uvmGG66C0=' 'sha256-AKrSIDuHZYSPf0gJzb1Ze385PuOaUXgUHTCXH6RdpFM=' 'sha256-lXbjbmDcDtoIVX+ZdwMCQw8GA7vLQgxYrSEV+ilrVZY=' 'sha256-dvF4VFXu3zwSh8o5PibiyDrShcE7zvyreS/L2ZpucoM=' 'sha384-Rj26LVGvoeRVR6+mwQmFfcR3QOBEwT+ZmuCWpuiqeTzJpCs0ER4ITAWGb4Hiy3Ok'; script-src-attr 'none'; style-src 'sha256-wp4+sBVBbU3kjX7HkGeQ+sKQamZjJp/Ibny6canbW80='; style-src-attr 'none'; img-src 'self' data:; connect-src https://dqmntzvnmfnlyjqbhffz.supabase.co wss://dqmntzvnmfnlyjqbhffz.supabase.co; frame-src blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ERP | Giocapo</title>
-<!-- v6.20.1 — APROVADA -->
+<!-- v6.20.5 — APROVADA -->
 
 
 <script id="initial-theme">
@@ -1842,6 +1842,21 @@ body.access-blocked #mainApp,body.access-blocked .modal-backdrop,body.access-blo
 #lanPages canvas{display:block;width:100%;height:auto;background:white;box-shadow:0 2px 10px #0002;border-radius:3px}
 
 #lanPreview #lanSend{width:auto;min-height:42px}
+#lanCopiesGroup{display:flex;flex:0 0 auto;align-items:center;gap:4px;color:var(--text);font-size:12px}
+#lanCopiesControl{display:flex;align-items:stretch;box-sizing:border-box;width:43.2px;height:30px;border:1px solid var(--border);border-radius:6px;background:var(--surface);transition:border-color .15s;flex:none}
+#lanCopiesControl:focus-within{border-color:#fac123;box-shadow:0 0 0 2px rgb(250 193 35 / 24%)}
+#lanCopiesControl:has([aria-invalid=true]){border-color:#be4845}
+#lanCopies{box-sizing:border-box;flex:1 1 0;width:0;min-width:0;min-height:0;height:100%;padding:0;text-align:center;font:inherit;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;border:0;border-radius:5px 0 0 5px;background:transparent;color:var(--text);outline:none}
+#lanCopiesArrows{display:grid;grid-template-rows:1fr 1fr;width:17.4px;flex:none;border-inline-start:1px solid var(--border)}
+#lanPreview #lanCopiesArrows button{display:grid;place-items:center;box-sizing:border-box;width:100%;min-height:0;padding:0;border:0;border-radius:0 5px 0 0;background:transparent;color:var(--text);transition:background .15s}
+#lanPreview #lanCopiesArrows button+button{border-top:1px solid var(--border);border-radius:0 0 5px 0}
+#lanPreview #lanCopiesArrows button:hover:not(:disabled),#lanPreview #lanCopiesArrows button:focus-visible{background:var(--primary-soft);color:var(--text)}
+#lanPreview #lanCopiesArrows button:focus-visible{outline:2px solid #fac123;outline-offset:-2px}
+#lanPreview #lanCopiesArrows button:disabled{opacity:.4;cursor:default}
+#lanPreview #lanCopiesArrows svg{width:10px;height:10px;stroke-width:2}
+#lanRateNotice{margin:0 12px 8px;padding:9px 12px;border-left:3px solid #fac123;border-radius:8px;background:var(--primary-soft);color:var(--text);font-size:13px;flex:none}
+#lanRateClock,#lanSend{font-variant-numeric:tabular-nums}
+@media(max-width:570px){#lanCopiesGroup{display:grid;gap:4px}}
 #lanPreview #lanGear{width:42px;height:42px;padding:0;display:grid;place-items:center}
 #lanPreview svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
 #lanOptions{position:absolute;right:10px;bottom:calc(100% - 3px);width:min(320px,100% - 20px);padding:8px;background:var(--surface);border:1px solid var(--border);border-radius:13px;box-shadow:0 8px 32px #0003;max-height:52dvh;overflow:auto}
@@ -2356,12 +2371,23 @@ body.access-blocked #mainApp,body.access-blocked .modal-backdrop,body.access-blo
   </div>
   <div id="lanToolbar"><span id="lanSize">103 × 30 mm</span><button id="lanScale" type="button" class="btn btn-small" aria-label="Alternar tamanho da prévia em milímetros ou pixels" aria-pressed="false">mm</button></div>
   <div id="lanPages" tabindex="0" role="region" aria-label="Páginas da impressão"></div>
+  <div id="lanRateNotice" hidden><strong role="status">Limite de 12 pedidos em 60 segundos.</strong> Próxima impressão em <b id="lanRateClock"></b>.</div>
   <div id="lanNotice" role="status" hidden></div><label id="lanConfirm" hidden><input type="checkbox" id="lanAck"> Conferi a impressora e quero continuar</label>
   <div class="modal-footer">
    <div id="lanDeviceStatus">
     <button type="button" id="lanDeviceName" aria-controls="lanDevices" aria-live="polite"><span>Dispositivo:</span><span class="sync-dot" aria-hidden="true"></span><bdi id="lanDeviceText"></bdi></button>
     <button type="button" id="lanDeviceInfo" hidden aria-label="Como sincronizar um dispositivo" aria-describedby="lanDeviceTip" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.3"/></svg></button>
     <span role="tooltip" id="lanDeviceTip">Inicie o Giocapo LAN em um dispositivo autorizado. Depois, clique em Dispositivo e atualize a lista.</span>
+   </div>
+   <div id="lanCopiesGroup">
+    <label for="lanCopies">Cópias</label>
+    <div id="lanCopiesControl">
+     <input type="text" id="lanCopies" value="1" inputmode="numeric" pattern="[0-9]+" autocomplete="off">
+     <div id="lanCopiesArrows">
+      <button type="button" id="lanCopiesPlus" aria-label="Aumentar cópias"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
+      <button type="button" id="lanCopiesMinus" aria-label="Diminuir cópias" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+     </div>
+    </div>
    </div>
    <button type="button" class="btn btn-primary" id="lanSend">Enviar para impressão</button>
    <button type="button" class="btn" id="lanGear" aria-label="Configurações de impressão" aria-expanded="false" aria-controls="lanOptions">
@@ -7651,7 +7677,90 @@ function routeLabelPdf(bytes,title,preview,source,subjectId=null,equipmentId=nul
 const lanJobs=new Map();
 const lanWindow=15*60*1000;
 const lanStates=new Set(['queued','processing','submitted','failed','uncertain','expired']);
-let lanAttempts=[];
+const lanRateDeadlines=new Map();
+let lanRateTimer;
+function lanCopiesValue(){
+ const text=$('lanCopies').value;
+ const copies=Number(text);
+ return /^[0-9]+$/.test(text)&&copies>=1&&copies<=100?copies:0;
+}
+function lanCopiesText(copies){
+ return copies+(copies===1?' cópia':' cópias');
+}
+function lanRateKey(uid){
+ return 'giocapo_lan_rate:'+new URL(SUPABASE_CONFIG.URL).hostname+':'+uid;
+}
+function lanRateSeconds(error){
+ try{
+   const details=typeof error.details==='string'?JSON.parse(error.details):error.details;
+   const seconds=details?.retry_after_seconds;
+   return details?.reason==='lan_rate_limit'&&Number.isFinite(seconds)&&seconds>0&&seconds<=60?seconds:0;
+ }catch{return 0}
+}
+function lanSetRate(uid,seconds){
+ const deadline=Date.now()+seconds*1000;
+ const key=lanRateKey(uid);
+ lanRateDeadlines.set(key,deadline);
+ try{localStorage.setItem(key,String(deadline))}catch{}
+ renderLanSubmitControls(lanDraft);
+}
+function lanRateRemaining(uid){
+ if(!uid)return 0;
+ const key=lanRateKey(uid);
+ let deadline=lanRateDeadlines.get(key)||0;
+ try{
+   const stored=localStorage.getItem(key);
+   if(stored!==null)deadline=Number(stored)||0;
+   if(!Number.isFinite(deadline))deadline=0;
+   if(stored!==null&&deadline<=Date.now())localStorage.removeItem(key);
+ }catch{}
+ const remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000));
+ if(!remaining)lanRateDeadlines.delete(key);
+ return remaining;
+}
+function renderLanSubmitControls(panel){
+ clearTimeout(lanRateTimer);
+ if(!lanPanelValid(panel)||panel.manager)return;
+ const remaining=lanRateRemaining(panel.uid);
+ const copies=lanCopiesValue();
+ const target=panel.devices.find(d=>d.device_id===panel.selected);
+ const busy=!!panel.busy;
+ $('lanCopies').disabled=busy;
+ $('lanCopies').setAttribute('aria-invalid',String(!copies));
+ $('lanCopiesMinus').disabled=busy||copies<=1;
+ $('lanCopiesPlus').disabled=busy||!copies||copies>=100;
+ $('lanAck').disabled=busy;
+ $('lanRateNotice').hidden=!remaining;
+ if(remaining){
+   const clock=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0');
+   lanText($('lanRateClock'),clock);
+   lanText($('lanSend'),'Aguarde '+$('lanRateClock').textContent);
+   lanRateTimer=setTimeout(()=>renderLanSubmitControls(panel),1000);
+ }else{
+   lanText($('lanSend'),busy?'Verificando…':panel.again?'Confirmar nova impressão':'Enviar para impressão');
+ }
+ $('lanSend').disabled=busy||!!remaining||!copies||!!panel.again&&!$('lanAck').checked||!panel.ready||!target?.online;
+}
+window.addEventListener('storage',event=>{
+ const uid=currentSession?.user?.id;
+ if(!uid||event.key!==null&&event.key!==lanRateKey(uid))return;
+ lanRateDeadlines.delete(lanRateKey(uid));
+ renderLanSubmitControls(lanDraft);
+});
+document.addEventListener('visibilitychange',()=>{
+ if(!document.hidden&&lanDraft)renderLanSubmitControls(lanDraft);
+});
+function lanForgetJob(job){
+ clearTimeout(job.timer);
+ clearTimeout(job.cleanup);
+ lanJobs.delete(job.id);
+ job.option?.remove();
+ const picker=$('lanJobPicker');
+ picker.hidden=lanJobs.size<2;
+ if(!lanJobs.size)$('lanJobStatus').hidden=true;
+ else lanShowJob(lanJobs.get(picker.value));
+}
+
 function resetLanPrinting(){
  if(lanDraft)closeModal('lanPreview');
  if(lanPanel?.manager)closeModal('lanManager');
@@ -7662,7 +7771,7 @@ function resetLanPrinting(){
    job.controller?.abort();
  }
  lanJobs.clear();
- lanAttempts=[];
+ clearTimeout(lanRateTimer);
  lanMemory.clear();
  $('lanJobPicker').replaceChildren();
  $('lanJobMessage').textContent='';
@@ -7682,6 +7791,7 @@ function lanRecord(job){
    lanJobs.set(job.id,job);
    const option=new Option(new Date().toLocaleTimeString('pt-BR')+' · '+job.name+' · '+job.title,job.id);
    picker.prepend(option);
+   job.option=option;
    picker.hidden=lanJobs.size<2;
    job.cleanup=setTimeout(()=>{
      clearTimeout(job.timer);
@@ -7705,11 +7815,12 @@ function lanTrack(job){
 }
 function lanAccept(job,data){
  if(!data||data.id!==job.id||data.device_id!==job.payload.p_device_id||!lanStates.has(data.status))return false;
+ const copies=lanCopiesText(Number.isInteger(data.copies)&&data.copies>=1&&data.copies<=100?data.copies:job.payload.p_copies);
  const messages={
-   queued:'Aguardando impressão.'+(data.anchor_online?'':' Computador offline.')+' O pedido pode ser retirado por até 15 minutos. Repetir pode duplicar a etiqueta.',
-   processing:'Processando impressão.',
-   submitted:'Enviada à fila de impressão do Windows'+(data.spooler_job_id?' (#'+data.spooler_job_id+')':'')+'. A saída física ainda precisa ser conferida.',
-   failed:'Falha na impressão. Verifique a impressora e o Giocapo LAN.',
+   queued:copies+' aguardando impressão.'+(data.anchor_online?'':' Computador offline.')+' O pedido pode ser retirado por até 15 minutos. Repetir pode duplicar a etiqueta.',
+   processing:'Processando '+copies+'.',
+   submitted:copies+' na fila de impressão do Windows'+(data.spooler_job_id?' (#'+data.spooler_job_id+')':'')+'. A saída física ainda precisa ser conferida.',
+   failed:'Falha ao imprimir '+copies+'. Verifique a impressora e o Giocapo LAN.',
    uncertain:'Resultado da impressão incerto. Confira a impressora antes de repetir.',
    expired:'Pedido expirado.'
  };
@@ -7765,12 +7876,12 @@ function lanVerifyPages(draft){
    images.length>=1&&images.length<=(source==='equipamento'?2:1)&&
    images.every(page=>typeof page==='string'&&page.length===32960&&!/[^A-Za-z0-9+/]/.test(page));
 }
-function lanNewJob(draft,device){
+function lanNewJob(draft,device,copies){
  const id=crypto.randomUUID();
  const payload=Object.freeze({
    p_device_id:device.device_id,p_request_id:id,p_source:draft.source,
    p_subject_id:draft.subjectId??null,p_equipment_id:draft.equipmentId??null,
-   p_pages:Object.freeze(draft.images.slice())
+   p_pages:Object.freeze(draft.images.slice()),p_copies:copies
  });
  return {id,payload,name:device.device_name,title:draft.title,uid:draft.uid,ticket:draft.ticket,time:Date.now()};
 }
@@ -7778,19 +7889,25 @@ async function sendLanLabel(job){
  if(job.sending||!accessTicketValid(job.ticket)||!canSendLanLabel(job.payload.p_source))return;
  clearTimeout(job.timer);
  job.sending=true;
- job.message='Enviando pedido…';
+ job.message='Enviando '+lanCopiesText(job.payload.p_copies)+' para '+job.name+'…';
  lanRecord(job);
  const controller=job.controller=new AbortController();
  const timer=setTimeout(()=>controller.abort(),10000);
  try{
    const {data,error}=await supabaseClient.rpc('giocapo_lan_enqueue_for_device',job.payload).abortSignal(controller.signal);
    if(!lanJobValid(job))return;
+   if(error?.code==='PT429'){
+     lanForgetJob(job);
+     const seconds=lanRateSeconds(error);
+     if(seconds)lanSetRate(job.uid,seconds);
+     return {message:seconds?'':(error.message||'Limite de impressão atingido. Tente novamente em instantes.')};
+   }
    if(error&&['42501','22023','PGRST202','P0001'].includes(error.code)){
      job.state='failed';
      job.unconfirmed=false;
      job.message=error.code==='42501'?'Envio recusado. Confira as permissões da conta.':error.code==='PGRST202'?'O servidor não disponibilizou o envio por dispositivo.':error.message||'Pedido recusado pelo servidor.';
-     lanShowJob(job);toast(job.message);
-     return;
+     lanShowJob(job);
+     return {message:job.message};
    }
    if(error||!lanAccept(job,data))throw Error();
    toast(job.name+' · '+job.message);
@@ -7810,7 +7927,8 @@ async function sendLanLabel(job){
 }
 async function lanSubmit(){
  const draft=lanDraft;
- if(!draft||draft.busy||(draft.again&&!$('lanAck').checked)||!draft.images||!lanPanelValid(draft)||!draft.ready)return;
+ const copies=lanCopiesValue();
+ if(!copies||!draft||lanRateRemaining(draft.uid)||draft.busy||(draft.again&&!$('lanAck').checked)||!draft.images||!lanPanelValid(draft)||!draft.ready)return;
  const id=draft.selected;
  if(!draft.devices.some(d=>d.device_id===id&&d.online))return;
  draft.busy=true;
@@ -7827,7 +7945,13 @@ async function lanSubmit(){
          return;
        }
        if(!lanPanelValid(draft))return;
-       if(job.missing&&job.payload.p_device_id===id)retry=job;
+       if(job.missing&&!retry){
+         if(job.payload.p_device_id!==id||job.payload.p_copies!==copies){
+           lanNotice('Para repetir o pedido sem confirmação, selecione '+lanCopiesText(job.payload.p_copies)+' e o computador '+job.name+'.');
+           return;
+         }
+         retry=job;
+       }
      }
    }
    if(!lanPanelValid(draft))return;
@@ -7848,12 +7972,13 @@ async function lanSubmit(){
    if(!target||draft.selected!==id||getPrintDestination()!=='lan'||document.hidden){
      lanNotice('Confira o destino e a disponibilidade do computador. Nada foi enviado.');return;
    }
-   lanAttempts=lanAttempts.filter(t=>Date.now()-t<60000);
-   if(!retry&&lanAttempts.length>=12){lanNotice('Limite de 12 pedidos por minuto. Aguarde antes de enviar outro.');return}
-   const job=retry||lanNewJob(draft,target);
-   if(!retry)lanAttempts.push(Date.now());
-   closeModal('lanPreview');
-   await sendLanLabel(job);
+   if(lanRateRemaining(draft.uid))return;
+   const job=retry||lanNewJob(draft,target,copies);
+   const rejection=await sendLanLabel(job);
+   if(lanPanelValid(draft)){
+     if(rejection)lanNotice(rejection.message);
+     else closeModal('lanPreview');
+   }
  }catch{
    if(lanPanelValid(draft))lanNotice('Não foi possível confirmar o envio. Verifique a conexão e o status do pedido.');
  }finally{
@@ -7913,6 +8038,7 @@ function lanMenu(view){
 function discardLanPreview(){
  const draft=lanDraft;
  stopLanPanel(draft);lanNotice();
+ clearTimeout(lanRateTimer);
  lanDraft=null;
  clearTimeout(draft?.timer);
  if(draft)setLabelPrintLoading(false);
@@ -8042,9 +8168,9 @@ function renderLanDevices(panel){
  lanText($('lanDeviceText'),message);
  $('lanDeviceInfo').hidden=!noActive;
  if(!noActive)showDeviceTip(false);
- $('lanSend').disabled=!!panel.busy||!!panel.again&&!$('lanAck').checked||!ready||!target?.online;
+ renderLanSubmitControls(panel);
  $('lanDeviceName').disabled=$('lanGear').disabled=!!panel.busy;
- lanText($('lanSend'),panel.busy?'Verificando…':panel.again?'Confirmar nova impressão':'Enviar para impressão');
+
 }
 function loadLanDevices(panel){
  if(!lanPanelValid(panel)||document.hidden)return Promise.resolve(false);
@@ -8163,7 +8289,20 @@ $('lanPairForm').addEventListener('submit',async ev=>{
  }
 });
 
-$('lanAck').addEventListener('change',()=>renderLanDevices(lanDraft));
+function lanCopiesChanged(){
+ if(lanDraft?.again||!$('lanNotice').hidden)lanNotice();
+ renderLanSubmitControls(lanDraft);
+}
+$('lanCopies').addEventListener('input',lanCopiesChanged);
+for(const [id,step] of [['lanCopiesMinus',-1],['lanCopiesPlus',1]]){
+ $(id).addEventListener('click',()=>{
+   const current=lanCopiesValue();
+   if(!lanPanelValid(lanDraft)||lanDraft.busy||!current)return;
+   $('lanCopies').value=String(Math.min(100,Math.max(1,current+step)));
+   lanCopiesChanged();
+ });
+}
+$('lanAck').addEventListener('change',()=>renderLanSubmitControls(lanDraft));
 
 $('lanDeviceName').addEventListener('click',()=>lanMenu('devices'));
 function setLanScale(pixels){
@@ -8190,7 +8329,7 @@ document.addEventListener('keydown',ev=>{
    else if(!$('lanOptions').hidden){lanMenu(null);$('lanGear').focus()}
    else closeModal('lanPreview');
  }else if(ev.key==='Tab'&&$('lanPreview').classList.contains('open')){
-   const items=[...$('lanPreview').querySelectorAll('button,[tabindex="0"]')].filter(el=>!el.disabled&&el.getClientRects().length);
+   const items=[...$('lanPreview').querySelectorAll('button,input,[tabindex="0"]')].filter(el=>!el.disabled&&el.getClientRects().length);
    const first=items[0],last=items.at(-1);
    if(!items.includes(document.activeElement)||document.activeElement===(ev.shiftKey?first:last)){
      ev.preventDefault();(ev.shiftKey?last:first).focus();
@@ -8216,6 +8355,7 @@ async function previewLanLabel(bytes,title,source,subjectId,equipmentId){
    draft.images=images;
    $('lanPages').replaceChildren(...pages.map(lanPage));
    $('lanTitle').textContent=title;
+   $('lanCopies').value='1';
    setLanScale(!mobileLabelPrinting());
    startLanPanel(draft);
    setLabelPrintLoading(false);
