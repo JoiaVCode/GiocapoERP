@@ -36,7 +36,7 @@ Aprovada explicitamente pelo usuário, com base na v6.20.0. HTML gravado na main
 
 - Prévia LAN inicia em 824 × 240 px no desktop, 103 × 30 mm no mobile. Reutiliza a regra de identificação móvel existente, inclusive viewport até 700 px.
 - Alternância manual preservada; cada nova abertura recalcula o padrão. Bitmap original, PDF local, integração e demais funcionalidades v6.20.0 permanecem.
-- Testes isolados Node: desktop, viewport estreito, Android, iPad, UA data e viewport móvel; alternância, reabertura, conservação do payload simulado, sintaxe e CSP confirmadas. Sem alteração no banco ou no agente Windows. Impressão física não testada. Verificação do domínio pendente após a gravação na main.
+- Testes isolados Node: desktop, viewport estreito, Android, iPad, UA data e viewport móvel; alternância, reabertura, conservação do payload simulado, sintaxe e CSP confirmadas. Sem alteração no banco ou no agente Windows. Impressão física não testada. Domínio conferido em 16/12/2026: a requisição de `https://erp.giocapo.com.br/?v=6.20.1` retornou HTML idêntico ao publicado, confirmado byte a byte.
 
 ## Histórico preservado — v6.20.0 — 16/12/2026
 
