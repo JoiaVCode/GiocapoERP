@@ -30,6 +30,10 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
+## Regras vigentes das cópias e do limite LAN — v6.20.5 — 16/12/2026
+
+O padrão é uma cópia por prévia. Cada envio comporta até 100 cópias completas e ocupa uma vaga na janela móvel de 12 pedidos em 60 segundos por usuário. Repetir a mesma tentativa conserva UUID, destino, páginas e quantidade. Após PT429, o prazo local fica separado por projeto e conta e sincroniza entre abas. Expirar libera a ação quando as demais condições estiverem atendidas. O envio depende de clique explícito. O estado submitted indica entrega ao spooler.
+
 ## Regras vigentes da escala de prévia LAN — v6.20.1 — 16/12/2026
 
 Na abertura de cada prévia, usar px no desktop (824 × 240) e mm no mobile (103 × 30). A classificação usa a regra existente de impressão (viewport ≤ 700 px ou dispositivo móvel identificado). A alteração manual dura apenas até a próxima abertura. Esta regra substitui o padrão universal em mm da v6.20.0; demais regras da impressão LAN permanecem vigentes.
