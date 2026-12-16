@@ -30,6 +30,10 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
+## Aprovação — v6.20.1, 16/12/2026
+
+O usuário esclareceu que deseja px por padrão no desktop e mm no mobile e aprovou explicitamente a correção. Publicação do HTML na main: [53b5b02](https://github.com/JoiaVCode/GiocapoERP/commit/53b5b0213635bbb9241db02c9803a9e6159e64ff). A implementação reutiliza a detecção já existente de impressão móvel. Testes isolados com Node cobriram desktop, viewport estreito, Android, iPad, identificação por UA data e viewport móvel, alternância manual, reabertura e inalteração do payload simulado; sintaxe e CSP conferidas. Sem mudanças no Supabase, agente Windows ou formato de impressão. Impressão física não testada nesta revisão.
+
 ## Aprovação — v6.20.0, 16/12/2026
 
 Aprovada explicitamente pelo usuário, consolidando as etapas provisórias da v6.19.21 desde a v6.19.20. Publicação do HTML: [9bf8827](https://github.com/JoiaVCode/GiocapoERP/commit/9bf88275e2a6f96c0f72536f272f57cc96843420). Evolução: prévia antes do envio, seleção e feedback de dispositivos, prévia nítida e redimensionável, integração com Giocapo LAN v6.22.0 para múltiplos computadores, gerenciamento/pareamento e acompanhamento dos pedidos; unidade ativa mm por padrão e alternância px. Os logs anteriores de Chromium simulado registram seleção, reconexão, permissões, pareamento, falhas, duplicidade, limites e dez fluxos de etiquetas, além de impressão local e mobile. No ajuste final, Node validou sintaxe, estado padrão, alternância, retorno e reinício em mm; CSP recalculada e assinaturas conferidas. Sem novo teste físico ou migração nesta publicação.
