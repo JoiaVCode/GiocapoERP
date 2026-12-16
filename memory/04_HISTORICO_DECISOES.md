@@ -30,6 +30,10 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
+## Aprovação — v6.20.6 — 16/12/2026
+
+O usuário aprovou salvar o tema por conta, com troca imediata e cache local quando a gravação falha. A escolha pendente é reenviada após o retorno da conexão. A revisão final aumentou levemente a marca e os textos do cabeçalho e retirou sombras e contornos.
+
 ## Aprovação — v6.20.5, 16/12/2026
 
 Aprovação explícita após refinamento do seletor compacto. A v6.20.2 testou o envio por cópia. A v6.20.3 migrou para quantidade nativa em uma RPC e contador com prazo do servidor. A v6.20.4 introduziu setas empilhadas. A v6.20.5 reduziu cerca de 40% na largura e altura e corrigiu a altura mínima aplicada no mobile. Testes simulados e inspeção responsiva registrados em `05_ESTADO_ATUAL.md`. Sem confirmação de teste físico. Publicação do HTML em [1814dc6](https://github.com/JoiaVCode/GiocapoERP/commit/1814dc66219af46646fa2eb6220d3016a2226674).

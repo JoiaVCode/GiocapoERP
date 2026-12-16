@@ -30,6 +30,10 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
+## Preferência de tema por conta — v6.20.6 — 16/12/2026
+
+A migração aplicada `20261216174636_giocapo_account_interface_theme` acrescenta `interface_theme` à validação de `public.account_preferences`, com os valores JSONB `"light"` e `"dark"`. A chave `print_destination` conserva os valores `"local"` e `"lan"`. A política existente restringe acesso às preferências da própria conta ativa e aprovada. Um teste no banco de produção confirmou inserção e atualização por upsert, leitura das duas opções, rejeição de valor inválido e preservação da preferência de impressão. A transação de teste foi revertida.
+
 ## Integração Giocapo LAN v6.23.0 — ERP v6.20.5 — 16/12/2026
 
 A migração `20261216163757_giocapo_lan_copies_and_rate_limit_6230` foi informada como aplicada e validada pelo responsável pelo agente. O ERP envia `p_copies` inteiro em `giocapo_lan_enqueue_for_device` junto ao mesmo conjunto original de páginas. `giocapo_lan_label_status` informa `copies`. A recusa PT429 com `lan_rate_limit` fornece `retry_after_seconds`. A publicação do HTML não executou migração nem atualizou o agente Windows.

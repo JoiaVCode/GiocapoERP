@@ -34,7 +34,11 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
-## Versão aprovada — v6.20.5 — 16/12/2026
+## Versão aprovada — v6.20.6 — 16/12/2026
+
+O tema claro ou escuro é uma preferência da conta e acompanha o usuário entre dispositivos. O navegador aplica a escolha imediatamente e mantém a última escolha como cache. A marca e os textos do cabeçalho ficam brancos, com tamanhos ligeiramente maiores.
+
+## Histórico preservado — v6.20.5 — 16/12/2026
 
 A prévia LAN envia 1 a 100 cópias em um pedido pela API do Giocapo LAN 6.23.0. O agente reproduz o conjunto completo de páginas. O navegador exibe o prazo informado pelo Supabase ao atingir o limite por conta e sincroniza esse bloqueio entre abas. HTML na main em [1814dc6](https://github.com/JoiaVCode/GiocapoERP/commit/1814dc66219af46646fa2eb6220d3016a2226674).
 

@@ -30,6 +30,10 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
+## Tema por conta e cabeçalho — v6.20.6 — 16/12/2026
+
+O seletor de tema no menu da conta atualiza a interface imediatamente. O tema salvo é carregado na entrada e nas verificações de acesso, inclusive ao voltar ao ERP. A primeira leitura pode importar a preferência local se a conta ainda não tiver tema. Se houver falha ao salvar, aparece “não foi possível sincronizar o tema no banco de dados”. A escolha fica no navegador e é reenviada na próxima atualização de preferências que alcançar o banco.
+
 ## Seletor de cópias e limite da prévia LAN — v6.20.5 — 16/12/2026
 
 O seletor de aproximadamente 43 × 30 px tem campo editável, setas empilhadas, foco amarelo e valor inicial 1. Aceita inteiros de 1 a 100. A escala inicial continua px no desktop e mm no mobile. A prévia mantém quantidade e destino quando a API recusa o pedido por limite. O aviso e o botão exibem o tempo restante. Agente desatualizado recebe orientação para atualizar ou escolher uma cópia.
