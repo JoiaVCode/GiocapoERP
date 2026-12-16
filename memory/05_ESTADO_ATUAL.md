@@ -30,9 +30,17 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
-## Em teste — v6.20.5 — 16/12/2026
+## Versão vigente — v6.20.5 — 16/12/2026
 
-Seletor de cópias reduzido em aproximadamente 40% na largura e altura, para 43 × 30 px, sobre a candidata v6.20.4. Campo editável e setas empilhadas mantêm o estilo Giocapo. A altura do campo foi ajustada para centralizar os dígitos também no mobile. Chromium isolado validou as dimensões e o layout a 320 e 1360 px, cliques, teclado, limites de 1 a 100 e uma RPC simulada com dez cópias após clique duplo. CSP do CSS atualizada. Blob da candidata: `703fd0713fdb4bd15897067fc1b7e94772a5ca85`. Aguardando aprovação e teste físico. A v6.20.1 segue publicada.
+Aprovação explícita do usuário. O HTML foi gravado em `index.html` na main em [1814dc6](https://github.com/JoiaVCode/GiocapoERP/commit/1814dc66219af46646fa2eb6220d3016a2226674), blob `855ee239ca113ba108a6fa6ca172520efa4c6775`. Consolida as candidatas v6.20.2 a v6.20.5 sobre a v6.20.1.
+
+- Prévia LAN com seletor de 1 a 100 cópias, padrão 1, setas empilhadas e dimensões aproximadas de 43 × 30 px. Um único pedido contém o UUID, todas as páginas originais e a quantidade.
+- Giocapo LAN 6.23.0 e limite móvel de 12 pedidos em 60 segundos por conta. A prévia conserva destino e quantidade durante a recusa, e o contador sincroniza entre abas. A liberação exige novo clique.
+- Chromium com RPCs simuladas validou quantidades, duas páginas originais, recusa do 13º pedido, recarga, sincronização entre abas, destino indisponível, agente antigo, idempotência, impressão local, teclado e layouts de 320 e 1360 px. A validação física não foi confirmada nesta aprovação. Verificação do domínio em andamento.
+
+## Histórico de teste — v6.20.5 — 16/12/2026
+
+Seletor de cópias reduzido em aproximadamente 40% na largura e altura, para 43 × 30 px, sobre a candidata v6.20.4. Campo editável e setas empilhadas mantêm o estilo Giocapo. A altura do campo foi ajustada para centralizar os dígitos também no mobile. Chromium isolado validou as dimensões e o layout a 320 e 1360 px, cliques, teclado, limites de 1 a 100 e uma RPC simulada com dez cópias após clique duplo. CSP do CSS atualizada. Blob da candidata: `703fd0713fdb4bd15897067fc1b7e94772a5ca85`. Registro da candidata antes da aprovação.
 
 ## Histórico de teste — v6.20.4 — 16/12/2026
 
@@ -54,7 +62,7 @@ A API LAN consultada em modo leitura não recebe quantidade e impõe 12 pedidos/
 
 Chromium isolado com dados, API e relógio simulados validou padrão, sanitização e bloqueio de zero/vazio, 3 cópias sem duplicidade por clique duplo, confirmação de repetição, duas páginas por cópia, interrupção por envio incerto, 99 cópias respeitando a cadência e cancelamento de restantes; layout confirmado a 320 px. Sintaxe e CSP conferidas. HTML candidato: blob `f03454e2f37a9e91fb20b6612fb62d1f1773ff45`. Candidata substituída pela v6.20.3.
 
-## Versão vigente — v6.20.1 — 16/12/2026
+## Histórico preservado — v6.20.1 — 16/12/2026
 
 Aprovada explicitamente pelo usuário, com base na v6.20.0. HTML gravado na main em [53b5b02](https://github.com/JoiaVCode/GiocapoERP/commit/53b5b0213635bbb9241db02c9803a9e6159e64ff) (blob `8ba995bfc88378862cdf56025b375227656ef847`).
 
