@@ -30,13 +30,21 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
-## Em teste — v6.20.2 — 16/12/2026
+## Em teste — v6.20.3 — 16/12/2026
+
+Candidata sobre a v6.20.1 (index blob `8ba995bfc88378862cdf56025b375227656ef847`), em substituição à v6.20.2 de teste. O seletor Cópias na prévia LAN aceita inteiros de 1 a 100 e inicia em 1. Cada envio usa um UUID e uma RPC com as páginas originais e `p_copies`. Repetir a mesma tentativa preserva UUID, destino, páginas e quantidade. Os estados e as proteções contra duplicidade permanecem.
+
+A migração `20261216163757_giocapo_lan_copies_and_rate_limit_6230` foi informada como aplicada e validada pelo responsável pelo Giocapo LAN 6.23.0. Após PT429 com `lan_rate_limit`, o aviso usa o prazo retornado pelo servidor e preserva a prévia, a seleção e a quantidade. O bloqueio LAN persiste por projeto e usuário no navegador e acompanha alterações entre abas. A liberação exige novo clique. A recusa por agente antigo permite ajustar as cópias ou o destino na prévia.
+
+Chromium isolado com sessão e RPCs simuladas validou 1, 10 e 100 cópias, entradas inválidas, duas páginas originais, RPC única, recusa do 13º pedido, prazos de 45, 23 e 1 segundo, liberação manual, recarga, duas abas, troca de destino, offline, agente antigo, clique duplo, retry com UUID original, impressão pelo navegador e layout de 320 px. Sintaxe e CSP conferidas. Candidata HTML: blob `d0286f211f9007abf514d04b897332cb161fc851`. Sem impressão física nos testes. Aguardando aprovação.
+
+## Histórico de teste — v6.20.2 — 16/12/2026
 
 Candidata baseada na v6.20.1 (index blob `8ba995bfc88378862cdf56025b375227656ef847`), sem alteração do index publicado. Campo de quantidade ao lado esquerdo de Enviar para impressão, padrão 1 a cada prévia, somente dígitos com até dois caracteres e intervalo válido 1–99. Cada cópia inclui o conjunto completo de páginas, com UUID próprio; a verificação de duplicidade entre solicitações permanece e ocorre uma vez antes do lote, sem exigir confirmações entre cópias solicitadas no mesmo envio.
 
 A API LAN consultada em modo leitura não recebe quantidade e impõe 12 pedidos/minuto por conta. A candidata preserva essa regra com envio sequencial e cadenciado, progresso, bloqueio durante o lote e interrupção das cópias restantes se fechar a prévia, ocultar a aba durante o envio, perder autorização ou ocorrer falha/resultado sem confirmação. Nenhum reenvio automático. Quantidades altas podem exigir vários minutos e aba visível. Sem mudança de Supabase ou Windows. A opção de quantidade nativa exigiria evolução coordenada e não integra esta candidata.
 
-Chromium isolado com dados, API e relógio simulados validou padrão, sanitização e bloqueio de zero/vazio, 3 cópias sem duplicidade por clique duplo, confirmação de repetição, duas páginas por cópia, interrupção por envio incerto, 99 cópias respeitando a cadência e cancelamento de restantes; layout confirmado a 320 px. Sintaxe e CSP conferidas. HTML candidato: blob `f03454e2f37a9e91fb20b6612fb62d1f1773ff45`. Aguardando aprovação e teste físico.
+Chromium isolado com dados, API e relógio simulados validou padrão, sanitização e bloqueio de zero/vazio, 3 cópias sem duplicidade por clique duplo, confirmação de repetição, duas páginas por cópia, interrupção por envio incerto, 99 cópias respeitando a cadência e cancelamento de restantes; layout confirmado a 320 px. Sintaxe e CSP conferidas. HTML candidato: blob `f03454e2f37a9e91fb20b6612fb62d1f1773ff45`. Candidata substituída pela v6.20.3.
 
 ## Versão vigente — v6.20.1 — 16/12/2026
 
