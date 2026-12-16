@@ -30,7 +30,11 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
-## Regras vigentes da impressão LAN — v6.20.0 — 16/12/2026
+## Regras vigentes da escala de prévia LAN — v6.20.1 — 16/12/2026
+
+Na abertura de cada prévia, usar px no desktop (824 × 240) e mm no mobile (103 × 30). A classificação usa a regra existente de impressão (viewport ≤ 700 px ou dispositivo móvel identificado). A alteração manual dura apenas até a próxima abertura. Esta regra substitui o padrão universal em mm da v6.20.0; demais regras da impressão LAN permanecem vigentes.
+
+## Regras da impressão LAN — v6.20.0 (padrão de escala substituído pela v6.20.1) — 16/12/2026
 
 A prévia é obrigatória e inicia em mm, mesmo após alternância para px em uma abertura anterior. O clique em enviar é a autorização do pedido; fechar/cancelar a prévia não imprime. A seleção local é separada por projeto e usuário e somente dispositivos online podem receber novas solicitações. Não trocar automaticamente o destino indisponível. Repetições exigem conferência explícita; resultado incerto não dispara reenvio automático. Acesso ao gerenciamento não concede impressão; pareamento exclusivo de administrador ativo/aprovado. A impressão local e os formatos de etiqueta vigentes permanecem como antes; no celular, LAN obrigatório.
 
