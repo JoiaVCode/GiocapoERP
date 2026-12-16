@@ -30,6 +30,12 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
+## Em teste — v6.20.8 — 16/12/2026
+
+Correção de identificação de produto nas etiquetas, sobre a v6.20.6 publicada (blob `569d6e081e46560d1e3129c4ac4055c691ef2808`). Remove a tabela fixa que dava prioridade às descrições dos exemplos Sankhya para 1709 e 7796. A função compartilhada por etiquetas Local EAN e seriadas usa o nome do produto cadastrado para todos os códigos. A v6.20.7 de pareamento segue como candidata independente.
+
+Chromium isolado confirmou o PDF Local EAN com 1709 Bipé e local 1501, o PDF seriado 7796 com nome cadastrado, um código sem exceção e a atualização da etiqueta após renomear o cadastro simulado. Prévia LAN do 1709 conferida sem emissão de pedido. Sintaxe JS e CSP verificadas. Blob candidato `acb9768820cd182e7e11b7a4fda27001775c9927`. Aguardando aprovação. A v6.20.6 permanece publicada.
+
 ## Em teste — v6.20.7 — 16/12/2026
 
 Base publicada v6.20.6, index blob `569d6e081e46560d1e3129c4ac4055c691ef2808`. A candidata adiciona `lan.devices.pair` em Giocapo LAN. Administradores ativos e aprovados mantêm o pareamento e podem delegá-lo individualmente em Usuários → Permissões → Personalizadas. A concessão é independente de cargo e de `lan.devices.manage`. A permissão permite abrir o painel de pareamento; impressão e consulta de destinos continuam sujeitas às regras já existentes.
