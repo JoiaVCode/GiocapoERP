@@ -30,6 +30,10 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
+## Regra vigente do nome nas etiquetas — v6.20.8 — 16/12/2026
+
+A legenda usa o nome cadastrado do produto para todos os códigos, incluindo 1709 e 7796. A regra substitui as exceções pelos exemplos Sankhya registradas na v6.19.15. Código, EAN, QR e local mantêm sua origem anterior.
+
 ## Regras vigentes das cópias e do limite LAN — v6.20.5 — 16/12/2026
 
 O padrão é uma cópia por prévia. Cada envio comporta até 100 cópias completas e ocupa uma vaga na janela móvel de 12 pedidos em 60 segundos por usuário. Repetir a mesma tentativa conserva UUID, destino, páginas e quantidade. Após PT429, o prazo local fica separado por projeto e conta e sincroniza entre abas. Expirar libera a ação quando as demais condições estiverem atendidas. O envio depende de clique explícito. O estado submitted indica entrega ao spooler.
@@ -50,7 +54,7 @@ A prévia é obrigatória e inicia em mm, mesmo após alternância para px em um
 
 ## Etiquetas — v6.19.15, 07/12/2026
 
-Os códigos 1709 e 7796 usam as descrições dos exemplos fornecidos. Para os demais, vale o nome cadastrado no Giocapo até a disponibilização do catálogo completo. O QR codifica somente a série. A descrição e o código aparecem nas legendas.
+Na v6.19.15, os códigos 1709 e 7796 usavam descrições dos exemplos. A v6.20.8 removeu essas exceções. O QR codifica somente a série. A descrição e o código aparecem nas legendas.
 
 ## Destino de impressão e preferências individuais — v6.19.13
 
