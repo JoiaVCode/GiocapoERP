@@ -30,6 +30,10 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
+## Integração Giocapo LAN v6.22.0 — ERP v6.20.0 — 16/12/2026
+
+A entrega do agente Windows informou que a migração `20261216123258_giocapo_lan_rename_print_api_6220` já foi aplicada, testada e validada. O site passa a chamar `giocapo_lan_list_devices`, `giocapo_lan_pair_station`, `giocapo_lan_enqueue_for_device` e `giocapo_lan_label_status`. A escolha usa UUID, o pareamento depende de autorização administrativa e o pedido vincula o dispositivo e seu identificador de solicitação. Sem nova migração, DDL ou alteração do agente nesta publicação. O estado físico da impressão não é comprovado pelo status de spooler.
+
 ## Preferências por conta e impressão LAN — v6.19.13
 
 Aprovação em 04/12/2026. Migrações confirmadas no Supabase do Giocapo.
