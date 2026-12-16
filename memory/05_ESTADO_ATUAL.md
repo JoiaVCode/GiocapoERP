@@ -36,7 +36,7 @@ Aprovação explícita do usuário. O HTML foi gravado em `index.html` na main e
 
 - Prévia LAN com seletor de 1 a 100 cópias, padrão 1, setas empilhadas e dimensões aproximadas de 43 × 30 px. Um único pedido contém o UUID, todas as páginas originais e a quantidade.
 - Giocapo LAN 6.23.0 e limite móvel de 12 pedidos em 60 segundos por conta. A prévia conserva destino e quantidade durante a recusa, e o contador sincroniza entre abas. A liberação exige novo clique.
-- Chromium com RPCs simuladas validou quantidades, duas páginas originais, recusa do 13º pedido, recarga, sincronização entre abas, destino indisponível, agente antigo, idempotência, impressão local, teclado e layouts de 320 e 1360 px. A validação física não foi confirmada nesta aprovação. Verificação do domínio em andamento.
+- Chromium com RPCs simuladas validou quantidades, duas páginas originais, recusa do 13º pedido, recarga, sincronização entre abas, destino indisponível, agente antigo, idempotência, impressão local, teclado e layouts de 320 e 1360 px. A validação física não foi confirmada nesta aprovação. Em 16/12/2026, o domínio `erp.giocapo.com.br` retornou HTML idêntico ao index aprovado, confirmado byte a byte.
 
 ## Histórico de teste — v6.20.5 — 16/12/2026
 
