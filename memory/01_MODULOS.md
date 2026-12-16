@@ -30,6 +30,10 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
+## Seletor de cópias e limite da prévia LAN — v6.20.5 — 16/12/2026
+
+O seletor de aproximadamente 43 × 30 px tem campo editável, setas empilhadas, foco amarelo e valor inicial 1. Aceita inteiros de 1 a 100. A escala inicial continua px no desktop e mm no mobile. A prévia mantém quantidade e destino quando a API recusa o pedido por limite. O aviso e o botão exibem o tempo restante. Agente desatualizado recebe orientação para atualizar ou escolher uma cópia.
+
 ## Prévia LAN — v6.20.1 — 16/12/2026
 
 Abertura da prévia em 824 × 240 px no desktop e 103 × 30 mm no mobile, via `setLanScale(!mobileLabelPrinting())`. Mantém o indicador da unidade ativa e o controle manual. A mudança só afeta a visualização; geração, envio e impressão mantêm formatos e dimensões. As outras funções da integração v6.20.0 descritas abaixo continuam vigentes.
