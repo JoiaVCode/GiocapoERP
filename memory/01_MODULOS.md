@@ -30,6 +30,10 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
+## Prévia LAN — v6.20.1 — 16/12/2026
+
+Abertura da prévia em 824 × 240 px no desktop e 103 × 30 mm no mobile, via `setLanScale(!mobileLabelPrinting())`. Mantém o indicador da unidade ativa e o controle manual. A mudança só afeta a visualização; geração, envio e impressão mantêm formatos e dimensões. As outras funções da integração v6.20.0 descritas abaixo continuam vigentes.
+
 ## Prévia e integração Giocapo LAN — v6.20.0 — 16/12/2026
 
 - Todos os fluxos LAN geram uma prévia paginada antes de enviar; cancelar não cria pedido. Prévia de alta resolução com redimensionamento e alternância mm/px; abre em 103 × 30 mm, e o botão mostra a unidade ativa. A imagem visual e o bitmap de impressão são separados: o envio preserva o raster original de 824 × 240.
