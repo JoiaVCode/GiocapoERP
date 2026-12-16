@@ -32,12 +32,12 @@ A autorização permanente cobre os Markdown necessários em `memory/` e a publi
 
 ## Versão vigente — v6.20.0 — 16/12/2026
 
-Aprovação explícita do usuário. HTML publicado na `main` em [9bf8827](https://github.com/JoiaVCode/GiocapoERP/commit/9bf88275e2a6f96c0f72536f272f57cc96843420), sobre a v6.19.20. As revisões provisórias v6.19.21 são consolidadas nesta versão major/minor.
+Aprovação explícita do usuário. HTML publicado na `main` em [9bf8827](https://github.com/JoiaVCode/GiocapoERP/commit/9bf88275e2a6f96c0f72536f272f57cc96843420), sobre a v6.19.20. As revisões provisórias v6.19.21 são consolidadas nesta versão.
 
 - Prévia LAN antes do envio, renderização nítida, dimensões 103 × 30 mm por padrão, botão indicador mm/px, envio original 824 × 240 pixels.
 - Integração Giocapo LAN v6.22.0: múltiplos computadores, lista online/offline, seleção lembrada por usuário/projeto, gerenciamento e pareamento administrativo, permissões específicas, status por pedido e confirmação de novas tentativas. Impressão local, dimensões e formatos preservados.
 - A migração `20261216123258_giocapo_lan_rename_print_api_6220` foi informada como aplicada e validada na entrega do agente; não houve nova alteração de banco ou Windows.
-- Evidências anteriores em Chromium isolado com sessão/fila simuladas: dez fluxos e preservação do payload, múltiplos dispositivos, isolamento, falhas, confirmação de repetição, limites, mobile e destino local. Ajuste final: sintaxe JS, CSP, abertura em mm, alternância e reinício validados em Node/checagem estática. Impressão física e verificação da hospedagem ainda não confirmadas nesta aprovação.
+- Evidências anteriores em Chromium isolado com sessão/fila simuladas: dez fluxos e preservação do payload, múltiplos dispositivos, isolamento, falhas, confirmação de repetição, limites, mobile e destino local. Ajuste final: sintaxe JS, CSP, abertura em mm, alternância e reinício validados em Node/checagem estática. Impressão física ainda não confirmada nesta aprovação. Em 16/12/2026, o domínio `https://erp.giocapo.com.br/` retornou HTML idêntico ao publicado na main (blob `3856063f38dd20fbdb5fb310b6475e4bb79f8357`), confirmando a publicação no site.
 
 ## Histórico de teste — v6.19.21 — 15/12/2026
 
