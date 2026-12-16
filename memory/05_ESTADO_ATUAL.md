@@ -30,13 +30,22 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
-## Em teste — v6.19.21 — 15/12/2026
+## Versão vigente — v6.20.0 — 16/12/2026
+
+Aprovação explícita do usuário. HTML publicado na `main` em [9bf8827](https://github.com/JoiaVCode/GiocapoERP/commit/9bf88275e2a6f96c0f72536f272f57cc96843420), sobre a v6.19.20. As revisões provisórias v6.19.21 são consolidadas nesta versão major/minor.
+
+- Prévia LAN antes do envio, renderização nítida, dimensões 103 × 30 mm por padrão, botão indicador mm/px, envio original 824 × 240 pixels.
+- Integração Giocapo LAN v6.22.0: múltiplos computadores, lista online/offline, seleção lembrada por usuário/projeto, gerenciamento e pareamento administrativo, permissões específicas, status por pedido e confirmação de novas tentativas. Impressão local, dimensões e formatos preservados.
+- A migração `20261216123258_giocapo_lan_rename_print_api_6220` foi informada como aplicada e validada na entrega do agente; não houve nova alteração de banco ou Windows.
+- Evidências anteriores em Chromium isolado com sessão/fila simuladas: dez fluxos e preservação do payload, múltiplos dispositivos, isolamento, falhas, confirmação de repetição, limites, mobile e destino local. Ajuste final: sintaxe JS, CSP, abertura em mm, alternância e reinício validados em Node/checagem estática. Impressão física e verificação da hospedagem ainda não confirmadas nesta aprovação.
+
+## Histórico de teste — v6.19.21 — 15/12/2026
 
 Base v6.19.20. HTML entregue separadamente para validação, sem aprovação nem publicação desta versão. Em LAN, `previewLanLabel` reutiliza “Gerando etiqueta...” e exibe todas as páginas rasterizadas (824 × 240). Apenas “Enviar para impressão” chama `sendLanLabel` com as mesmas imagens. A engrenagem abre Dispositivo de impressão e a lista substitui o menu no mesmo painel, com seta de retorno. Zebra do estoque é o único destino, pré-selecionado. Múltiplos agentes exigirão roteamento futuro. Impressão local, PDFs, Supabase e agente permanecem inalterados.
 
 Chromium com sessão e fila simuladas (320, 390, 740 e 1440 px) validou menu, cancelamento e navegação. Dez casos de equipamentos, acessórios, avulsas e kits confirmaram igualdade entre pixels e páginas enviadas e apenas um pedido no duplo clique. Pendentes validação do usuário e impressão física.
 
-## Versão vigente — v6.19.20
+## Histórico preservado — v6.19.20
 
 Aprovada em 15/12/2026. O commit [8f69c93](https://github.com/JoiaVCode/GiocapoERP/commit/8f69c935d038a057334172746c090cf953cd7038) promoveu o HTML aprovado a `index.html` sobre a v6.19.19.
 
