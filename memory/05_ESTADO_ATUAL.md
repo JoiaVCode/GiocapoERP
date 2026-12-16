@@ -30,7 +30,15 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
-## Versão vigente — v6.20.0 — 16/12/2026
+## Versão vigente — v6.20.1 — 16/12/2026
+
+Aprovada explicitamente pelo usuário, com base na v6.20.0. HTML gravado na main em [53b5b02](https://github.com/JoiaVCode/GiocapoERP/commit/53b5b0213635bbb9241db02c9803a9e6159e64ff) (blob `8ba995bfc88378862cdf56025b375227656ef847`).
+
+- Prévia LAN inicia em 824 × 240 px no desktop, 103 × 30 mm no mobile. Reutiliza a regra de identificação móvel existente, inclusive viewport até 700 px.
+- Alternância manual preservada; cada nova abertura recalcula o padrão. Bitmap original, PDF local, integração e demais funcionalidades v6.20.0 permanecem.
+- Testes isolados Node: desktop, viewport estreito, Android, iPad, UA data e viewport móvel; alternância, reabertura, conservação do payload simulado, sintaxe e CSP confirmadas. Sem alteração no banco ou no agente Windows. Impressão física não testada. Verificação do domínio pendente após a gravação na main.
+
+## Histórico preservado — v6.20.0 — 16/12/2026
 
 Aprovação explícita do usuário. HTML publicado na `main` em [9bf8827](https://github.com/JoiaVCode/GiocapoERP/commit/9bf88275e2a6f96c0f72536f272f57cc96843420), sobre a v6.19.20. As revisões provisórias v6.19.21 são consolidadas nesta versão.
 
