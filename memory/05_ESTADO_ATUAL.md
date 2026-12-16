@@ -34,7 +34,7 @@ A autorização permanente cobre os Markdown necessários em `memory/` e a publi
 
 Aprovação explícita do usuário. HTML gravado em `index.html` na main em [78e6654](https://github.com/JoiaVCode/GiocapoERP/commit/78e6654deabab0d5e567e1ce8db10865eec5aa27), blob `5ce1e1b879d5496b51fc503489fdfd4845dd534d`. A versão remove as descrições fixas dos códigos 1709 e 7796. A identificação Local EAN e a seriada usam o nome cadastrado para todo código. A v6.20.7 de pareamento segue como candidata independente.
 
-Testes no Chromium com dados simulados confirmaram 1709 Bipé, local 1501, seriado 7796, terceiro código e renomeação no cadastro. A prévia LAN foi conferida sem emitir pedido. Sintaxe e CSP verificadas. Impressão física não verificada nesta aprovação. Verificação do domínio em andamento.
+Testes no Chromium com dados simulados confirmaram 1709 Bipé, local 1501, seriado 7796, terceiro código e renomeação no cadastro. A prévia LAN foi conferida sem emitir pedido. Sintaxe e CSP verificadas. Impressão física não verificada nesta aprovação. Em 16/12/2026, o domínio `erp.giocapo.com.br` retornou HTML idêntico ao index aprovado, confirmado byte a byte.
 
 ## Histórico de teste — v6.20.8 — 16/12/2026
 
