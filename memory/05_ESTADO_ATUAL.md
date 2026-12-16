@@ -30,6 +30,14 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
+## Em teste — v6.20.7 — 16/12/2026
+
+Base publicada v6.20.6, index blob `569d6e081e46560d1e3129c4ac4055c691ef2808`. A candidata adiciona `lan.devices.pair` em Giocapo LAN. Administradores ativos e aprovados mantêm o pareamento e podem delegá-lo individualmente em Usuários → Permissões → Personalizadas. A concessão é independente de cargo e de `lan.devices.manage`. A permissão permite abrir o painel de pareamento; impressão e consulta de destinos continuam sujeitas às regras já existentes.
+
+O SQL preparado atualiza `giocapo_lan_pair_station(text)` e a proteção de permissões delegadas, mantendo assinatura, grants e validação da digital. PGlite isolado verificou administrador, operador/consulta com concessão, perfil padrão, conta sem permissão, conta pendente/inativa, anônimo, digital inválida, idempotência, bloqueio de concessão delegada e revogação. Chromium com RPC simulada verificou matriz, acesso ao painel, pareamento e fechamento após revogação. Sintaxe e CSP verificadas.
+
+HTML candidato: blob `72f0ba40155d26cca415f8e18dbbd64dc13683a4`. SQL pendente de aplicação e HTML pendente de publicação após aprovação. Nenhum dispositivo real foi pareado.
+
 ## Versão vigente — v6.20.6 — 16/12/2026
 
 O [commit 0b8bd3f](https://github.com/JoiaVCode/GiocapoERP/commit/0b8bd3fe3a0369bd08104cf787e368105ef19b64) promove o HTML aprovado a `index.html`. A migração `20261216174636_giocapo_account_interface_theme` foi aplicada antes da publicação. O Chrome, em desktop e mobile simulados, confirmou troca imediata, cache após falha, recuperação da sincronização e ausência de sombra e contorno. O banco de produção confirmou gravação e leitura para uma conta aprovada em uma transação revertida.
