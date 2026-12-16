@@ -30,11 +30,17 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
-## Em teste — v6.20.8 — 16/12/2026
+## Versão vigente — v6.20.8 — 16/12/2026
+
+Aprovação explícita do usuário. HTML gravado em `index.html` na main em [78e6654](https://github.com/JoiaVCode/GiocapoERP/commit/78e6654deabab0d5e567e1ce8db10865eec5aa27), blob `5ce1e1b879d5496b51fc503489fdfd4845dd534d`. A versão remove as descrições fixas dos códigos 1709 e 7796. A identificação Local EAN e a seriada usam o nome cadastrado para todo código. A v6.20.7 de pareamento segue como candidata independente.
+
+Testes no Chromium com dados simulados confirmaram 1709 Bipé, local 1501, seriado 7796, terceiro código e renomeação no cadastro. A prévia LAN foi conferida sem emitir pedido. Sintaxe e CSP verificadas. Impressão física não verificada nesta aprovação. Verificação do domínio em andamento.
+
+## Histórico de teste — v6.20.8 — 16/12/2026
 
 Correção de identificação de produto nas etiquetas, sobre a v6.20.6 publicada (blob `569d6e081e46560d1e3129c4ac4055c691ef2808`). Remove a tabela fixa que dava prioridade às descrições dos exemplos Sankhya para 1709 e 7796. A função compartilhada por etiquetas Local EAN e seriadas usa o nome do produto cadastrado para todos os códigos. A v6.20.7 de pareamento segue como candidata independente.
 
-Chromium isolado confirmou o PDF Local EAN com 1709 Bipé e local 1501, o PDF seriado 7796 com nome cadastrado, um código sem exceção e a atualização da etiqueta após renomear o cadastro simulado. Prévia LAN do 1709 conferida sem emissão de pedido. Sintaxe JS e CSP verificadas. Blob candidato `acb9768820cd182e7e11b7a4fda27001775c9927`. Aguardando aprovação. A v6.20.6 permanece publicada.
+Chromium isolado confirmou o PDF Local EAN com 1709 Bipé e local 1501, o PDF seriado 7796 com nome cadastrado, um código sem exceção e a atualização da etiqueta após renomear o cadastro simulado. Prévia LAN do 1709 conferida sem emissão de pedido. Sintaxe JS e CSP verificadas. Blob candidato `acb9768820cd182e7e11b7a4fda27001775c9927`. Registro anterior à aprovação.
 
 ## Em teste — v6.20.7 — 16/12/2026
 
@@ -44,7 +50,7 @@ O SQL preparado atualiza `giocapo_lan_pair_station(text)` e a proteção de perm
 
 HTML candidato: blob `72f0ba40155d26cca415f8e18dbbd64dc13683a4`. SQL pendente de aplicação e HTML pendente de publicação após aprovação. Nenhum dispositivo real foi pareado.
 
-## Versão vigente — v6.20.6 — 16/12/2026
+## Histórico preservado — v6.20.6 — 16/12/2026
 
 O [commit 0b8bd3f](https://github.com/JoiaVCode/GiocapoERP/commit/0b8bd3fe3a0369bd08104cf787e368105ef19b64) promove o HTML aprovado a `index.html`. A migração `20261216174636_giocapo_account_interface_theme` foi aplicada antes da publicação. O Chrome, em desktop e mobile simulados, confirmou troca imediata, cache após falha, recuperação da sincronização e ausência de sombra e contorno. O banco de produção confirmou gravação e leitura para uma conta aprovada em uma transação revertida.
 
@@ -151,7 +157,7 @@ Aprovação em 07/12/2026. Publicação em `0ccc7e5`, com base na v6.19.14 (`9e5
 
 O PDF de 103 × 30 mm usa o padrão dos exemplos Sankhya para impressão local e LAN. Nos seriados, inclusive na identificação individual de kit, o QR contém a série e a legenda reúne série, código e descrição. O EAN-13 apresenta dígitos agrupados, código e descrição. Acessórios e N/S preservam Local à esquerda e recebem o novo EAN à direita. A página adicional de Local e as etiquetas avulsas de Local mantêm o desenho anterior.
 
-Os códigos 1709 e 7796 usam as descrições dos exemplos fornecidos. Para os demais, vale o nome cadastrado no Giocapo até a disponibilização do catálogo completo.
+Na v6.19.15, os códigos 1709 e 7796 usavam descrições dos exemplos. A v6.20.8 removeu essas exceções.
 
 Em Chromium com dados simulados, a leitura digital dos bitmaps LAN confirmou os dois EANs e o QR da série. A comparação com a v6.19.14 confirmou igualdade nas três áreas de Local. A impressão física desta versão segue sem verificação documentada.
 
