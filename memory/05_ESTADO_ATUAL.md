@@ -30,7 +30,11 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
-## Em teste — v6.20.4 — 16/12/2026
+## Em teste — v6.20.5 — 16/12/2026
+
+Seletor de cópias reduzido em aproximadamente 40% na largura e altura, para 43 × 30 px, sobre a candidata v6.20.4. Campo editável e setas empilhadas mantêm o estilo Giocapo. A altura do campo foi ajustada para centralizar os dígitos também no mobile. Chromium isolado validou as dimensões e o layout a 320 e 1360 px, cliques, teclado, limites de 1 a 100 e uma RPC simulada com dez cópias após clique duplo. CSP do CSS atualizada. Blob da candidata: `703fd0713fdb4bd15897067fc1b7e94772a5ca85`. Aguardando aprovação e teste físico. A v6.20.1 segue publicada.
+
+## Histórico de teste — v6.20.4 — 16/12/2026
 
 Refinamento visual sobre a candidata v6.20.3. O seletor Cópias da prévia LAN usa campo editável com duas setas empilhadas à direita, borda arredondada, cores do tema e destaque amarelo no foco. A seta superior aumenta a quantidade e a inferior diminui, respeitando o intervalo de 1 a 100. Os scripts são idênticos aos da v6.20.3. Chromium isolado conferiu cliques, teclado, limites, layout a 320 e 1360 px e uma RPC simulada com dez cópias após clique duplo. CSS com hash CSP atualizado. HTML candidato: blob `f5e2bd06f061a8db0533dd6e1b8292f9b4ce6aa2`. Aguardando aprovação e teste físico. A v6.20.1 segue publicada.
 
