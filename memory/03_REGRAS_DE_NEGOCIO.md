@@ -30,6 +30,10 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
+## Regras vigentes da impressão LAN — v6.20.0 — 16/12/2026
+
+A prévia é obrigatória e inicia em mm, mesmo após alternância para px em uma abertura anterior. O clique em enviar é a autorização do pedido; fechar/cancelar a prévia não imprime. A seleção local é separada por projeto e usuário e somente dispositivos online podem receber novas solicitações. Não trocar automaticamente o destino indisponível. Repetições exigem conferência explícita; resultado incerto não dispara reenvio automático. Acesso ao gerenciamento não concede impressão; pareamento exclusivo de administrador ativo/aprovado. A impressão local e os formatos de etiqueta vigentes permanecem como antes; no celular, LAN obrigatório.
+
 ## Regras da verificação de sessão — v6.19.16, 11/12/2026
 
 - Falhas temporárias e perfis ausentes ou pendentes mantêm o skeleton e a área operacional bloqueada. Com conexão, a nova tentativa é agendada 2,5 segundos após a falha. Quando o navegador fica offline, a verificação retoma ao reconectar.
