@@ -30,6 +30,10 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
+## Nome do produto nas etiquetas — v6.20.8 — 16/12/2026
+
+A geração de identificação Local EAN e seriada resolve a legenda pelo nome cadastrado do produto vinculado ao equipamento. As descrições fixas dos exemplos Sankhya para 1709 e 7796 foram removidas. A prévia LAN e o PDF local usam a mesma geração de etiqueta.
+
 ## Tema por conta e cabeçalho — v6.20.6 — 16/12/2026
 
 O seletor de tema no menu da conta atualiza a interface imediatamente. O tema salvo é carregado na entrada e nas verificações de acesso, inclusive ao voltar ao ERP. A primeira leitura pode importar a preferência local se a conta ainda não tiver tema. Se houver falha ao salvar, aparece “não foi possível sincronizar o tema no banco de dados”. A escolha fica no navegador e é reenviada na próxima atualização de preferências que alcançar o banco.
