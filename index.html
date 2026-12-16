@@ -2,12 +2,12 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ywFkCRcQEj7J9MwhvJYlGIk8dSogD8GbkMtMLZl0DI4=' 'sha256-wMk0Udxzvc8CdcbFMU9O09CioXJ+BhkNB5uvmGG66C0=' 'sha256-AKrSIDuHZYSPf0gJzb1Ze385PuOaUXgUHTCXH6RdpFM=' 'sha256-lXbjbmDcDtoIVX+ZdwMCQw8GA7vLQgxYrSEV+ilrVZY=' 'sha256-dvF4VFXu3zwSh8o5PibiyDrShcE7zvyreS/L2ZpucoM=' 'sha384-Rj26LVGvoeRVR6+mwQmFfcR3QOBEwT+ZmuCWpuiqeTzJpCs0ER4ITAWGb4Hiy3Ok'; script-src-attr 'none'; style-src 'sha256-wp4+sBVBbU3kjX7HkGeQ+sKQamZjJp/Ibny6canbW80='; style-src-attr 'none'; img-src 'self' data:; connect-src https://dqmntzvnmfnlyjqbhffz.supabase.co wss://dqmntzvnmfnlyjqbhffz.supabase.co; frame-src blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ywFkCRcQEj7J9MwhvJYlGIk8dSogD8GbkMtMLZl0DI4=' 'sha256-wMk0Udxzvc8CdcbFMU9O09CioXJ+BhkNB5uvmGG66C0=' 'sha256-AKrSIDuHZYSPf0gJzb1Ze385PuOaUXgUHTCXH6RdpFM=' 'sha256-Z29aoo4HQQMei4Ujvgl7ubqUfbBavWRSUhkkt4+ezK0=' 'sha256-dvF4VFXu3zwSh8o5PibiyDrShcE7zvyreS/L2ZpucoM=' 'sha384-Rj26LVGvoeRVR6+mwQmFfcR3QOBEwT+ZmuCWpuiqeTzJpCs0ER4ITAWGb4Hiy3Ok'; script-src-attr 'none'; style-src 'sha256-61yAQOmC4nlak9TPN1KOgoGvbD1NfOYwtIgi6MBNx0Y='; style-src-attr 'none'; img-src 'self' data:; connect-src https://dqmntzvnmfnlyjqbhffz.supabase.co wss://dqmntzvnmfnlyjqbhffz.supabase.co; frame-src blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ERP | Giocapo</title>
-<!-- v6.20.5 — APROVADA -->
+<!-- v6.20.6 — APROVADA -->
 
 
 <script id="initial-theme">
@@ -1340,27 +1340,16 @@ body.access-blocked #mainApp,body.access-blocked .modal-backdrop,body.access-blo
     color:var(--ink);
     box-shadow:inset 0 -1px #dfddd7;
   }
-  #mainApp .brand-logo {
-    fill:#fff;
-    filter:drop-shadow(1px 1.5px 1px rgb(0 0 0 / 83%))
-           drop-shadow(2px 3px 3px rgb(0 0 0 / 68%));
-  }
-  #mainApp .brand-text h1 {
-    color:#fff;
-    text-shadow:1px 2px 1px rgb(0 0 0 / 95%), 2px 5px 6px rgb(0 0 0 / 44%);
-  }
-  #mainApp .brand-text p {
-    color:#fff;
-    text-shadow:0 1px 2px rgb(0 0 0 / 94%), 0 1px 4px rgb(0 0 0 / 70%);
-  }
+  #mainApp .brand-logo { fill:#fff; width:126px; }
+  #mainApp .brand-text h1 { color:#fff; font-size:23px; }
+  #mainApp .brand-text p { color:#fff; font-size:13px; }
   @media (max-width:700px) {
-    #mainApp .brand-logo {
-      filter:drop-shadow(1px 1.5px 1px rgb(0 0 0 / 83%))
-             drop-shadow(1px 2.5px 2.5px rgb(0 0 0 / 66%));
-    }
-    #mainApp .brand-text h1 {
-      text-shadow:1px 2px 1px rgb(0 0 0 / 95%), 1px 4px 3px rgb(0 0 0 / 44%);
-    }
+    #mainApp .brand-logo { width:88px; }
+    #mainApp .brand-text h1 { font-size:18px; }
+  }
+  @media (max-width:420px) {
+    #mainApp .brand-logo { width:84px; }
+    #mainApp .brand-text h1 { font-size:17px; }
   }
   .brand-text h1 { letter-spacing:-.035em; }
   .brand-text, .field label { font-family:"Segoe UI",Arial,sans-serif; }
@@ -3868,36 +3857,34 @@ let confirmCallback=null;
 
 const $=id=>document.getElementById(id);
 
-// Preferência visual local por conta. A página de entrada usa a última escolha.
+// O cache local evita uma troca de cores enquanto a conta é verificada.
 function applyInterfaceTheme(dark) {
-  const theme = dark ? "dark" : "light";
-  document.documentElement.dataset.theme = theme;
-  $("headerThemeSwitch").setAttribute("aria-checked", String(dark));
-  $("headerThemeLabel").textContent = dark ? "Escuro" : "Claro";
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  $('headerThemeSwitch').setAttribute('aria-checked', String(dark));
+  $('headerThemeLabel').textContent = dark ? 'Escuro' : 'Claro';
+}
+
+function cachedAccountTheme(userId) {
+  try {
+    const theme=localStorage.getItem('giocapo_theme:' + userId);
+    return theme==='dark'||theme==='light'?theme:null;
+  } catch { return null; }
 }
 
 function restoreAccountTheme(userId) {
   if (!userId) return;
-  let dark = false;
-  try {
-    dark = localStorage.getItem("giocapo_theme:" + userId) === "dark";
-    localStorage.setItem("giocapo_theme", dark ? "dark" : "light");
-  } catch {}
-  applyInterfaceTheme(dark);
+  applyInterfaceTheme(cachedAccountTheme(userId)==='dark');
 }
 
-applyInterfaceTheme(document.documentElement.dataset.theme === "dark");
-$("headerThemeSwitch").addEventListener("click", () => {
-  const dark = document.documentElement.dataset.theme !== "dark";
-  applyInterfaceTheme(dark);
-  const theme = document.documentElement.dataset.theme;
-  try {
-    const userId = currentSession?.user?.id;
-    if (userId) localStorage.setItem("giocapo_theme:" + userId, theme);
-    localStorage.setItem("giocapo_theme", theme);
-  } catch {
-    toast("Tema aplicado somente nesta sessão.");
-  }
+applyInterfaceTheme(document.documentElement.dataset.theme==='dark');
+$('headerThemeSwitch').addEventListener('click',()=>{
+  const preferences=getAccountPreferences();
+  if(!preferences)return;
+  const theme=document.documentElement.dataset.theme==='dark'?'light':'dark';
+  preferences.themePending={value:theme,notify:true};
+  try { localStorage.setItem('giocapo_theme_pending:'+preferences.userId,theme); }catch{}
+  renderAccountTheme(preferences);
+  flushAccountTheme(preferences);
 });
 
 function uid(prefix){return prefix+'_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,9)}
@@ -7485,6 +7472,7 @@ function printOsLabel(ev){
 }
 
 const PRINT_DESTINATION_PREFERENCE='print_destination';
+const THEME_PREFERENCE='interface_theme';
 const mobilePrintViewport=window.matchMedia('(max-width: 700px)');
 let accountPreferences=null;
 
@@ -7511,7 +7499,13 @@ function getAccountPreferences(){
  const userId=currentSession?.user?.id;
  if(!userId||!operationalAccessAllowed())return null;
  if(accountPreferences?.userId!==userId){
-   accountPreferences={userId,values:null,refresh:null,saving:false,failed:false,revision:0};
+   let pending;
+   try { pending=localStorage.getItem('giocapo_theme_pending:'+userId); }catch{}
+   accountPreferences={
+     userId,values:null,refresh:null,saving:false,failed:false,revision:0,
+     themePending:pending==='light'||pending==='dark'?{value:pending}:null,
+     themeWriting:false,themeRevision:0,themeConfirmed:undefined
+   };
  }
  return accountPreferences;
 }
@@ -7519,24 +7513,76 @@ function getAccountPreferences(){
 function getPrintDestination(){
  if(mobileLabelPrinting())return 'lan';
  const preferences=getAccountPreferences();
- if(!preferences?.values||preferences.saving)return null;
+ if(!preferences?.values||preferences.saving===PRINT_DESTINATION_PREFERENCE)return null;
  return preferences.values.get(PRINT_DESTINATION_PREFERENCE)==='lan'?'lan':'local';
+}
+
+function renderAccountTheme(preferences) {
+ if(!preferences)return;
+ const theme=preferences.themePending?.value
+   ??(preferences.themeConfirmed===undefined?cachedAccountTheme(preferences.userId):preferences.themeConfirmed)
+   ??'light';
+ applyInterfaceTheme(theme==='dark');
+ try {
+   if(preferences.themePending||preferences.themeConfirmed){
+     localStorage.setItem('giocapo_theme:'+preferences.userId,theme);
+   }
+   localStorage.setItem('giocapo_theme',theme);
+ }catch{}
+}
+
+// Sempre mostra a última escolha. Se houver cliques durante uma gravação,
+// envia a escolha mais recente assim que a gravação anterior terminar.
+async function flushAccountTheme(preferences) {
+ if(preferences.themeWriting||!preferences.themePending)return;
+ const ticket=accessGeneration;
+ const current=()=>accessTicketValid(ticket)&&getAccountPreferences()===preferences;
+ preferences.themeWriting=true;
+ try {
+   while(current()&&preferences.themePending){
+     const pending=preferences.themePending;
+     try {
+       const {error}=await writeAccountPreference(preferences.userId,THEME_PREFERENCE,pending.value);
+       if(error)throw error;
+     }catch(error){
+       if(!current())return;
+       if(preferences.themePending!==pending)continue;
+       console.error('Falha ao sincronizar o tema:',error);
+       if(pending.notify){
+         toast('não foi possível sincronizar o tema no banco de dados');
+         pending.notify=false;
+       }
+       return;
+     }
+     if(!current())return;
+     preferences.themeConfirmed=pending.value;
+     preferences.themeRevision++;
+     if(preferences.themePending===pending){
+       preferences.themePending=null;
+       try { localStorage.removeItem('giocapo_theme_pending:'+preferences.userId); }catch{}
+     }
+     renderAccountTheme(preferences);
+   }
+ }finally{
+   preferences.themeWriting=false;
+ }
 }
 
 function renderPrintSettings(){
  const settings=$('headerPrintOptions');
  const preferences=getAccountPreferences();
+ renderAccountTheme(preferences);
  const destination=getPrintDestination();
  const status=$('headerPrintStatus');
  settings.disabled=false;
  settings.querySelectorAll("input").forEach(input=>input.disabled=!destination||mobileLabelPrinting());
  lanSetAccess();
- if(!preferences?.saving){
+ if(preferences?.saving!==PRINT_DESTINATION_PREFERENCE){
    for(const option of settings.querySelectorAll('input')){
      option.checked=option.value===destination;
    }
  }
- status.textContent=preferences?.saving?'Salvando na conta…':preferences?.failed?
+ status.textContent=preferences?.saving===PRINT_DESTINATION_PREFERENCE?'Salvando na conta…':preferences?.failed?
    (destination?'Falha ao sincronizar. Exibindo a última opção confirmada.':'Não foi possível carregar a preferência.'):
    destination?'':'Carregando preferência…';
  status.hidden=!status.textContent;
@@ -7564,25 +7610,37 @@ function syncAccountPreferences(){
  if(!preferences||preferences.saving)return;
  if(preferences.refresh)return preferences.refresh;
  const ticket=accessGeneration;
- const {userId,revision}=preferences;
+ const {userId,revision,themeRevision}=preferences;
  const current=()=>accessTicketValid(ticket)&&getAccountPreferences()===preferences&&preferences.revision===revision;
  preferences.refresh=(async()=>{
    try{
      let result=await readAccountPreferences(userId);
      if(!current())return;
      if(result.error)throw result.error;
-     const hasRemoteChoice=result.data.some(row=>row.preference_key===PRINT_DESTINATION_PREFERENCE);
-     const legacy=mobileLabelPrinting()?null:legacyPrintDestination(userId);
-     if(!hasRemoteChoice&&legacy){
-       const imported=await writeAccountPreference(userId,PRINT_DESTINATION_PREFERENCE,legacy,true);
+     const existing=new Set(result.data.map(row=>row.preference_key));
+     const legacyChoices=[
+       [PRINT_DESTINATION_PREFERENCE,mobileLabelPrinting()?null:legacyPrintDestination(userId)],
+       [THEME_PREFERENCE,preferences.themePending?null:cachedAccountTheme(userId)]
+     ];
+     let importedChoice=false;
+     for(const [key,value] of legacyChoices){
+       if(!value||existing.has(key))continue;
+       const imported=await writeAccountPreference(userId,key,value,true);
        if(!current())return;
        if(imported.error)throw imported.error;
+       importedChoice=true;
+     }
+     if(importedChoice){
        result=await readAccountPreferences(userId);
        if(!current())return;
        if(result.error)throw result.error;
      }
      preferences.values=new Map(result.data.map(row=>[row.preference_key,row.value]));
+     if(preferences.themeRevision===themeRevision&&!preferences.themeWriting){
+       preferences.themeConfirmed=preferences.values.get(THEME_PREFERENCE)??null;
+     }
      preferences.failed=false;
+     flushAccountTheme(preferences);
      if(preferences.values.has(PRINT_DESTINATION_PREFERENCE)){
        try{localStorage.removeItem(`giocapo_print_destination:${userId}`)}catch(_){}
      }
@@ -7617,7 +7675,7 @@ async function saveAccountPreference(key,value){
  const ticket=accessGeneration;
  const current=()=>accessTicketValid(ticket)&&getAccountPreferences()===preferences;
  preferences.revision++;
- preferences.saving=true;
+ preferences.saving=key;
  renderPrintSettings();
  try{
    const {error}=await writeAccountPreference(preferences.userId,key,value);
