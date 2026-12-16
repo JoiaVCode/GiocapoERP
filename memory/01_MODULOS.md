@@ -30,6 +30,14 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
+## Prévia e integração Giocapo LAN — v6.20.0 — 16/12/2026
+
+- Todos os fluxos LAN geram uma prévia paginada antes de enviar; cancelar não cria pedido. Prévia de alta resolução com redimensionamento e alternância mm/px; abre em 103 × 30 mm, e o botão mostra a unidade ativa. A imagem visual e o bitmap de impressão são separados: o envio preserva o raster original de 824 × 240.
+- Seleção por UUID entre dispositivos online; lista com estado de conexão, atualização periódica, escolha lembrada por projeto e conta neste navegador, nenhum redirecionamento automático quando o destino escolhido fica indisponível.
+- Gerenciamento em Minha Conta > Configuração de impressão, inclusive no mobile quando autorizado. Permissões `lan.devices.view` e `lan.devices.manage`; pareamento restrito a administrador ativo/aprovado. Impressão mantém permissões próprias de equipamentos/kits.
+- Consulta de disponibilidade antes do envio e acompanhamento individual de pedidos (fila, processamento, enviado ao spooler, falha, incerto, expirado); nova tentativa sem reenvio automático, confirmação explícita ao repetir e identidade da solicitação preservada quando cabível. Limite cliente de 12 novos pedidos por minuto.
+- Desktop mantém escolha Local/LAN; mobile permanece LAN. PDF e etiquetas anteriores preservados.
+
 ## Temas e navegação — v6.19.20, 15/12/2026
 
 - No menu do usuário, o seletor Claro/Escuro aparece abaixo de Configuração de impressão. No celular, aparece depois de Minha conta. O estado é anunciado como interruptor e pode ser alterado pelo teclado.
