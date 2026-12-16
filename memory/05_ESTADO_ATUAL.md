@@ -30,6 +30,14 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
+## Em teste — v6.20.2 — 16/12/2026
+
+Candidata baseada na v6.20.1 (index blob `8ba995bfc88378862cdf56025b375227656ef847`), sem alteração do index publicado. Campo de quantidade ao lado esquerdo de Enviar para impressão, padrão 1 a cada prévia, somente dígitos com até dois caracteres e intervalo válido 1–99. Cada cópia inclui o conjunto completo de páginas, com UUID próprio; a verificação de duplicidade entre solicitações permanece e ocorre uma vez antes do lote, sem exigir confirmações entre cópias solicitadas no mesmo envio.
+
+A API LAN consultada em modo leitura não recebe quantidade e impõe 12 pedidos/minuto por conta. A candidata preserva essa regra com envio sequencial e cadenciado, progresso, bloqueio durante o lote e interrupção das cópias restantes se fechar a prévia, ocultar a aba durante o envio, perder autorização ou ocorrer falha/resultado sem confirmação. Nenhum reenvio automático. Quantidades altas podem exigir vários minutos e aba visível. Sem mudança de Supabase ou Windows. A opção de quantidade nativa exigiria evolução coordenada e não integra esta candidata.
+
+Chromium isolado com dados, API e relógio simulados validou padrão, sanitização e bloqueio de zero/vazio, 3 cópias sem duplicidade por clique duplo, confirmação de repetição, duas páginas por cópia, interrupção por envio incerto, 99 cópias respeitando a cadência e cancelamento de restantes; layout confirmado a 320 px. Sintaxe e CSP conferidas. HTML candidato: blob `f03454e2f37a9e91fb20b6612fb62d1f1773ff45`. Aguardando aprovação e teste físico.
+
 ## Versão vigente — v6.20.1 — 16/12/2026
 
 Aprovada explicitamente pelo usuário, com base na v6.20.0. HTML gravado na main em [53b5b02](https://github.com/JoiaVCode/GiocapoERP/commit/53b5b0213635bbb9241db02c9803a9e6159e64ff) (blob `8ba995bfc88378862cdf56025b375227656ef847`).
