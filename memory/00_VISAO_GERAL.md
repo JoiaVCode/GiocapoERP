@@ -34,7 +34,11 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
-## Versão aprovada — v6.20.6 — 16/12/2026
+## Versão aprovada — v6.20.8 — 16/12/2026
+
+O HTML usa o nome cadastrado como fonte da legenda de identificação do produto, inclusive para os códigos 1709 e 7796. Publicação em [78e6654](https://github.com/JoiaVCode/GiocapoERP/commit/78e6654deabab0d5e567e1ce8db10865eec5aa27).
+
+## Histórico preservado — v6.20.6 — 16/12/2026
 
 O tema claro ou escuro é uma preferência da conta e acompanha o usuário entre dispositivos. O navegador aplica a escolha imediatamente e mantém a última escolha como cache. A marca e os textos do cabeçalho ficam brancos, com tamanhos ligeiramente maiores.
 
