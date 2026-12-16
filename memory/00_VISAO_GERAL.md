@@ -34,6 +34,10 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
+## Versão aprovada — v6.20.0 — 16/12/2026
+
+O ERP integra o aplicativo Windows Giocapo LAN v6.22.0 por meio da API `giocapo_lan_*`. O HTML publicado em [9bf8827](https://github.com/JoiaVCode/GiocapoERP/commit/9bf88275e2a6f96c0f72536f272f57cc96843420) consolida a prévia obrigatória de impressão LAN, múltiplos computadores, gerenciamento e acompanhamento dos pedidos. A impressão local por PDF permanece independente. A camada de prévia é renderizada em alta resolução e inicia em milímetros (103 × 30 mm); o bitmap enviado continua 824 × 240 pixels. Não houve alteração no banco nem no aplicativo Windows nesta publicação do site.
+
 ## Versão aprovada — v6.19.20
 
 Aprovada em 15/12/2026. O ERP usa uma interface mais limpa, com tema claro por padrão e tema escuro em grafite. A escolha fica no menu de usuário e é lembrada por conta no navegador. O cabeçalho e o skeleton mantêm as curvas de nível sem linhas ou pontos fixos. A medição por mouse permanece disponível no desktop.
