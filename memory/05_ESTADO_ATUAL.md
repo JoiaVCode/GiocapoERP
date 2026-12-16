@@ -30,13 +30,17 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
-## Em teste — v6.20.3 — 16/12/2026
+## Em teste — v6.20.4 — 16/12/2026
+
+Refinamento visual sobre a candidata v6.20.3. O seletor Cópias da prévia LAN usa campo editável com duas setas empilhadas à direita, borda arredondada, cores do tema e destaque amarelo no foco. A seta superior aumenta a quantidade e a inferior diminui, respeitando o intervalo de 1 a 100. Os scripts são idênticos aos da v6.20.3. Chromium isolado conferiu cliques, teclado, limites, layout a 320 e 1360 px e uma RPC simulada com dez cópias após clique duplo. CSS com hash CSP atualizado. HTML candidato: blob `f5e2bd06f061a8db0533dd6e1b8292f9b4ce6aa2`. Aguardando aprovação e teste físico. A v6.20.1 segue publicada.
+
+## Histórico de teste — v6.20.3 — 16/12/2026
 
 Candidata sobre a v6.20.1 (index blob `8ba995bfc88378862cdf56025b375227656ef847`), em substituição à v6.20.2 de teste. O seletor Cópias na prévia LAN aceita inteiros de 1 a 100 e inicia em 1. Cada envio usa um UUID e uma RPC com as páginas originais e `p_copies`. Repetir a mesma tentativa preserva UUID, destino, páginas e quantidade. Os estados e as proteções contra duplicidade permanecem.
 
 A migração `20261216163757_giocapo_lan_copies_and_rate_limit_6230` foi informada como aplicada e validada pelo responsável pelo Giocapo LAN 6.23.0. Após PT429 com `lan_rate_limit`, o aviso usa o prazo retornado pelo servidor e preserva a prévia, a seleção e a quantidade. O bloqueio LAN persiste por projeto e usuário no navegador e acompanha alterações entre abas. A liberação exige novo clique. A recusa por agente antigo permite ajustar as cópias ou o destino na prévia.
 
-Chromium isolado com sessão e RPCs simuladas validou 1, 10 e 100 cópias, entradas inválidas, duas páginas originais, RPC única, recusa do 13º pedido, prazos de 45, 23 e 1 segundo, liberação manual, recarga, duas abas, troca de destino, offline, agente antigo, clique duplo, retry com UUID original, impressão pelo navegador e layout de 320 px. Sintaxe e CSP conferidas. Candidata HTML: blob `d0286f211f9007abf514d04b897332cb161fc851`. Sem impressão física nos testes. Aguardando aprovação.
+Chromium isolado com sessão e RPCs simuladas validou 1, 10 e 100 cópias, entradas inválidas, duas páginas originais, RPC única, recusa do 13º pedido, prazos de 45, 23 e 1 segundo, liberação manual, recarga, duas abas, troca de destino, offline, agente antigo, clique duplo, retry com UUID original, impressão pelo navegador e layout de 320 px. Sintaxe e CSP conferidas. Candidata HTML: blob `d0286f211f9007abf514d04b897332cb161fc851`. Sem impressão física nos testes. Candidata sucedida pela v6.20.4.
 
 ## Histórico de teste — v6.20.2 — 16/12/2026
 
