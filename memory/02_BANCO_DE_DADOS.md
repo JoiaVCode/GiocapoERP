@@ -44,7 +44,7 @@ Migração `20261217174447` aplicada. As funções privadas de leitura e gravaç
 
 ## Movimentações diárias — v7.20.8 — 17/12/2026
 
-Migração `20261217162053_giocapo_daily_movements_7208` aplicada no Supabase remoto com autorização direta. O HTML da aba Dados segue em teste. A implantação do banco independe da publicação do HTML.
+Migração `20261217162053_giocapo_daily_movements_7208` aplicada no Supabase remoto com autorização direta. A aba Dados entrou em operação na v7.21.6 em 17/12/2026. A implantação do banco precedeu a do HTML.
 
 - `app_private.movement_days` guarda a quantidade por data de São Paulo e índice de 0 a 9. Os índices 0 a 4 representam novos pedidos e os de 5 a 9 representam devoluções, na mesma ordem de itens em cada grupo (Kit GNSS RTK, Ntrip GNSS RTK, Laser, Drone e Estação Total). Não há registro obrigatório para zero. O cliente calcula os totais, as cores e os gráficos. Nenhuma alteração em `app_state`, nos cadastros ou nos backups JSON.
 - `app_private.movement_undo` mantém uma linha por operador. O servidor conserva a ordem dos lançamentos e os identificadores já desfeitos para impedir reenvios. Só o último lançamento ativo do próprio usuário no dia corrente pode ser desfeito. Na primeira gravação de outro dia a linha é reutilizada. O fechamento é lógico pela data do servidor em `America/Sao_Paulo`, sem agendamento.
