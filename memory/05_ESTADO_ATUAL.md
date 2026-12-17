@@ -36,7 +36,11 @@ Aprovação explícita do usuário. HTML gravado em `index.html` na main em [78e
 
 Testes no Chromium com dados simulados confirmaram 1709 Bipé, local 1501, seriado 7796, terceiro código e renomeação no cadastro. A prévia LAN foi conferida sem emitir pedido. Sintaxe e CSP verificadas. Impressão física não verificada nesta aprovação. Em 16/12/2026, o domínio `erp.giocapo.com.br` retornou HTML idêntico ao index aprovado, confirmado byte a byte.
 
-## Em teste — v7.21.1 — 17/12/2026
+## Em teste — v7.21.2 — 17/12/2026
+
+HTML candidato sobre v7.21.1, pendente de aprovação. Cada operador desfaz os próprios pedidos e devoluções em ordem inversa independente no dia. Migração `20261217174447` aplicada e testada com rollback. Chromium com dados simulados em 1360 e 360 px confirmou os dois botões e a sequência intercalada. CSP e sintaxe verificadas. Index v6.20.8 preservado.
+
+## Histórico de teste — v7.21.1 — 17/12/2026
 
 Revisão da v7.20.9 pendente de aprovação. Dezembro de 2026 é o primeiro mês consultável em Dados. A seta anterior fica desativada nesse limite e a legenda de implantação aparece somente sob o calendário desse mês. As barras exibem destaque e contribuição apenas ao passar o mouse. Clique e toque não ativam nem fixam o efeito. Os valores e percentuais continuam acessíveis aos leitores de tela. Fórmula e banco preservados.
 
