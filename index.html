@@ -2,12 +2,12 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ywFkCRcQEj7J9MwhvJYlGIk8dSogD8GbkMtMLZl0DI4=' 'sha256-wMk0Udxzvc8CdcbFMU9O09CioXJ+BhkNB5uvmGG66C0=' 'sha256-AKrSIDuHZYSPf0gJzb1Ze385PuOaUXgUHTCXH6RdpFM=' 'sha256-+mxplbhP2gpeUAV0s/y9V+KYSq/ddzEPOwapcN6eaww=' 'sha256-dvF4VFXu3zwSh8o5PibiyDrShcE7zvyreS/L2ZpucoM=' 'sha384-Rj26LVGvoeRVR6+mwQmFfcR3QOBEwT+ZmuCWpuiqeTzJpCs0ER4ITAWGb4Hiy3Ok'; script-src-attr 'none'; style-src 'sha256-61yAQOmC4nlak9TPN1KOgoGvbD1NfOYwtIgi6MBNx0Y='; style-src-attr 'none'; img-src 'self' data:; connect-src https://dqmntzvnmfnlyjqbhffz.supabase.co wss://dqmntzvnmfnlyjqbhffz.supabase.co; frame-src blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ywFkCRcQEj7J9MwhvJYlGIk8dSogD8GbkMtMLZl0DI4=' 'sha256-wMk0Udxzvc8CdcbFMU9O09CioXJ+BhkNB5uvmGG66C0=' 'sha256-AKrSIDuHZYSPf0gJzb1Ze385PuOaUXgUHTCXH6RdpFM=' 'sha256-oLYtIPks5Z7j18JTynFKGytnLgFtEs7g1TuaAA2ZLYI=' 'sha256-dvF4VFXu3zwSh8o5PibiyDrShcE7zvyreS/L2ZpucoM=' 'sha384-Rj26LVGvoeRVR6+mwQmFfcR3QOBEwT+ZmuCWpuiqeTzJpCs0ER4ITAWGb4Hiy3Ok'; script-src-attr 'none'; style-src 'sha256-3mMbFfTAoBqajc6VVoc1Z5h9xsy2/VLy6cCVMAYtlvM='; style-src-attr 'none'; img-src 'self' data:; connect-src https://dqmntzvnmfnlyjqbhffz.supabase.co wss://dqmntzvnmfnlyjqbhffz.supabase.co; frame-src blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ERP | Giocapo</title>
-<!-- v6.20.8 — APROVADA -->
+<!-- v7.21.6 — APROVADA -->
 
 
 <script id="initial-theme">
@@ -153,14 +153,12 @@ button,input,select{font:inherit}button{cursor:pointer}
 .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.full{grid-column:1/-1}.checkboxes{display:flex;gap:12px;flex-wrap:wrap}.check{display:flex;align-items:center;gap:6px;border:1px solid var(--border);border-radius:7px;padding:8px 10px;background:var(--surface-2)}.check input{width:auto}.hint{font-size:11px;color:var(--muted);margin-top:5px}
 .product-manager{display:grid;gap:8px}.product-row{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--border);border-radius:8px;padding:10px}.product-vars{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
 .product-combobox,.code-combobox{position:relative}.product-combobox input[type=text],.product-combobox input:not([type]){width:100%}.product-dropdown{display:none;position:absolute;z-index:30;top:calc(100% + 4px);left:0;right:0;max-height:220px;overflow:auto;background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow);padding:5px}.product-dropdown.open,.code-dropdown.open{display:block}.product-option{padding:9px 10px;border-radius:6px;cursor:pointer}.product-option:hover{background:var(--primary-soft)}.product-option.empty{color:var(--muted);cursor:default}.product-option.empty:hover{background:transparent}
-.charts{display:grid;grid-template-columns:1fr 1fr;gap:16px}.chart-card{padding:18px}.chart-card h3{margin:0 0 16px;font-size:15px}.chart-content{display:flex;align-items:center;justify-content:center;gap:25px;min-height:220px}.pie{width:155px;height:155px;border-radius:50%;position:relative;background:conic-gradient(var(--primary) 0 50%,#d8d8d8 50% 100%)}.pie::after{content:"";position:absolute;inset:40px;border-radius:50%;background:#fff}.legend{display:grid;gap:9px}.legend-item{display:flex;align-items:center;gap:7px;font-size:12px}.dot{width:10px;height:10px;border-radius:50%;display:inline-block}.dot.primary{background:var(--primary)}.dot.gray{background:#d8d8d8}.dot.accent{background:var(--accent)}
 .toast{position:fixed;right:20px;bottom:20px;background:#3a3a3a;color:#fff;padding:11px 14px;border-radius:7px;display:none;z-index:200;box-shadow:var(--shadow)}.toast.show{display:block}
 @media(max-width:1050px){
  .container{padding-left:18px;padding-right:18px}
  .kit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .dashboard{grid-template-columns:repeat(2,minmax(0,1fr))}
  .kit-builder{grid-template-columns:1fr}
- .charts{grid-template-columns:1fr}
  .toolbar .field{min-width:calc(50% - 8px)}
  .header-actions{justify-content:flex-end}
 }
@@ -220,8 +218,6 @@ button,input,select{font:inherit}button{cursor:pointer}
  .product-row{align-items:flex-start;flex-direction:column;overflow-wrap:anywhere}
  .product-row>.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
  .product-vars{gap:4px}
- .charts{gap:10px}.chart-card{padding:13px}.chart-content{flex-direction:column;gap:14px;min-height:0}.pie{width:132px;height:132px}.pie::after{inset:34px}
- .legend{width:100%}
  .toast{left:11px;right:11px;bottom:calc(11px + env(safe-area-inset-bottom));text-align:center;max-width:none}
  /* A tabela de equipamentos vira cartões; agora os rótulos são realmente fornecidos pelo HTML dinâmico. */
  .table-wrap{overflow:visible;background:transparent;border:0;box-shadow:none}
@@ -1548,7 +1544,7 @@ body.access-blocked #mainApp,body.access-blocked .modal-backdrop,body.access-blo
   .modal, .access-status-card, .calc-time-dialog { box-shadow:0 12px 36px rgb(37 33 20 / 12%); }
   .modal-backdrop, .calc-time-modal { background:rgb(32 33 35 / 34%); }
   .modal-head, .modal-footer { background:#fdfdfc; }
-  .modal-head h3, .panel h3, .chart-card h3, .account-card h3, .calc-card-title {
+  .modal-head h3, .panel h3, .account-card h3, .calc-card-title {
     color:var(--ink);
     letter-spacing:-.02em;
   }
@@ -1705,7 +1701,6 @@ body.access-blocked #mainApp,body.access-blocked .modal-backdrop,body.access-blo
     color:var(--text);
     border-color:var(--border);
   }
-  :root[data-theme="dark"] .pie::after { background:var(--surface); }
   :root[data-theme="dark"] #mainApp .header-profile-identity { border-color:var(--border); }
   :root[data-theme="dark"] #mainApp .header-profile-identity strong,
   :root[data-theme="dark"] #mainApp .header-actions .header-profile-action { color:var(--text); }
@@ -1927,6 +1922,222 @@ body.access-blocked #mainApp,body.access-blocked .modal-backdrop,body.access-blo
 #lanJobStatus [hidden]{display:none!important}
 @media(max-width:700px){#lanManager .modal-footer,#lanPair .modal-footer{display:flex;flex-wrap:wrap}#lanManager .modal-footer button,#lanPair .modal-footer button{flex:1 1 145px}}
 #lanConfirm{display:flex;gap:8px;align-items:center;cursor:pointer;margin:2px 15px 10px;font-size:13px}#lanAck{width:16px;height:16px;accent-color:#fac123}
+#dados [hidden]{display:none!important}
+#dados .page-title{flex-direction:row;align-items:center;flex-wrap:wrap}
+#mvToday{color:var(--muted);font-size:13px;font-weight:600}
+#mvNote{padding:16px;color:var(--muted)}
+#mvRoot{font:14px/1.4 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);--mv-red:#96333e;--mv-light:84%;--mv-empty:95%}
+:root[data-theme="dark"] #mvRoot{--mv-red:#ffc1bc;--mv-light:19%;--mv-empty:20%}
+#mvRoot h3,#mvRoot h4{font:650 16px/1.25 "Segoe UI",Arial,sans-serif;margin:0;color:inherit}
+#mvRows,.mv-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.mv-group{padding:0 18px 6px}
+.mv-group header,.mv-detail header,.mv-sub,.mv-key{display:flex;align-items:center;gap:10px}
+.mv-group header{padding:14px 0}
+.mv-group header span{color:#755000;background:var(--primary-soft);width:33px;height:33px;border-radius:7px;display:grid;place-items:center}
+:root[data-theme="dark"] .mv-group header span{color:var(--primary)}
+.mv-group header b{margin-left:auto;font-size:19px}
+.mv-row{display:flex;gap:10px;align-items:center;min-height:49px;border-top:1px solid var(--border);padding:5px 0;font-weight:500}
+.mv-row strong{min-width:40px;text-align:center;border-radius:5px;padding:4px 6px;background:var(--surface-2);font-size:16px}
+.mv-chip{margin-right:auto;background:var(--surface-2);border:1px solid var(--border);font-size:13px;line-height:1.3;font-weight:700;border-radius:7px;padding:5px 10px;color:var(--ink)}
+@media(max-width:400px){.mv-chip{font-size:12px;padding:5px 7px}}
+#mvRoot button{font-family:inherit;display:grid;place-items:center;padding:0;cursor:pointer;border:1px solid transparent;border-radius:6px;color:inherit;touch-action:manipulation;transition:background-color .14s,transform .12s}
+#mvRoot .mv-btn{width:36px;height:34px;flex:none;background:var(--surface-2);border-color:var(--border)}
+.mv-slot{width:36px;flex:none}
+#mvRoot .mv-submit{background:#fac123;border-color:#ecb21a;color:#211d11}
+#mvRoot button:disabled{opacity:.38;cursor:default}
+#mvRoot button:not(:disabled):not(.mv-future):active{transform:scale(.92)}
+#mvRoot button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(hover:hover){
+ #mvRoot .mv-btn:not(:disabled):hover{border-color:var(--primary);background:var(--primary-soft)}
+ #mvRoot .mv-submit:not(:disabled):hover{background:#ffaf10;border-color:#eea008}
+ #mvRoot .mv-day:not(.mv-future,.mv-select):hover{box-shadow:inset 0 0 0 1.5px currentColor}
+}
+#mvPanel{scroll-margin-top:80px;margin-top:16px;padding:22px}
+.mv-month{display:grid;grid-template-columns:minmax(290px,385px) minmax(235px,310px);justify-content:center;align-items:center;gap:clamp(25px,7vw,104px)}
+.mv-start{margin:11px auto 0;max-width:36em;text-align:center;font:400 11px/1.45 "Segoe UI",Arial,sans-serif;color:var(--muted)}
+.mv-switch{display:grid;grid-template-columns:1fr 150px 1fr;align-items:center;text-align:center;margin:0 auto 12px}
+.mv-switch .mv-left{justify-self:end}
+#mvRoot .mv-switch h3{font-size:20px;letter-spacing:-.4px}
+.mv-switch span,.mv-grid span,.mv-key,.mv-help,.mv-sub span{color:var(--muted);font-size:13px}
+.mv-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center;align-items:center}
+.mv-grid span{font-weight:600;font-size:12px;padding:1px 0 3px}
+#mvRoot .mv-day{font-size:14px;font-weight:600;aspect-ratio:1;width:100%;background:var(--tone)}
+.mv-s0{--tone:hsl(146 0% var(--mv-empty))}
+.mv-s10{--tone:hsl(146 10% var(--mv-light))}
+.mv-s30{--tone:hsl(146 30% var(--mv-light))}
+.mv-s50{--tone:hsl(146 50% var(--mv-light))}
+.mv-s80{--tone:hsl(146 80% var(--mv-light))}
+.mv-s100{--tone:hsl(146 100% var(--mv-light))}
+#mvRoot .mv-red{color:var(--mv-red)}
+#mvRoot .mv-day[aria-current]{border:2px solid #e4a600;font-weight:750}
+.mv-summary{padding:4px 0}
+.mv-summary>strong,.mv-charts strong{display:block;font-size:36px;line-height:1.25;letter-spacing:-1px;margin:6px 0 16px}
+.mv-sub{justify-content:space-between;padding:10px 0;border-top:1px solid var(--border)}
+.mv-key{margin:12px 0;gap:3px;font-size:9px}
+.mv-key i{width:18px;flex:none;max-width:18px;aspect-ratio:1;background:var(--tone);border-radius:4px}
+.mv-help{display:grid;gap:3px;font-size:10px}
+.mv-detail{container-type:inline-size}
+.mv-detail header{justify-content:space-between;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.mv-detail header h3{text-align:right}
+.mv-charts{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding-top:20px}
+.mv-charts section{min-width:0;padding:0 clamp(12px,1.6cqw,28px)}
+.mv-charts section+section{border-left:1px solid var(--border)}
+.mv-charts strong,.mv-charts h4{text-align:center}
+.mv-charts strong{font-size:31px;margin:5px 0 28px}
+.mv-plot{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-left:25px;height:178px;margin-bottom:47px}
+.mv-scale{display:flex;flex-direction:column;justify-content:space-between;position:absolute;inset:0;pointer-events:none}
+.mv-scale span{height:0;position:relative;border-top:1px dashed var(--border)}
+.mv-scale span:last-child{border-top-style:solid}
+.mv-scale small{position:absolute;right:calc(100% + 7px);color:var(--muted);font-size:10px;transform:translateY(-55%)}
+#mvRoot .mv-col{cursor:default;position:relative;display:block;height:100%;width:100%;min-width:0;border:none;background:none;overflow:visible;pointer-events:none;user-select:none}
+.mv-col:nth-of-type(1){--fill:#91c6f8}
+.mv-col:nth-of-type(2){--fill:#c5acf4}
+.mv-col:nth-of-type(3){--fill:#83d9bb}
+.mv-col:nth-of-type(4){--fill:#ffa89c}
+.mv-col:nth-of-type(5){--fill:#eda4cc}
+.mv-col svg{overflow:visible;position:absolute;inset:0}
+.mv-col span{position:absolute;top:calc(100% + 10px);width:100%;left:0;text-align:center;font:600 clamp(10px,1cqw,12px)/1.18 "Segoe UI",Arial,sans-serif;color:var(--muted);pointer-events:auto}
+.mv-pillar{fill:var(--fill);stroke:transparent;stroke-width:2;pointer-events:all;transition:filter .15s,stroke .15s}
+.mv-delta{pointer-events:none;opacity:0;transition:opacity .12s}
+.mv-delta rect{fill:#25282d}
+.mv-delta text{fill:white;font-size:11px;font-weight:700}
+.mv-col.is-active{z-index:2}
+.mv-col.is-active span{color:var(--ink)}
+.mv-col.is-active .mv-pillar{filter:saturate(.6) drop-shadow(0 0 4px #ffcf37b3);stroke:#ffcc25}
+.mv-col.is-active .mv-delta{opacity:1}
+.mv-insight{min-height:18px;color:var(--muted);font-size:12px;text-align:center}
+
+@container (max-width:975px){
+ .mv-charts{grid-template-columns:minmax(0,1fr);gap:18px;padding-top:16px}
+ .mv-charts section{padding:0 2px;width:100%;max-width:540px;justify-self:center}
+ .mv-charts section+section{border-top:1px solid var(--border);border-left:0;padding-top:16px}
+ .mv-charts strong{font-size:28px;margin:3px 0 26px}
+ .mv-plot{height:158px}
+ .mv-col span{font-size:11px}
+}
+@container (max-width:330px){
+ .mv-plot{margin-left:18px;margin-bottom:53px}
+ .mv-col span{font-size:9.5px}
+ .mv-insight{font-size:11px}
+ .mv-scale small{right:calc(100% + 4px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .mv-pillar,.mv-delta{transition:none}
+}
+#mvFeedback{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#mvPending{font-size:12px;color:var(--muted)}
+#mvPending:empty{display:none}
+@media(max-width:800px){
+ #mvRows{grid-template-columns:1fr;gap:12px}
+ .mv-group{padding:0 13px 4px}
+ .mv-group header{padding:10px 0}
+ #mvRoot h3,#mvRoot h4{font-size:15px}
+ .mv-row{gap:7px;min-height:51px}
+ #mvRoot .mv-btn,.mv-slot{width:40px;height:40px}
+ #mvPanel{margin-top:12px;padding:14px}
+ .mv-month{grid-template-columns:minmax(0,385px);gap:18px}
+ .mv-summary{border-top:1px solid var(--border);padding-top:14px}
+ .mv-summary>strong{font-size:28px;margin:4px 0 10px}
+ .mv-grid{gap:4px}
+ #mvToday{font-size:12px}
+ #dados .page-title{gap:6px}
+}
+@media(max-width:370px){
+ .mv-group{padding-inline:9px}
+ #mvPanel{padding:10px}
+ .mv-row{gap:5px;font-size:13px}
+ .mv-row strong{min-width:33px}
+ .mv-group header{gap:6px}
+ #mvRoot h3{font-size:14px}
+ .mv-switch{grid-template-columns:1fr 130px 1fr}
+}
+.mv-calendar{container-type:inline-size}
+.mv-switch{position:relative}
+#mvRoot .mv-day.mv-future{background:#fafafa;color:#90959a;cursor:default}
+#mvRoot .mv-day.mv-future.mv-red{color:#bc8187}
+:root[data-theme="dark"] #mvRoot .mv-day.mv-future{background:#3b3d40;color:#b6bbc0}
+:root[data-theme="dark"] #mvRoot .mv-day.mv-future.mv-red{color:#e1a19e}
+#mvRoot .mv-day.mv-select{color:#2a2416;background:#fac123;border:2px solid #ffd45b;box-shadow:0 0 6px #ffbd1d66}
+#mvRoot .mv-day.mv-select[aria-pressed="true"]{background:white;border-color:white;color:#232427;box-shadow:0 0 0 1px #dab453,0 0 8px #fac12399;font-weight:800}
+@media(hover:hover){
+ #mvRoot .mv-day.mv-select:hover{border-color:white;box-shadow:0 0 0 1px #edbb38,0 0 8px #fac12399}
+}
+#mvRoot .mv-save,#mvRoot .mv-plus{background:#fac123;color:#201c14;border-color:#edb220}
+#mvRoot .mv-save{display:flex;justify-content:center;align-items:center;gap:5px;padding:0 9px;font-size:12px;min-height:34px;white-space:nowrap;font-weight:700}
+#mvRoot .mv-save:disabled{opacity:.62}
+#mvRoot .mv-save svg{width:16px}
+#mvRoot .mv-save:hover:not(:disabled),#mvRoot .mv-plus:hover:not(:disabled){background:#ffaf10}
+#mvRoot .mv-minus{background:var(--surface);border-color:var(--border)}
+#mvRoot .mv-minus:hover:not(:disabled){background:var(--surface-2);border-color:#fac123}
+#mvRoot .mv-changed{background:var(--primary-soft);box-shadow:inset 0 0 0 1px var(--primary)}
+.mv-edit-info{display:grid;gap:6px;border-left:3px solid var(--primary);padding:9px 12px;margin-top:14px;font-size:12px;background:var(--surface-2);color:var(--muted)}
+.mv-edit-info b{color:var(--ink);font-size:13px}
+#dados:has(.mv-in-edit) #mvToday{background:var(--primary-soft);color:var(--ink);border-radius:5px;padding:6px 10px}
+.mv-actions{position:absolute;right:calc((100% - 36px)/14 - 18px);width:36px;display:flex;align-items:center;z-index:1}
+#mvRoot .mv-actions .mv-btn{transition:background-color .14s,box-shadow .14s,transform .11s}
+#mvRoot .mv-actions button.mv-btn:active{transform:scale(.96);box-shadow:inset 0 1px 3px #0002}
+#mvRoot .mv-actions .mv-save{position:absolute;left:calc(100% + 12px);height:34px}
+#mvRoot .mv-actions .mv-save span{color:inherit;font:inherit}
+.mv-summary-foot{display:flow-root;min-height:108px}
+.mv-summary .mv-edit-info{margin-top:10px}
+#mvToday{box-sizing:border-box;padding:6px 10px}
+.mv-plot{margin-bottom:78px}
+.mv-col .mv-count{position:absolute;top:calc(100% + 44px);left:50%;transform:translateX(-50%);padding:3px 8px;border:1px solid color-mix(in srgb,var(--fill) 50%,var(--border));border-radius:6px;background:color-mix(in srgb,var(--fill) 18%,var(--surface));font:700 12px/1.15 "Segoe UI",Arial,sans-serif;color:var(--ink);min-width:29px;text-align:center;pointer-events:auto}
+.mv-col.is-active .mv-count{border-color:#fac123}
+.mv-value{font-weight:700;fill:color-mix(in srgb,var(--fill) 74%,#102137);pointer-events:none}
+.mv-col.is-active .mv-value{opacity:0}
+@container (max-width:330px){
+ .mv-plot{margin-bottom:84px}
+ .mv-col .mv-count{top:calc(100% + 50px);font-size:11px;padding:3px 5px}
+}
+@media(max-width:800px){
+ #mvRoot .mv-actions .mv-save{min-height:40px}
+ .mv-actions{width:40px;right:calc((100% - 24px)/14 - 20px)}
+}
+@container (max-width:335px){
+ .mv-switch{grid-template-columns:1fr 120px 1fr}
+}
+@media(prefers-reduced-motion:reduce){
+ #mvRoot .mv-actions .mv-btn{transition:none}
+}
+@media(max-width:800px){
+ .mv-switch:has(.mv-actions){padding-right:88px;grid-template-columns:1fr min(35cqw,130px) 1fr}
+ .mv-switch .mv-actions{right:46px}
+ #mvRoot .mv-actions .mv-save{width:40px;min-height:40px;left:46px;padding:0}
+ #mvRoot .mv-actions .mv-save span{display:none}
+ #mvRoot .mv-actions .mv-save svg{width:21px}
+}
+@container (max-width:295px){
+ #mvRoot .mv-switch:has(.mv-actions) h3{font-size:16px}
+ .mv-switch:has(.mv-actions){padding-right:78px;grid-template-columns:1fr 35cqw 1fr}
+ #mvRoot .mv-switch:has(.mv-actions) .mv-btn,#mvRoot .mv-actions .mv-save{width:34px;min-height:36px;height:36px}
+ .mv-switch .mv-actions{width:34px;right:39px}
+ #mvRoot .mv-actions .mv-save{left:39px}
+}
+@media(min-width:801px){
+ .mv-month{align-items:start}
+ .mv-month .mv-summary{margin-top:72px}
+}
+#movementGlass{pointer-events:none;position:fixed;z-index:135;backdrop-filter:blur(7px);border-radius:8px}
+#movementTooltip{opacity:.7;background:var(--surface);color:var(--ink);font:12px/1.3 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;padding:9px 11px;border-radius:8px;border:1px solid var(--border);border-top:2px solid #fac123;box-shadow:0 3px 12px #0002}
+#movementTooltip[hidden],#movementTooltip [hidden],.label-proof[hidden],#customError[hidden]{display:none!important}
+#movementTooltip table{border-collapse:collapse;min-width:154px}
+#movementTooltip caption{text-align:left;font-size:11px;font-weight:650;margin-bottom:5px}
+#movementTooltip th,#movementTooltip td{font:inherit;padding:2px 0;text-align:left}
+#movementTooltip td{text-align:right;padding-left:16px;font-weight:650}
+#movementTooltip tfoot :is(th,td){border-top:1px solid var(--border);padding-top:5px;font-weight:700}
+#equipmentPrintMenu #customLabelOption{display:flex;align-items:center;gap:7px;background:#fac123;color:#252014}
+#equipmentPrintMenu #customLabelOption:is(:hover,:focus-visible){background:#ffaf10;color:#1d190f}
+#equipmentPrintMenu #customLabelOption:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+:is(#printLocalModal,#printOsModal,#printCustomModal) .modal{width:min(490px,100%)}
+#printCustomModal .close{display:grid;place-items:center}
+#customText{display:block;resize:vertical;box-sizing:border-box;width:100%;min-height:74px;max-height:30vh;margin-top:3px;padding:10px 12px;background:var(--surface-2);color:var(--ink);border:1px solid var(--border);border-radius:6px;font:15px/1.45 "Segoe UI",Arial,sans-serif}
+#customText:focus{outline:2px solid #fac123;outline-offset:1px}
+#customHint{line-height:1.5;margin-top:7px}
+#customError{color:var(--danger);font-size:13px;margin-top:8px}
+.label-proof{background:linear-gradient(to right,#fff 48.54%,var(--border) 48.54% 51.46%,#fff 51.46%);margin-top:16px;border:1px solid var(--border);border-radius:6px;overflow:hidden}
+.label-proof svg{display:block;width:100%;height:auto;font-family:Arial,sans-serif;font-weight:700;fill:#000}
+@media(max-width:700px){#customText{font-size:16px}#equipmentPrintMenu #customLabelOption{white-space:normal}}
 </style>
 </head>
 <body>
@@ -1944,6 +2155,7 @@ body.access-blocked #mainApp,body.access-blocked .modal-backdrop,body.access-blo
     </g>
   </defs>
 </svg>
+<div id="movementGlass"><div id="movementTooltip" role="tooltip" hidden><table><caption></caption><tbody hidden><tr><th colspan="2" id="mvHolidayName"></th></tr></tbody><tbody><tr><th scope="row">Novos pedidos</th><td></td></tr><tr><th scope="row">Devoluções</th><td></td></tr></tbody><tfoot><tr><th scope="row">Total</th><td></td></tr></tfoot></table></div></div>
 <div id="bootGate" class="boot-gate">
   <div id="bootSkeleton" class="boot-skeleton" role="status" aria-label="Verificando sessão">
 <div class="boot-head" aria-hidden="true"><span class="header-survey" aria-hidden="true">
@@ -2173,7 +2385,7 @@ body.access-blocked #mainApp,body.access-blocked .modal-backdrop,body.access-blo
 <section id="equipamentos" class="page active">
 <div class="page-title"><div><h2>Equipamentos</h2><p>Cadastre, pesquise e acompanhe os equipamentos do estoque.</p></div><button class="btn btn-primary" data-permission="equipment.create" data-ui-click="open-equipment-modal:1">+ CADASTRAR EQUIPAMENTO</button></div>
 <div class="dashboard"><div class="card metric"><div class="label">Equipamentos</div><div class="value" id="mTotal">0</div></div><div class="card metric"><div class="label">Disponíveis</div><div class="value" id="mAvailable">0</div></div><div class="card metric"><div class="label">Em kits</div><div class="value" id="mInKit">0</div></div><div class="card metric"><div class="label">Kits ativos</div><div class="value" id="mKits">0</div></div></div>
-<div class="card toolbar"><div class="field grow"><label>Pesquisar</label><input id="filterSearch" placeholder="Produto, código, local, série..." data-ui-input="render-equipment-table:1"></div><div class="field"><label>Disponibilidade</label><select id="filterStatus" data-ui-change="render-equipment-table:2"><option value="">Todos</option><option value="available">Disponível</option><option value="kit">Em kit</option></select></div><div class="field"><label>Categoria</label><select id="filterVariable" data-ui-change="render-equipment-table:2"><option value="">Todas</option><option value="Receptor">Receptor</option><option value="Coletora">Coletora</option><option value="Estação Total">Estação Total</option><option value="Laser">Laser</option><option value="Drone">Drone</option><option value="Ecobatímetro">Ecobatímetro</option><option value="Nível">Nível</option><option value="Rádio">Rádio</option><option value="Bateria">Bateria</option><option value="Lidar">Lidar</option><option value="Acessório">Acessório</option></select></div><button class="btn" data-ui-click="clear-equipment-filters:1">LIMPAR</button><div class="equipment-print-actions" data-permission="equipment.print"><button type="button" id="equipmentPrintToggle" class="btn btn-primary" aria-haspopup="true" aria-expanded="false" aria-controls="equipmentPrintMenu" data-ui-click="toggle-equipment-print-menu:1">Impressão ▼</button><div id="equipmentPrintMenu" class="equipment-print-menu" aria-label="Etiquetas avulsas"><button type="button" data-ui-click="close-equipment-print-menu:1">Imprimir O.S.</button><button type="button" data-ui-click="close-equipment-print-menu:2">Imprimir local</button><button type="button" title="Clique: imprimir · Ctrl+clique: abrir PDF" data-ui-click="print-consumption-label:1">Imprimir consumo</button></div></div></div>
+<div class="card toolbar"><div class="field grow"><label>Pesquisar</label><input id="filterSearch" placeholder="Produto, código, local, série..." data-ui-input="render-equipment-table:1"></div><div class="field"><label>Disponibilidade</label><select id="filterStatus" data-ui-change="render-equipment-table:2"><option value="">Todos</option><option value="available">Disponível</option><option value="kit">Em kit</option></select></div><div class="field"><label>Categoria</label><select id="filterVariable" data-ui-change="render-equipment-table:2"><option value="">Todas</option><option value="Receptor">Receptor</option><option value="Coletora">Coletora</option><option value="Estação Total">Estação Total</option><option value="Laser">Laser</option><option value="Drone">Drone</option><option value="Ecobatímetro">Ecobatímetro</option><option value="Nível">Nível</option><option value="Rádio">Rádio</option><option value="Bateria">Bateria</option><option value="Lidar">Lidar</option><option value="Acessório">Acessório</option></select></div><button class="btn" data-ui-click="clear-equipment-filters:1">LIMPAR</button><div class="equipment-print-actions" data-permission="equipment.print"><button type="button" id="equipmentPrintToggle" class="btn btn-primary" aria-haspopup="true" aria-expanded="false" aria-controls="equipmentPrintMenu" data-ui-click="toggle-equipment-print-menu:1">Impressão ▼</button><div id="equipmentPrintMenu" class="equipment-print-menu" aria-label="Etiquetas avulsas"><button type="button" id="customLabelOption" data-ui-click="custom-label:1"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8M18 2l4 4-11 11-5 1 1-5ZM15 5l4 4"/></svg>Impressão personalizada</button><button type="button" data-ui-click="close-equipment-print-menu:1">Imprimir O.S.</button><button type="button" data-ui-click="close-equipment-print-menu:2">Imprimir local</button></div></div></div>
 <div class="card table-wrap"><table class="table equipment-table"><thead><tr><th><div class="equipment-th-inner"><button type="button" class="equipment-column-sort" data-sort-field="code" aria-label="Classificar Código de A a Z" data-ui-click="toggle-equipment-column-sort:1"><span>Código</span><span class="equipment-column-arrow" aria-hidden="true">▼</span></button></div></th><th><div class="equipment-th-inner"><button type="button" class="equipment-column-sort" data-sort-field="location" aria-label="Classificar Local de A a Z" data-ui-click="toggle-equipment-column-sort:2"><span>Local</span><span class="equipment-column-arrow" aria-hidden="true">▼</span></button></div></th><th><div class="equipment-th-inner"><button type="button" class="equipment-column-sort" data-sort-field="product" aria-label="Classificar Produto de A a Z" data-ui-click="toggle-equipment-column-sort:3"><span>Produto</span><span class="equipment-column-arrow" aria-hidden="true">▼</span></button></div></th><th><div class="equipment-th-inner"><button type="button" class="equipment-column-sort" data-sort-field="software" aria-label="Classificar Software de A a Z" data-ui-click="toggle-equipment-column-sort:4"><span>Software</span><span class="equipment-column-arrow" aria-hidden="true">▼</span></button></div></th><th><div class="equipment-th-inner"><button type="button" class="equipment-column-sort" data-sort-field="series" aria-label="Classificar Série de A a Z" data-ui-click="toggle-equipment-column-sort:5"><span>Série</span><span class="equipment-column-arrow" aria-hidden="true">▼</span></button></div></th><th><div class="equipment-th-inner"><button type="button" class="equipment-column-sort" data-sort-field="type" aria-label="Classificar Tipo de A a Z" data-ui-click="toggle-equipment-column-sort:6"><span>Tipo</span><span class="equipment-column-arrow" aria-hidden="true">▼</span></button></div></th><th><div class="equipment-th-inner"><button type="button" class="equipment-column-sort" data-sort-field="status" aria-label="Classificar Status de A a Z" data-ui-click="toggle-equipment-column-sort:7"><span>Status</span><span class="equipment-column-arrow" aria-hidden="true">▼</span></button></div></th><th><div class="equipment-th-inner"><span>Ações</span></div></th></tr></thead><tbody id="equipmentTable"></tbody></table></div>
 <div id="equipmentMobileList" class="equipment-mobile-list" aria-label="Equipamentos em tabela compacta"></div>
 </section>
@@ -2281,9 +2493,14 @@ body.access-blocked #mainApp,body.access-blocked .modal-backdrop,body.access-blo
 </div>
 </section>
 <section id="dados" class="page">
-<div class="page-title"><div><h2>Dados</h2><p>Indicadores gerais, gráficos e ferramentas de segurança dos dados locais.</p></div></div>
-<div class="charts"><div class="card chart-card"><h3>Equipamentos</h3><div class="chart-content"><div id="equipmentPie" class="pie"></div><div id="equipmentLegend" class="legend"></div></div></div><div class="card chart-card"><h3>Kits ativos</h3><div class="chart-content"><div id="kitPie" class="pie"></div><div id="kitLegend" class="legend"></div></div></div></div>
-<div class="card panel" data-layout="margin-top-16px"><h3>Backup e dados locais</h3><p class="hint">Os dados ficam armazenados no navegador. O backup JSON permite levar os cadastros para outro navegador ou computador.</p><div class="actions" data-layout="margin-top-13px"><button class="btn btn-primary" data-permission="data.export" data-ui-click="export-data:1">EXPORTAR JSON</button><button class="btn" data-permission="data.import" data-ui-click="get-element-by-id:3">IMPORTAR JSON</button><button class="btn btn-danger" data-permission="data.clear" data-ui-click="clear-all-data:1">APAGAR TODOS OS DADOS</button></div></div>
+<div class="page-title"><div><h2>Dados</h2><p id="mvCaption"></p></div><span id="mvPending" role="status"></span><span id="mvToday" hidden></span></div>
+<div class="card" id="mvNote" role="status" hidden></div>
+<div id="mvRoot" hidden>
+<div id="mvRows"></div>
+<div id="mvFeedback" role="status"></div>
+<section id="mvPanel" class="card" aria-label="Movimentações por dia"></section>
+</div>
+<div id="backupPanel" class="card panel" data-layout="margin-top-16px" hidden><h3>Backup e dados locais</h3><p class="hint">O backup JSON inclui os cadastros locais. As movimentações de pedidos e devoluções ficam separadas no servidor e não são alteradas por estas ações.</p><div class="actions" data-layout="margin-top-13px"><button class="btn btn-primary" data-permission="data.export" data-ui-click="export-data:1">EXPORTAR JSON</button><button class="btn" data-permission="data.import" data-ui-click="get-element-by-id:3">IMPORTAR JSON</button><button class="btn btn-danger" data-permission="data.clear" data-ui-click="clear-all-data:1">APAGAR TODOS OS DADOS</button></div></div>
 </section>
 </main>
 <footer class="site-footer">
@@ -2306,9 +2523,26 @@ body.access-blocked #mainApp,body.access-blocked .modal-backdrop,body.access-blo
 
 <div id="editKitPickerModal" class="modal-backdrop"><div class="modal wide"><div class="modal-head"><h3>Editar Kit</h3><button class="close" type="button" aria-label="Fechar seleção de equipamentos" data-ui-click="close-modal:8">×</button></div><div class="modal-body"><div class="edit-kit-picker-stack"><div class="card panel edit-kit-picker-search"><div class="field"><label>Pesquisar equipamentos</label><input id="editKitPickerSearch" placeholder="Produto, código, local ou série" data-ui-input="render-edit-kit-picker:1" autocomplete="off"></div></div><div class="card panel edit-kit-picker-selected"><h3>Equipamentos selecionados <span id="editKitPickerCount" class="badge badge-blue">0</span></h3><div id="editKitPickerSelected" class="selected-list"></div></div><div class="card panel edit-kit-picker-available"><h3>Equipamentos disponíveis</h3><div id="editKitPickerAvailable" class="available-list"></div></div></div></div></div></div>
 
-<div id="printLocalModal" class="modal-backdrop"><div class="modal"><div class="modal-head"><h3>Imprimir local</h3><button class="close" data-ui-click="close-modal:9">×</button></div><div class="modal-body"><form id="printLocalForm" data-ui-submit="print-local-label:1"><div class="field"><label>Local</label><input id="printLocalValue" maxlength="16" autocomplete="off" required placeholder="Ex.: 1501, 1503..."><div class="hint">Insira o código do local imobilizado ou de terceiros acima.</div></div></form></div><div class="modal-footer"><button class="btn" data-ui-click="close-modal:9">CANCELAR</button><button class="btn btn-primary" data-ui-click="submit-print-form:1" title="Clique: imprimir · Ctrl+clique: abrir PDF">IMPRIMIR</button></div></div></div>
+<div id="printCustomModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="customHeading">
+ <div class="modal">
+  <div class="modal-head"><h3 id="customHeading">Impressão personalizada</h3><button type="button" class="close" aria-label="Fechar" id="customClose"><svg viewBox="0 0 24 24" width="19" height="19" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+  <div class="modal-body">
+   <form id="customForm">
+    <div class="field">
+     <label for="customText">Texto da etiqueta</label>
+     <textarea rows="2" id="customText" required autocomplete="off" placeholder="Ex.: Consumo" aria-describedby="customHint customError"></textarea>
+     <div class="hint" id="customHint">O texto se repete nos dois lados. Pressione Enter para escrever outro texto à direita. As linhas se ajustam automaticamente.</div>
+    </div>
+    <div id="customError" role="alert" hidden></div>
+    <div id="customProof" class="label-proof" hidden><svg viewBox="0 0 291.969 85.039" role="img" aria-label="Prévia das etiquetas esquerda e direita"></svg></div>
+   </form>
+  </div>
+  <div class="modal-footer"><button class="btn" type="button" id="customCancel">CANCELAR</button><button type="button" class="btn btn-primary" id="customPrint" title="Clique para imprimir ou use Ctrl + clique para abrir o PDF">IMPRIMIR</button></div>
+ </div>
+</div>
+<div id="printLocalModal" class="modal-backdrop"><div class="modal"><div class="modal-head"><h3>Imprimir local</h3><button class="close" data-ui-click="close-modal:9">×</button></div><div class="modal-body"><form id="printLocalForm" data-ui-submit="print-local-label:1"><div class="field"><label>Local</label><input id="printLocalValue" maxlength="16" autocomplete="off" required placeholder="Ex.: 1501, 1503..."><div class="hint">Insira o código do local imobilizado ou de terceiros acima.</div></div><div id="printLocalProof" class="label-proof" hidden><svg viewBox="0 0 291.969 85.039" role="img" aria-label="Prévia das etiquetas de local"></svg></div></form></div><div class="modal-footer"><button class="btn" data-ui-click="close-modal:9">CANCELAR</button><button class="btn btn-primary" data-ui-click="submit-print-form:1" title="Clique: imprimir · Ctrl+clique: abrir PDF">IMPRIMIR</button></div></div></div>
 
-<div id="printOsModal" class="modal-backdrop"><div class="modal"><div class="modal-head"><h3>Imprimir O.S.</h3><button class="close" data-ui-click="close-modal:10">×</button></div><div class="modal-body"><form id="printOsForm" data-ui-submit="print-os-label:1"><div class="field"><label>Ordem de serviço</label><input id="printOsValue" maxlength="16" inputmode="numeric" autocomplete="off" required placeholder="EX.: 50670, 51067..."><div class="hint">Insira o número da ordem de serviço acima.</div></div></form></div><div class="modal-footer"><button class="btn" data-ui-click="close-modal:10">CANCELAR</button><button class="btn btn-primary" data-ui-click="submit-print-form:2" title="Clique: imprimir · Ctrl+clique: abrir PDF">IMPRIMIR</button></div></div></div>
+<div id="printOsModal" class="modal-backdrop"><div class="modal"><div class="modal-head"><h3>Imprimir O.S.</h3><button class="close" data-ui-click="close-modal:10">×</button></div><div class="modal-body"><form id="printOsForm" data-ui-submit="print-os-label:1"><div class="field"><label>Ordem de serviço</label><input id="printOsValue" maxlength="16" inputmode="numeric" autocomplete="off" required placeholder="EX.: 50670, 51067..."><div class="hint">Insira o número da ordem de serviço acima.</div></div><div id="printOsProof" class="label-proof" hidden><svg viewBox="0 0 291.969 85.039" role="img" aria-label="Prévia das etiquetas de O.S."></svg></div></form></div><div class="modal-footer"><button class="btn" data-ui-click="close-modal:10">CANCELAR</button><button class="btn btn-primary" data-ui-click="submit-print-form:2" title="Clique: imprimir · Ctrl+clique: abrir PDF">IMPRIMIR</button></div></div></div>
 
 <div id="printLabelModal" class="modal-backdrop"><div class="modal wide"><div class="modal-head"><h3 id="printLabelTitle">Imprimir identificação</h3><button class="close" data-ui-click="close-modal:11">×</button></div><div class="modal-body"><p class="hint" data-layout="margin-top-0">Selecione o equipamento que será destacado na etiqueta. A identificação completa do kit ficará na etiqueta esquerda.</p><div id="printLabelEquipmentList" class="selected-list"></div></div><div class="modal-footer"><button class="btn btn-primary" data-ui-click="print-complete-kit-from-modal:1" title="Clique: imprimir · Ctrl+clique: abrir PDF">IMPRIMIR KIT COMPLETO</button><button class="btn" data-ui-click="close-modal:11">FECHAR</button></div></div></div>
 
@@ -3789,12 +4023,14 @@ const PERMISSION_GROUPS=[
     {key:'calculator.use',label:'Usar Calculadora de Diárias',desc:'Acessar e utilizar a calculadora integrada.'}
   ]},
   {title:'Dados',items:[
-    {key:'data.view',label:'Visualizar indicadores',desc:'Acessar a guia Dados e os gráficos.'},
+    {key:'movements.view',label:'Visualizar movimentações',desc:'Consultar os registros do dia, o calendário e os gráficos de pedidos e devoluções.'},
+    {key:'movements.register',label:'Registrar movimentações',desc:'Inclui a visualização. Permite registrar pedidos e devoluções e desfazer seus próprios registros do dia, começando pelo último de cada categoria.'},
     {key:'data.export',label:'Exportar backup JSON',desc:'Baixar uma cópia dos dados do sistema.'},
     {key:'data.import',label:'Importar backup JSON',desc:'Substituir os dados atuais por um backup.'},
     {key:'data.clear',label:'Apagar todos os dados',desc:'Limpar produtos, equipamentos e kits.'}
   ]},
   {title:'Administração',fixed:true,items:[
+    {key:'movements.edit',label:'Editar movimentações',desc:'Consultar e corrigir contagens de hoje e de dias anteriores. Apenas administradores podem conceder esta permissão individualmente.'},
     {key:'users.view',label:'Visualizar usuários',desc:'Consultar a lista de usuários e os respectivos cadastros.'},
     {key:'users.manage',label:'Gerenciar usuários',desc:'Alterar cadastros de operadores e usuários de consulta, sem afetar administradores ou a própria conta.'},
     {key:'permissions.manage',label:'Configurar permissões',desc:'Editar permissões individuais de outros usuários, sem conceder novos privilégios administrativos.'},
@@ -4038,8 +4274,8 @@ document.querySelectorAll('[data-ui-click="close-equipment-print-menu:1"]').forE
 document.querySelectorAll('[data-ui-click="close-equipment-print-menu:2"]').forEach(element => {
   element.addEventListener('click', event => { closeEquipmentPrintMenu();openPrintLocalModal(); });
 });
-document.querySelectorAll('[data-ui-click="print-consumption-label:1"]').forEach(element => {
-  element.addEventListener('click', event => { printConsumptionLabel(event); });
+document.querySelectorAll('[data-ui-click="custom-label:1"]').forEach(element => {
+  element.addEventListener('click', event => { openCustomLabel(event); });
 });
 document.querySelectorAll('[data-ui-click="toggle-equipment-column-sort:1"]').forEach(element => {
   element.addEventListener('click', event => { toggleEquipmentColumnSort('code'); });
@@ -4421,7 +4657,9 @@ function showAccessStatus(reason){
 }
 function clearOperationalData(){
  accountPreferences=null;
+ resetCustomLabel();clearStandaloneProof('Local');clearStandaloneProof('Os');
  resetLanPrinting();
+ movements.reset();
  for(const cleanup of activePdfCleanups)cleanup();activePdfCleanups.clear();
  cloudReady=false;pendingCloudSave=false;pendingCloudAction='';clearTimeout(syncTimer);syncTimer=null;
  stopRealtimeSync();stopUserPresence();
@@ -4436,8 +4674,6 @@ function clearOperationalData(){
   const el=$(id);if(el)el.replaceChildren();
  }
  document.querySelectorAll('#accountDisplayName,#accountEmail,#accountRole,#accountCreatedAt,#currentUserName,#currentUserRole').forEach(el=>el.textContent='');
- for(const id of ['equipmentPie','kitPie'])if($(id))$(id).style.background='';
- for(const id of ['equipmentLegend','kitLegend'])if($(id))$(id).replaceChildren();
  for(const id of ['printLabelTitle','userPermissionsTitle'])if($(id))$(id).textContent='';
  if($('auditArchiveNotice')){$('auditArchiveNotice').replaceChildren();$('auditArchiveNotice').hidden=true;}
  updateDashboard();hideEquipmentOverflowTooltip();closePermissionInfo();closeHeaderProfileMenu();closeEquipmentPrintMenu();
@@ -4541,7 +4777,7 @@ function isInKit(id){return state.kits.some(k=>k.equipmentIds.includes(id))}
 function save(actionKey=''){
   if(!operationalAccessAllowed())return;
   localStorage.setItem(CONFIG.STORAGE_KEY,JSON.stringify(state));
-  updateDashboard();updateCharts();
+  updateDashboard();
   if(actionKey)scheduleCloudSave(actionKey);
 }
 function scheduleCloudSave(actionKey=''){
@@ -4787,6 +5023,9 @@ function openModal(id){
     modal.classList.add('open');
 }
 function closeModal(id){
+    if(id==='printCustomModal')resetCustomLabel();
+    if(id==='printLocalModal')clearStandaloneProof('Local');
+    if(id==='printOsModal')clearStandaloneProof('Os');
     if(id==='lanPair')clearLanPair();
     if(id==='lanManager'){
       if($('lanPair').classList.contains('open'))closeModal('lanPair');
@@ -5001,13 +5240,13 @@ function permissionPageMap(){
     produtos:'products.view',
     montar:'kits.create',
     kits:'kits.view',
-    calculadora:'calculator.use',
-    dados:'data.view'
+    calculadora:'calculator.use'
   };
 }
 function applyPermissionVisibility(){
+  movements.sync();
   lanSetAccess();
-  const banner=$('readonlyBanner');if(banner)banner.style.display=!operationalAccessAllowed()||canWrite()?'none':'block';
+  const banner=$('readonlyBanner');if(banner)banner.style.display=!operationalAccessAllowed()||canWrite()||hasPermission('movements.register')||hasPermission('movements.edit')?'none':'block';
   const map=permissionPageMap();
   document.querySelectorAll('.nav button[data-page]').forEach(btn=>{
     const page=btn.dataset.page;
@@ -5015,6 +5254,7 @@ function applyPermissionVisibility(){
     if(page==='usuarios')allowed=canViewUsers();
     else if(page==='permissoes')allowed=canAdmin();
     else if(page==='historico')allowed=hasPermission('history.view');
+    else if(page==='dados')allowed=movements.available();
     else if(map[page])allowed=hasPermission(map[page]);
     btn.classList.toggle('permission-hidden',!allowed);
   });
@@ -5125,6 +5365,7 @@ async function saveRolePermissions(){
     });
     permissions['users.view']=false;
     permissions['users.manage']=false;
+    delete permissions['movements.edit'];
     permissions['permissions.manage']=false;
     permissions['state.write']=Object.entries(permissions).some(([k,v])=>
       v===true && /^(equipment|products|kits)\.(create|edit|delete|duplicate|add_stock|disassemble)$/.test(k)
@@ -5309,7 +5550,7 @@ let editedPermissionsUserId=null;
 let editedPermissionsRole=null;
 let editedPermissionsMode=null;
 let userPermissionsSaving=false;
-const ADMIN_PERMISSION_KEYS=new Set(['users.view','users.manage','permissions.manage','history.view','history.export','approvals.activation','approvals.name']);
+const ADMIN_PERMISSION_KEYS=new Set(['movements.edit','users.view','users.manage','permissions.manage','history.view','history.export','approvals.activation','approvals.name']);
 function permissionDiffersFromRole(custom,defaults){
   return ALL_PERMISSION_KEYS.some(k=>Boolean(custom?.[k])!==Boolean(defaults?.[k]));
 }
@@ -7329,13 +7570,18 @@ function pdfApproxWidthLabel(text,fontSize,bold=false){
  }
  return units*fontSize;
 }
-function pdfCenteredLabelTextCommand(text,centerX,y,size,maxWidth,bold=false){
+function pdfCenteredLabelTextCommand(text,centerX,y,size,maxWidth,bold=false,proof=null){
  text=String(text??'');
  let scale=100;
  const estimated=pdfApproxWidthLabel(text,size,bold);
  if(maxWidth&&estimated>maxWidth)scale=Math.max(42,(maxWidth/estimated)*100);
  const finalWidth=estimated*(scale/100);
  const drawX=centerX-(finalWidth/2);
+ if(proof){
+  const bytes=pdfLatin1Bytes(text);
+  const w=bytes.reduce((a,b)=>a+(customGlyphWidths[b-32]??556),0)*size*scale/100000;
+  proof.push({text:new TextDecoder('windows-1252').decode(bytes),cx:drawX+w/2,y,size,w});
+ }
  return `BT /${bold?'F2':'F1'} ${size.toFixed(2)} Tf ${scale.toFixed(2)} Tz 1 0 0 1 ${drawX.toFixed(2)} ${y.toFixed(2)} Tm (${pdfEscapeText(text)}) Tj ET\n`;
 }
 
@@ -7349,7 +7595,7 @@ function localLabelFontSize(value){
  if(len<=14)return 15;
  return 13.5;
 }
-function buildLocalLabelPdf(value,asStream=false,labelTitle='Local'){
+function buildLocalLabelPdf(value,asStream=false,labelTitle='Local',proof=null){
  const mm=72/25.4,H=30*mm,L=50*mm,RX=53*mm,R=50*mm,M=3*mm,lx=M,lw=L-2*M,rx=RX+M,rw=R-2*M;
  const local=String(value??'').trim();
  let s='';
@@ -7358,7 +7604,7 @@ function buildLocalLabelPdf(value,asStream=false,labelTitle='Local'){
   const cx=x+(w/2);
 
   // Etiqueta simplificada: apenas o título "Local" e o valor informado.
-  s+=pdfCenteredLabelTextCommand(labelTitle,cx,H-M-11.5,13,w,true);
+  s+=pdfCenteredLabelTextCommand(labelTitle,cx,H-M-11.5,13,w,true,proof);
 
   // 4 caracteres ou menos usam o mesmo tamanho-base do LOCAL das EAN/EAN.
   // A fonte diminui progressivamente conforme o texto cresce e ainda possui
@@ -7366,29 +7612,140 @@ function buildLocalLabelPdf(value,asStream=false,labelTitle='Local'){
   let fs=localLabelFontSize(local);
   while(pdfApproxWidthLabel(local,fs,true)>w&&fs>10)fs-=.5;
   const localY=Math.max(M+7,(H-fs)/2-3);
-  s+=pdfCenteredLabelTextCommand(local,cx,localY,fs,w,true);
+  s+=pdfCenteredLabelTextCommand(local,cx,localY,fs,w,true,proof);
  }
 
  renderLocalHalf(lx,lw);
  renderLocalHalf(rx,rw);
+ if(proof)return;
 
  return asStream?s:pdfDoc(s);
 }
-function printConsumptionLabel(ev){
+const customGlyphWidths=[278, 333, 474, 556, 556, 889, 722, 238, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 333, 333, 584, 584, 584, 611, 975, 722, 722, 722, 722, 667, 611, 778, 722, 278, 556, 722, 611, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 333, 278, 333, 584, 556, 333, 556, 611, 556, 611, 556, 333, 611, 611, 278, 278, 556, 278, 889, 611, 611, 611, 611, 389, 556, 333, 611, 556, 778, 556, 556, 500, 389, 280, 389, 584, 761, 556, 761, 278, 556, 500, 1000, 556, 556, 333, 1000, 667, 333, 1000, 761, 611, 761, 761, 278, 278, 500, 500, 350, 556, 1000, 333, 1000, 556, 333, 944, 761, 500, 667, 278, 333, 556, 556, 556, 556, 280, 556, 333, 737, 370, 556, 584, 333, 737, 333, 400, 584, 333, 333, 333, 611, 556, 278, 333, 333, 365, 556, 834, 834, 834, 611, 722, 722, 722, 722, 722, 722, 1000, 722, 667, 667, 667, 667, 278, 278, 278, 278, 722, 722, 778, 778, 778, 778, 778, 584, 778, 722, 722, 722, 722, 667, 667, 611, 556, 556, 556, 556, 556, 556, 889, 556, 556, 556, 556, 556, 278, 278, 278, 278, 611, 611, 611, 611, 611, 611, 611, 584, 611, 611, 611, 611, 611, 556, 611, 556];
+function customLabelLayout(raw){
+ const text=raw.normalize('NFC').trim().replace(/\r\n?/g,'\n');
+ if(!text)throw Error('Informe o texto da etiqueta.');
+ const [left,...other]=text.split('\n');
+ const right=other.join(' ').trim()||left;
+ const mm=72/25.4,height=30*mm,width=44*mm;
+ const lines=[];
+ function half(value,cx){
+  value=value.replace(/\s+/g,' ');
+  if(value.length>1000)throw Error('Texto muito longo para uma etiqueta de 50 × 30 mm. Reduza o conteúdo.');
+  const bytes=pdfLatin1Bytes(value);
+  if(Array.from(bytes).some((code,i)=>code<32||code===127||code===63&&value[i]!=='?'||value.charCodeAt(i)>=127&&value.charCodeAt(i)<160))
+   throw Error('O texto contém um símbolo incompatível com a fonte da etiqueta. Use letras, números e pontuação.');
+  const measure=str=>pdfLatin1Bytes(str).reduce((sum,b)=>sum+customGlyphWidths[b-32],0)/1000;
+  const title='CPE - SP';
+  lines.push({text:title,cx,y:height-3*mm-11.5,size:13,w:pdfApproxWidthLabel(title,13,true)});
+  const words=value.split(' ');
+  for(let size=value.length<=4?24:value.length<=6?22:20;size>=4.5;size-=.25){
+   const limit=(width-1)/size;
+   let row='',rows=[];
+   for(const word of words){
+    const next=row?row+' '+word:word;
+    if(measure(next)<=limit){row=next;continue}
+    if(row)rows.push(row);
+    row='';
+    if(measure(word)>limit&&size>12){rows=null;break}
+    for(const ch of word){
+     if(measure(row+ch)>limit){rows.push(row);row=''}
+     row+=ch;
+    }
+    if(rows.length*size>50){rows=null;break}
+   }
+   if(!rows)continue;
+   if(row)rows.push(row);
+   const step=size*1.18;
+   if(rows.length*step>49)continue;
+   const baseline=rows.length===1?(height-size)/2-3:33.5+(rows.length-1)*step/2-size*.35;
+   rows.forEach((str,i)=>lines.push({text:str,cx,y:baseline-i*step,size,w:measure(str)*size}));
+   return;
+  }
+  throw Error('Texto muito longo para uma etiqueta de 50 × 30 mm. Reduza o conteúdo.');
+ }
+ half(left,25*mm);half(right,78*mm);
+ return lines;
+}
+function customLabelPdf(lines){
+ return pdfDoc(lines.map(({text,cx,y,size,w})=>`BT /F2 ${size.toFixed(2)} Tf 100 Tz 1 0 0 1 ${(cx-w/2).toFixed(2)} ${y.toFixed(2)} Tm (${pdfEscapeText(text)}) Tj ET\n`).join(''));
+}
+function renderLabelProof(box,layout){
+ const svg=box.querySelector('svg');
+ svg.replaceChildren();
+ for(const line of layout){
+  const node=document.createElementNS('http://www.w3.org/2000/svg','text');
+  node.setAttribute('x',line.cx);node.setAttribute('y',30*72/25.4-line.y);
+  node.setAttribute('font-size',line.size);node.setAttribute('text-anchor','middle');
+  node.setAttribute('textLength',line.w);node.setAttribute('lengthAdjust','spacingAndGlyphs');
+  node.textContent=line.text;svg.append(node);
+ }
+ box.hidden=!layout.length;
+}
+function updateStandaloneProof(kind){
+ const input=$('print'+kind+'Value'),box=$('print'+kind+'Proof');
+ const value=input.value.trim(),layout=[];
+ if(value&&hasPermission('equipment.print')&&$('print'+kind+'Modal').classList.contains('open')){
+  if(kind==='Local')buildLocalLabelPdf(value,false,'Local',layout);
+  else buildOsLabelPdf(value,layout);
+ }
+ renderLabelProof(box,layout);
+}
+for(const kind of ['Local','Os']){
+ $('print'+kind+'Value').addEventListener('input',()=>updateStandaloneProof(kind));
+}
+function clearStandaloneProof(kind){
+ $('print'+kind+'Value').value='';
+ renderLabelProof($('print'+kind+'Proof'),[]);
+}
+
+function customProof(){
+ const box=$('customProof'),svg=box.querySelector('svg'),error=$('customError');
+ box.hidden=true;svg.replaceChildren();error.hidden=true;error.textContent='';
+ if(!$('customText').value.trim())return;
+ try{
+  const layout=customLabelLayout($('customText').value);
+  renderLabelProof(box,layout);
+  return layout;
+ }catch(err){error.textContent=err.message;error.hidden=false}
+}
+function openCustomLabel(ev){
  closeEquipmentPrintMenu();
  if(!requirePermission('equipment.print'))return;
- try{
-  routeLabelPdf(buildLocalLabelPdf('Consumo',false,'CPE - SP'),'Consumo - Etiqueta',!!(ev?.ctrlKey||ev?.metaKey),'consumo');
- }catch(err){
-  console.error(err);
-  toast('Não foi possível gerar a etiqueta de consumo.');
- }
+ const input=$('customText');
+ input.value='';customProof();
+ $('customForm').dataset.openPdf=ev?.ctrlKey||ev?.metaKey?'true':'false';
+ openModal('printCustomModal');input.focus();
 }
+function resetCustomLabel(){
+ $('customText').value='';$('customForm').removeAttribute('data-open-pdf');customProof();
+}
+$('customText').addEventListener('input',customProof);
+for(const id of ['customClose','customCancel'])$(id).addEventListener('click',()=>closeModal('printCustomModal'));
+$('customPrint').addEventListener('click',ev=>submitPrintForm('customForm',ev));
+$('customText').addEventListener('keydown',ev=>{
+ if(ev.key==='Enter'&&(ev.ctrlKey||ev.metaKey)&&!ev.isComposing){
+  ev.preventDefault();submitPrintForm('customForm',ev);
+ }
+});
+$('customForm').addEventListener('submit',ev=>{
+ ev.preventDefault();
+ if(!$('printCustomModal').classList.contains('open')||!requirePermission('equipment.print'))return;
+ const layout=customProof();
+ if(!layout){$('customText').focus();if(!$('customText').value.trim())toast('Informe o texto da etiqueta.');return}
+ if(!getPrintDestination()){syncAccountPreferences();toast('Aguarde a configuração da impressora.');return}
+ const preview=ev.currentTarget.dataset.printPreview==='true'||ev.currentTarget.dataset.openPdf==='true';
+ try{
+  const pdf=customLabelPdf(layout);
+  closeModal('printCustomModal');
+  routeLabelPdf(pdf,'Impressão personalizada',preview,'consumo');
+ }catch{toast('Não foi possível gerar a etiqueta personalizada.')}
+});
 function openPrintLocalModal(){
  if(!requirePermission('equipment.print'))return;
  const input=$('printLocalValue');
  input.value='';
- openModal('printLocalModal');
+ openModal('printLocalModal');updateStandaloneProof('Local');
  setTimeout(()=>input.focus(),0);
 }
 function submitPrintForm(formId,ev){
@@ -7422,7 +7779,7 @@ function osLabelFontSize(value){
  if(len<=14)return 16;
  return 14;
 }
-function buildOsLabelPdf(value){
+function buildOsLabelPdf(value,proof=null){
  const mm=72/25.4,H=30*mm,L=50*mm,RX=53*mm,R=50*mm,M=3*mm,lx=M,lw=L-2*M,rx=RX+M,rw=R-2*M;
  const os=String(value??'').trim();
  const osLine=`OS: ${os}`;
@@ -7430,16 +7787,17 @@ function buildOsLabelPdf(value){
 
  function renderOsHalf(x,w){
   const cx=x+(w/2);
-  s+=pdfCenteredLabelTextCommand('CPE - SP',cx,H-M-12,10,w,true);
+  s+=pdfCenteredLabelTextCommand('CPE - SP',cx,H-M-12,10,w,true,proof);
 
   let fs=osLabelFontSize(osLine);
   while(pdfApproxWidthLabel(osLine,fs,true)>w&&fs>10)fs-=.5;
   const osY=Math.max(M+8,(H-fs)/2-4);
-  s+=pdfCenteredLabelTextCommand(osLine,cx,osY,fs,w,true);
+  s+=pdfCenteredLabelTextCommand(osLine,cx,osY,fs,w,true,proof);
  }
 
  renderOsHalf(lx,lw);
  renderOsHalf(rx,rw);
+ if(proof)return;
 
  return pdfDoc(s);
 }
@@ -7447,7 +7805,7 @@ function openPrintOsModal(){
  if(!requirePermission('equipment.print'))return;
  const input=$('printOsValue');
  input.value='';
- openModal('printOsModal');
+ openModal('printOsModal');updateStandaloneProof('Os');
  setTimeout(()=>input.focus(),0);
 }
 function printOsLabel(ev){
@@ -8579,11 +8937,444 @@ function generateKitEquipmentLocalLabel(kitId,equipmentId,ev){
 }
 function clearKitFilters(){$('kitFilterName').value='';renderKits()}
 
-function updateCharts(){
-    const total=state.equipments.length, avail=state.equipments.filter(e=>!isInKit(e.id)).length, inKit=total-avail;const p1=total?inKit/total*100:0;
-    $('equipmentPie').style.background=`conic-gradient(var(--primary) 0 ${p1}%, #d8d8d8 ${p1}% 100%)`;$('equipmentLegend').innerHTML=`<div class="legend-item"><span class="dot primary"></span>Em kits: <strong>${inKit}</strong></div><div class="legend-item"><span class="dot gray"></span>Disponíveis: <strong>${avail}</strong></div><div class="legend-item"><span class="dot primary"></span>Total: <strong>${total}</strong></div>`;
-    const n=state.kits.filter(k=>k.ntrip).length,c=state.kits.length-n,p2=state.kits.length?n/state.kits.length*100:0;$('kitPie').style.background=`conic-gradient(var(--accent) 0 ${p2}%, #d8d8d8 ${p2}% 100%)`;$('kitLegend').innerHTML=`<div class="legend-item"><span class="dot accent"></span>NTrip: <strong>${n}</strong></div><div class="legend-item"><span class="dot gray"></span>Completos: <strong>${c}</strong></div><div class="legend-item"><span class="dot accent"></span>Total: <strong>${state.kits.length}</strong></div>`;
-}
+const movements=(()=>{
+ const firstMonth='2026-12-01';
+ const items=['KIT GNSS RTK','NTRIP GNSS RTK','Laser','Drone','Estação Total'];
+ const kinds=['Novos pedidos','Devoluções'];
+ const headings=['Registro de novo pedido','Registro de devolução'];
+ const paths={
+  edit:'M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7M18 2l4 4-11 11-5 1 1-5ZM15 5l4 4',
+  cancel:'M5 5l14 14M19 5 5 19',
+  save:'M4 12l5 5L20 6',
+  plus:'M5 12h14M12 5v14',
+  minus:'M5 12h14',
+  submit:'M12 15V2.5 M7.5 7 12 2.5 16.5 7 M7 12H4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2h-3',
+  undo:'M16 4l5 5-5 5 M21 9H9a6 6 0 0 0 0 12h3',
+  back:'M8 4 3 9l5 5 M3 9h12a6 6 0 0 1 0 12h-3',
+  left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7',
+  order:'M3 7l9-4 9 4-9 5-9-5v10l9 5v-10m9-5v5M7.5 5l9 4.5M18 15v6m-3-3h6',
+  receive:'M3 7l9-4 9 4-9 5-9-5v10l9 5v-10m9-5v5M7.5 5l9 4.5M17 13l-3 3 3 3m-3-3h5a3 3 0 0 1 0 6h-2'
+ };
+ const icon=key=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[key]}"/></svg>`;
+ const root=$('mvRoot'), panel=$('mvPanel'), note=$('mvNote'), page=$('dados');
+ const backup=()=>['data.export','data.import','data.clear'].some(hasPermission);
+ const register=()=>hasPermission('movements.register');
+ const editable=()=>canAdmin()||(currentAccess?.permission_mode==='custom'&&hasPermission('movements.edit'));
+ const view=()=>editable()||register()||hasPermission('movements.view');
+ const visible=()=>page.classList.contains('active')&&view()&&!!currentSession?.user?.id;
+ const pad=n=>String(n).padStart(2,'0');
+ const fmt=n=>n.toLocaleString('pt-BR');
+ const iso=d=>d.toISOString().slice(0,10);
+ const dayName=d=>new Date(d+'T12:00:00Z').toLocaleDateString('pt-BR',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric'});
+ const sum=values=>values.reduce((a,b)=>a+b,0);
+ const zero=()=>Array(10).fill(0);
+ const holidays={'01-01':'Confraternização Universal','01-25':'Aniversário de São Paulo','04-21':'Tiradentes','05-01':'Dia do Trabalho','07-09':'Revolução Constitucionalista','09-07':'Independência do Brasil','10-12':'Nossa Senhora Aparecida','11-02':'Finados','11-15':'Proclamação da República','11-20':'Consciência Negra','12-25':'Natal'};
+ function movable(y){
+  const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),f=Math.floor((b+8)/25);
+  const h=(19*a+b-d-Math.floor((b-f+1)/3)+15)%30;
+  const l=(32+2*(b%4)+2*Math.floor(c/4)-h-c%4)%7;
+  const n=h+l-7*Math.floor((a+11*h+22*l)/451)+114;
+  const date=offset=>iso(new Date(Date.UTC(y,Math.floor(n/31)-1,n%31+1+offset)));
+  return {[date(-2)]:'Sexta-feira da Paixão',[date(60)]:'Corpus Christi'};
+ }
+ const levels=[0,10,30,50,80,100];
+ function intensity(n,total,reference){
+  if(!n||!total)return 0;
+  const impact=(100*n/total)/reference;
+  return impact<.2?10:impact<.4?30:impact<.6?50:impact<1?80:100;
+ }
+ function button(action,label,svg,extra=''){
+  return `<button type="button" class="mv-btn mv-${svg}" data-mv="${action}" aria-label="${label}" title="${label}" ${extra}>${icon(svg)}</button>`;
+ }
+ let state=null;
+ function build(write,editing){
+  $('mvRows').innerHTML=headings.map((title,k)=>`<section class="card mv-group">
+   <header><span>${icon(k?'receive':'order')}</span><h3>${title}</h3><b id="mvTotal${k}"></b></header>
+   ${items.map((item,i)=>{
+    const slot=i+5*k,label=k?'devolução':'novo pedido';
+    return `<div class="mv-row"><strong id="mvNum${slot}"></strong><span class="mv-chip">${item}</span>
+     ${editing?`${button('plus'+slot,'Aumentar '+label+' de '+item,'plus')}${button('minus'+slot,'Diminuir '+label+' de '+item,'minus')}`:write?`${button('add'+slot,'Registrar '+label+' de '+item,'submit')}<span class="mv-slot">${button('undo'+slot,'Desfazer '+label+' de '+item,'undo','hidden')}</span>`:''}</div>`
+   }).join('')}</section>`).join('');
+ }
+ function quantities(s,date){
+  const values=[...(s.data.get(date)||zero())];
+  if(s.editor)for(let i=0;i<10;i++){
+   const item=s.editor.changes.get(date+'/'+i);
+   if(item)values[i]=item[3];
+  }
+  return values;
+ }
+ function toolsForMonth(s){
+  if(!s.allowed)return '';
+  if(!s.editor)return `<div class="mv-actions">${button('edit','Editar movimentações','edit')}</div>`;
+  return `<div class="mv-actions">${button('cancel','Sair da edição','cancel')}
+   <button type="button" class="mv-save" data-mv="save" aria-label="Salvar alterações" title="Salvar alterações" ${s.editor.changes.size?'':'disabled'}>${icon('save')}<span>Salvar alterações</span></button></div>`;
+ }
+ function stopEditing(s){
+  if(!s.editor||s.busy||!valid(s))return;
+  const editor=s.editor;
+  const discard=()=>{
+   if(!valid(s)||s.editor!==editor||s.busy)return;
+   s.editor=null;render(s,'edit');controls(s);status('');
+   if(!s.ready)request(s);
+  };
+  if(editor.changes.size)confirm('Sair da edição? As alterações não salvas serão perdidas.',discard);
+  else discard();
+ }
+ function editAction(s,key){
+  if(!s.allowed||!editable()||s.busy)return;
+  if(key==='edit'){
+   if(s.editor||!s.ready||s.day)return;
+   s.editor={date:s.month.slice(0,7)===s.today.slice(0,7)?s.today:s.month,changes:new Map()};
+   render(s,'cancel');controls(s);return;
+  }
+  if(!s.editor)return;
+  if(key==='cancel'){stopEditing(s);return}
+  if(!s.ready){toast('Aguarde a reconexão para continuar.');return}
+  const {date,changes}=s.editor;
+  if(key==='save'){
+   if(changes.size)request(s,s.selected,{p_changes:[...changes.values()]});
+   return;
+  }
+  if(!/^(plus|minus)\d$/.test(key)||date>s.today||date<firstMonth)return;
+  const slot=Number(key.slice(-1)),id=date+'/'+slot;
+  const original=changes.get(id)?.[2]??s.data.get(date)?.[slot]??0;
+  const value=quantities(s,date)[slot]+(key.startsWith('plus')?1:-1);
+  if(value<0||value>2147483647){toast(value<0?'A quantidade já está em zero.':'Limite de quantidade atingido.');return}
+  if(value===original)changes.delete(id);
+  else changes.set(id,[date,slot,original,value]);
+  render(s);controls(s);
+  $('mvFeedback').textContent=items[slot]+', '+fmt(value);
+ }
+ document.addEventListener('keydown',ev=>{
+  if(ev.key!=='Escape'||!state?.editor||!visible()||getTopOpenModal()||ev.repeat)return;
+  ev.preventDefault();ev.stopImmediatePropagation();stopEditing(state);
+ },true);
+
+ const tip=$('movementTooltip'),tipHoliday=$('mvHolidayName'),tipTable=tip.querySelector('table');
+ let tipDay=null;
+ function hideDayTip(){
+  if(!tipDay)return;
+  tipDay.removeAttribute('aria-describedby');tipDay=null;
+  tip.hidden=true;
+  tipHoliday.textContent='';
+  for(const el of tip.querySelectorAll('td,caption'))el.textContent='';
+ }
+ function showDayTip(day){
+  const s=state;
+  if(!s||!valid(s)||!s.data||s.day||!day||!panel.contains(day))return hideDayTip();
+  const {mv:date,holiday}=day.dataset;
+  const consultable=!s.editor&&date<=s.today;
+  if(!consultable&&!holiday)return hideDayTip();
+  if(day===tipDay)return;
+  hideDayTip();
+  tipTable.caption.textContent=dayName(date);
+  tipHoliday.textContent=holiday||'';
+  tipTable.tBodies[0].hidden=!holiday;
+  const values=consultable?s.data.get(date)||zero():null;
+  const summary=consultable&&(!holiday||sum(values)>0);
+  tipTable.tBodies[1].hidden=tipTable.tFoot.hidden=!summary;
+  if(summary){
+   const orders=sum(values.slice(0,5)),returns=sum(values.slice(5));
+   const counts=[orders,returns,orders+returns];
+   tip.querySelectorAll('td').forEach((el,i)=>el.textContent=fmt(counts[i]));
+  }
+  tipDay=day;day.setAttribute('aria-describedby',tip.id);
+  tip.hidden=false;
+  const r=day.getBoundingClientRect(),space=9;
+  const left=Math.max(space,Math.min(innerWidth-tip.offsetWidth-space,r.left+(r.width-tip.offsetWidth)/2));
+  const top=r.top-tip.offsetHeight-space;
+  const header=document.querySelector('#mainApp .header')?.getBoundingClientRect().bottom||0;
+  tip.parentElement.style.left=Math.round(left)+'px';
+  tip.parentElement.style.top=Math.round(top>=header+4?top:Math.min(innerHeight-tip.offsetHeight-space,r.bottom+space))+'px';
+ }
+ panel.addEventListener('pointerover',ev=>{
+  if(ev.pointerType==='mouse')showDayTip(ev.target.closest('.mv-day'));
+ });
+ panel.addEventListener('pointerout',ev=>{if(ev.target===tipDay)hideDayTip()});
+ panel.addEventListener('focusin',ev=>{
+  if(ev.target.matches('.mv-day:focus-visible'))showDayTip(ev.target);
+ });
+ panel.addEventListener('focusout',hideDayTip);
+ panel.addEventListener('pointerdown',hideDayTip);
+ document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&tipDay)hideDayTip()});
+ document.addEventListener('scroll',hideDayTip,true);
+ document.addEventListener('visibilitychange',hideDayTip);
+ window.addEventListener('blur',hideDayTip);
+ window.addEventListener('resize',hideDayTip);
+ function calendar(s){
+  const [year,month]=s.month.split('-').map(Number);
+  const start=new Date(Date.UTC(year,month-1,1)),days=new Date(Date.UTC(year,month,0)).getUTCDate();
+  const name=start.toLocaleString('pt-BR',{timeZone:'UTC',month:'long'});
+  const moving=movable(year);
+  const counts=[0,0],byDay=[];
+  for(let n=1;n<=days;n++){
+   const date=s.month.slice(0,8)+pad(n), values=quantities(s,date);
+   counts[0]+=sum(values.slice(0,5));counts[1]+=sum(values.slice(5));
+   byDay.push([date,sum(values)]);
+  }
+  const total=sum(counts);
+  const reference=Math.max(10,100/Math.max(1,byDay.filter(([,n])=>n>0).length));
+  const percent=v=>v.toLocaleString('pt-BR',{maximumFractionDigits:2})+'%';
+  const marks=[0,.2,.4,.6,1].map(v=>percent(v*reference));
+  const tips=['Sem registros','Abaixo de '+marks[1],...marks.slice(1,4).map((m,i)=>m+' a menos de '+marks[i+2]),marks[4]+' ou mais'];
+  return `<div class="mv-month">
+   <div class="mv-calendar${s.editor?' mv-editing':''}">
+    <div class="mv-switch">${button('prev','Mês anterior','left',s.month<=firstMonth?'disabled':'')}
+     <div><h3>${name[0].toUpperCase()+name.slice(1)}</h3><span>${year}</span></div>
+     ${button('next','Próximo mês','right',s.month.slice(0,7)>=s.today.slice(0,7)?'disabled':'')}${toolsForMonth(s)}</div>
+    <div class="mv-grid">
+     ${['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].map(d=>`<span>${d}</span>`).join('')}
+     ${'<i aria-hidden="true"></i>'.repeat(start.getUTCDay())}
+     ${byDay.map(([date,n],i)=>{
+      const holiday=holidays[date.slice(5)]||moving[date],red=holiday||[0,6].includes((start.getUTCDay()+i)%7);
+      const holidayAttr=holiday?` data-holiday="${holiday}"`:'';
+      const label=dayName(date)+(holiday?', '+holiday:'')+' · '+fmt(n)+(n===1?' movimentação':' movimentações')+(n?' · '+percent(100*n/total)+' do mês':'');
+      if(date>s.today)return `<button type="button" class="mv-day mv-future${red?' mv-red':''}" data-mv="${date}"${holidayAttr} aria-label="${dayName(date)}${holiday?', '+holiday:''}, dia futuro">${i+1}</button>`;
+      if(s.editor)return `<button type="button" class="mv-day mv-select" data-mv="${date}"${holidayAttr} aria-pressed="${date===s.editor.date}" aria-label="${label}"${holiday?'':` title="${label}"`}>${i+1}</button>`;
+      return `<button type="button" class="mv-day mv-s${intensity(n,total,reference)}${red?' mv-red':''}" data-mv="${date}"${holidayAttr} aria-label="${label}" ${date===s.today?'aria-current="date"':''}>${i+1}</button>`
+     }).join('')}
+    </div>
+    ${s.month===firstMonth?'<p class="mv-start">O registro de movimentações começou em dezembro de 2026. Meses anteriores não estão disponíveis para consulta.</p>':''}
+   </div>
+   <div class="mv-summary">
+    <h3>Movimentações do mês</h3><strong>${fmt(total)}</strong>
+    ${kinds.map((k,i)=>`<div class="mv-sub"><span>${k}</span><b>${fmt(counts[i])}</b></div>`).join('')}
+    <div class="mv-summary-foot">${s.editor?`<div class="mv-edit-info"><b>Editando ${dayName(s.editor.date)}</b><span>Selecione um dia e ajuste as quantidades acima.</span><span>${s.editor.changes.size?fmt(s.editor.changes.size)+(s.editor.changes.size===1?' alteração pendente':' alterações pendentes'):'Nenhuma alteração pendente'}</span></div>`:`<div class="mv-key"  title="Participação no total mensal"><span>Menos</span>${levels.map((v,i)=>`<i class="mv-s${v}" title="${tips[i]}"></i>`).join('')}<span>Mais</span></div>
+    <div class="mv-help"><span class="mv-red">Sábados, domingos e feriados</span><span>Selecione um dia para ver os gráficos.</span></div>`}</div>
+   </div></div>`;
+ }
+ function workingMonth(s){
+  const [year,month]=s.month.split('-').map(Number),moving=movable(year);
+  const days=new Date(Date.UTC(year,month,0)).getUTCDate(),totals=zero();
+  let workdays=0,samples=0;
+  for(let n=1;n<=days;n++){
+   const date=s.month.slice(0,8)+pad(n),weekday=new Date(Date.UTC(year,month-1,n)).getUTCDay();
+   if(weekday===0||weekday===6||holidays[date.slice(5)]||moving[date])continue;
+   workdays++;
+   if(date>=s.today||date===s.day)continue;
+   samples++;
+   const row=s.data.get(date);
+   if(row)row.forEach((count,i)=>totals[i]+=count);
+  }
+  return {workdays,samples,totals};
+ }
+ function contribution(value,total,samples,workdays){
+  if(!value||!samples||!workdays)return '—';
+  const result=(value-total/samples)/value*100/workdays;
+  return (Math.abs(result)<.005?0:result).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2,signDisplay:'exceptZero'})+'%';
+ }
+ function parts(row){
+  const a=row.slice(0,5),b=row.slice(5);
+  return [a,a.map((v,i)=>v+b[i]),b];
+ }
+ function details(s){
+  const values=parts(s.data.get(s.day)||zero());
+  const {workdays,samples,totals}=workingMonth(s),history=parts(totals);
+  const step=Math.max(1,Math.ceil(Math.max(...values[1])/4)),max=step*4;
+  const titles=[kinds[0],'Total de movimentações',kinds[1]];
+  const ticks=[4,3,2,1,0].map(n=>`<span><small>${fmt(step*n)}</small></span>`).join('');
+  return `<div class="mv-detail"><header>${button('back','Voltar ao calendário','back')}<h3>${dayName(s.day)}</h3></header>
+   <div class="mv-charts">${values.map((nums,k)=>`<section aria-label="${titles[k]}">
+    <h4>${titles[k]}</h4><strong>${fmt(sum(nums))}</strong>
+    <div class="mv-plot"><div aria-hidden="true" class="mv-scale">${ticks}</div>
+    ${items.map((name,i)=>{
+     const n=nums[i],height=n/max*100,base=history[k][i],percent=contribution(n,base,samples,workdays);
+     const mean=samples?(base/samples).toLocaleString('pt-BR',{maximumFractionDigits:2}):'—';
+     const info=!samples?'Sem outros dias úteis para comparar':`Média de ${mean} · ${workdays} dias úteis no mês`;
+     const width=Math.max(52,percent.length*7.3+11);
+     const shift=Math.max(0,width/2-30)*(i===0?1:i===4?-1:0);
+     const label=i<2?name.replace(' GNSS','<br>GNSS'):name.replace(' Total','<br>Total');
+     return `<span role="img" class="mv-col" data-info="${info}" aria-label="${titles[k]}, ${name}, ${fmt(n)}. ${info}. ${percent==='—'?'Sem percentual disponível':'Contribuição de '+percent}">
+      <svg width="100%" height="100%" aria-hidden="true" text-anchor="middle">
+       <rect class="mv-pillar" x="15%" width="70%" y="${100-height}%" height="${height}%" rx="4"/>
+       ${n?`<text class="mv-value" x="50%" y="${100-height/2}%" dominant-baseline="central" font-size="${Math.min(11,1.48*height,48/fmt(n).length)}">${fmt(n)}</text>`:''}
+       <g class="mv-delta" transform="translate(${shift} 0)"><rect x="50%" y="${100-height/2}%" width="${width}" height="21" transform="translate(-${width/2} -10.5)" rx="6"/>
+       <text x="50%" y="${100-height/2}%" dy="4">${percent}</text></g>
+      </svg>
+      <span>${label}</span><b class="mv-count">${fmt(n)}</b></span>`;
+    }).join('')}</div>
+    <div class="mv-insight"></div>
+   </section>`).join('')}</div></div>`;
+ }
+ function highlight(col){
+  const previous=panel.querySelector('.mv-col.is-active');
+  if(previous===col)return;
+  if(previous){
+   previous.classList.remove('is-active');
+   previous.closest('section').querySelector('.mv-insight').textContent='';
+  }
+  if(col){
+   col.classList.add('is-active');
+   col.closest('section').querySelector('.mv-insight').textContent=col.dataset.info;
+  }
+ }
+ panel.addEventListener('pointerover',e=>{
+  if(e.pointerType==='mouse')highlight(e.target.closest('.mv-col'));
+ });
+ panel.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')highlight(null)});
+ function render(s,focus){
+  const shown=s.editor?.date||s.today,nums=quantities(s,shown);
+  const mode=s.editor?'editing':s.write?'register':'read';
+  if(s.built!==mode){build(s.write,!!s.editor);s.built=mode}
+  root.classList.toggle('mv-in-edit',!!s.editor);
+  $('mvToday').textContent=(s.editor?'Editando · ':'Hoje, ')+dayName(shown);
+  $('mvToday').hidden=false;
+  for(let i=0;i<10;i++){
+   $('mvNum'+i).textContent=fmt(nums[i]);
+   $('mvNum'+i).classList.toggle('mv-changed',!!s.editor?.changes.has(shown+'/'+i));
+   const undo=root.querySelector('[data-mv="undo'+i+'"]');
+   if(undo)undo.hidden=s.heads[Math.floor(i/5)]?.[1]!==i;
+  }
+  $('mvTotal0').textContent=fmt(sum(nums.slice(0,5)));
+  $('mvTotal1').textContent=fmt(sum(nums.slice(5)));
+  const markup=s.day?details(s):calendar(s);
+  if(markup!==s.markup){
+   const key=focus||panel.querySelector(':focus')?.dataset.mv;
+   hideDayTip();panel.innerHTML=markup;s.markup=markup;
+   if(key)panel.querySelector('[data-mv="'+key+'"]:not(:disabled)')?.focus({preventScroll:true});
+  }
+  root.hidden=false;
+ }
+
+ function reset(){
+  hideDayTip();
+  if(state){clearTimeout(state.timer);state.read?.abort();state=null}
+  root.classList.remove('mv-in-edit');
+  root.hidden=true;panel.replaceChildren();$('mvRows').replaceChildren();
+  $('mvPending').textContent='';$('mvFeedback').textContent='';
+  $('mvToday').hidden=true;$('mvToday').textContent='';note.hidden=true;note.textContent='';
+ }
+ function status(msg){
+  note.textContent=msg;note.hidden=!msg;
+ }
+ function valid(s){
+  return state===s&&view()&&(visible()||s.queue.length>0||s.busy)&&s.user===currentSession?.user?.id&&accessTicketValid(s.generation)&&s.canWrite===register()&&s.canEdit===editable();
+ }
+ function schedule(s){
+  clearTimeout(s.timer);
+  s.timer=setTimeout(()=>{
+   if(!valid(s)){sync();return}
+   if(!document.hidden&&!s.busy)request(s);
+   else if(!s.busy)schedule(s);
+  },Math.max(500,Math.min(30000,(s.until||Infinity)-Date.now()+100)));
+ }
+ function controls(s){
+  root.querySelectorAll('.mv-undo').forEach(b=>b.disabled=s.busy||!s.ready);
+  root.querySelectorAll('.mv-submit').forEach(b=>b.disabled=!s.ready);
+  root.setAttribute('aria-busy',String(s.busy));
+  root.querySelectorAll('.mv-edit,.mv-plus,.mv-minus').forEach(b=>b.disabled=s.busy||!s.ready);
+  const cancel=root.querySelector('.mv-cancel'),save=root.querySelector('.mv-save');
+  if(cancel)cancel.disabled=s.busy;
+  if(save)save.disabled=s.busy||!s.ready||!s.editor?.changes.size;
+  $('mvPending').textContent=s.busy||s.queue.length?'Salvando…':'';
+ }
+ async function request(s,month=s.selected,action=null){
+  if(!valid(s)||s.busy)return;
+  s.read?.abort();
+  const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),12000);
+  s.read=ctrl;
+  const saving=!!action?.p_changes;
+  if(action){s.busy=true;controls(s)}
+  const start=Date.now();
+  try{
+   const {data:r,error}=await supabaseClient.rpc(saving?'giocapo_edit_movements':action?'giocapo_move':'giocapo_movements',{p_month:month,...action}).abortSignal(ctrl.signal);
+   if(!valid(s)||s.read!==ctrl)return;
+   if(error)throw error;
+   const date=v=>typeof v==='string'&&/^\d{4}-\d\d-\d\d$/.test(v);
+   if(!Array.isArray(r?.heads)||r.heads.length!==2||!date(r?.today)||!date(r.month)||!Array.isArray(r.entries)||!Number.isFinite(r.remaining))throw Error();
+   const data=new Map();
+   for(const [d,i,n] of r.entries){
+    if(!date(d)||!Number.isInteger(i)||i<0||i>9||!Number.isSafeInteger(n)||n<0)throw Error();
+    if(!data.has(d))data.set(d,zero());
+    data.get(d)[i]=n;
+   }
+   const changedMonth=s.month!==r.month;
+   if(changedMonth)s.day=null;
+   s.allowed=s.canEdit&&r.edit===true;
+   if(saving||!s.allowed)s.editor=null;
+   if(changedMonth&&s.editor)s.editor.date=r.month.slice(0,7)===r.today.slice(0,7)?r.today:r.month;
+   Object.assign(s,{data,today:r.today,month:r.month,selected:month,until:start+r.remaining,heads:r.heads,write:s.canWrite&&r.write===true,ready:true});
+   if(action&&!saving)s.queue.shift();
+   render(s);status(s.editor?.warning||'');
+   if(saving){toast('Alterações salvas.');return}
+   if(action){
+    const i=action.p_slot;
+    $('mvFeedback').textContent=(action.p_undo?'Desfeito. ':'')+kinds[Math.floor(i/5)]+', '+items[i]+', '+$('mvNum'+i).textContent;
+    if(action.p_undo)root.querySelector('[data-mv="add'+i+'"]')?.focus({preventScroll:true});
+   }
+  }catch(err){
+   if(!valid(s)||s.read!==ctrl)return;
+   if(saving&&err?.code!=='42501'){
+    const conflict=err?.code==='P0002';
+    const warning=conflict?'Os registros mudaram. Nenhuma alteração foi salva. Cancele a edição e confira os valores atualizados.':'Não foi possível confirmar o salvamento. Confira os valores antes de tentar novamente.';
+    status(warning);toast(warning);
+    s.editor.warning=warning;
+    setTimeout(()=>{if(valid(s)&&!s.busy)request(s)},300);
+    return;
+   }
+   if(err?.code==='42501'){s.editor=null;s.allowed=false}
+   s.ready=false;
+   const skipped=Math.max(0,s.queue.length-1);
+   s.queue.length=0;
+   if(action&&!saving)toast(skipped?'Envio interrompido. Confira as quantidades antes de repetir.':err?.code==='P0002'?'O último registro mudou. Confira os totais.':err?.code==='22023'?'O dia mudou. Confira os registros de hoje.':'Não foi possível confirmar o envio. Confira os totais antes de repetir.');
+   if(err?.code==='42501'||Date.now()>=s.until||!s.data){
+    hideDayTip();root.hidden=true;panel.replaceChildren();$('mvRows').replaceChildren();$('mvToday').hidden=true;
+    s.markup=null;s.built=null;s.data=null;s.heads=null;s.until=null;
+   }
+   status(err?.code==='42501'?'Sem permissão para consultar movimentações.':'Falha ao atualizar as movimentações. Tentando reconectar…');
+   if(action)setTimeout(()=>{if(valid(s)&&!s.busy)request(s)},300);
+  }finally{
+   clearTimeout(timeout);
+   if(state===s&&s.read===ctrl&&!visible()&&!s.queue.length){reset();return}
+   if(valid(s)&&s.read===ctrl){
+    s.read=null;s.busy=false;controls(s);
+    if(s.queue.length)request(s,s.selected,s.queue[0]);
+    else schedule(s);
+   }
+  }
+ }
+ function sync(){
+  $('backupPanel').hidden=!backup();
+  $('mvCaption').textContent=view()?'Pedidos e devoluções':'Backup e dados locais';
+  if(state&&!valid(state))reset();
+  if(!visible()||state)return;
+  state={user:currentSession.user.id,generation:accessGeneration,canWrite:register(),canEdit:editable(),selected:null,queue:[],busy:false};
+  status('Carregando movimentações…');request(state);
+ }
+ root.addEventListener('click',ev=>{
+  const s=state,btn=ev.target.closest('button[data-mv]');
+  if(!s||!valid(s)||!btn||btn.disabled||btn.hidden||!s.data)return;
+  const key=btn.dataset.mv;
+  if(s.editor&&s.busy)return;
+  if(key==='edit'||key==='cancel'||key==='save'||/^(plus|minus)\d$/.test(key)){editAction(s,key);return}
+  if(key==='back'){const day=s.day;s.day=null;render(s,day);return}
+  if(/^\d{4}-\d\d-\d\d$/.test(key)&&key.slice(0,7)===s.month.slice(0,7)){
+   if(key>s.today){toast('esse dia ainda não pode ser registrado');return}
+   if(s.editor){s.editor.date=key;render(s,key);controls(s);return}
+   s.day=key;render(s,'back');if(panel.getBoundingClientRect().top<0)panel.scrollIntoView({block:'start'});return;
+  }
+  if(key==='next'||key==='prev'){
+   if(s.busy)return;
+   const [y,m]=s.month.split('-').map(Number);
+   const dst=iso(new Date(Date.UTC(y,m-(key==='prev'?2:0),1)));
+   if(dst> s.today||dst<firstMonth)return;
+   request(s,dst.slice(0,7)===s.today.slice(0,7)?null:dst);return;
+  }
+  if(s.editor||!s.write||!s.ready||!register()||!/^(add|undo)\d$/.test(key))return;
+  if(Date.now()>=s.until){toast('Atualizando o dia. Confira a data e tente novamente.');request(s);return}
+  const undo=key.startsWith('undo'),slot=Number(key.slice(-1));
+  const head=s.heads[Math.floor(slot/5)];
+  if(undo&&(s.busy||head?.[1]!==slot))return;
+  s.queue.push({p_day:s.today,p_slot:slot,p_undo:undo,p_ticket:undo?head[0]:crypto.randomUUID()});
+  if(!s.busy)request(s,s.selected,s.queue[0]);
+ });
+ new MutationObserver(sync).observe(page,{attributes:true,attributeFilter:['class']});
+ const refresh=()=>{if(!document.hidden&&state&&valid(state)&&!state.busy)request(state)};
+ window.addEventListener('beforeunload',event=>{if(state?.queue.length){event.preventDefault();event.returnValue=true}});
+ document.addEventListener('visibilitychange',refresh);window.addEventListener('online',refresh);
+ return {reset,sync,available:()=>backup()||view()};
+})();
 
 function exportData(){if(!requirePermission('data.export'))return;state.dataVersion=CURRENT_DATA_VERSION;const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='backup-controle-kits-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);toast('Backup exportado.')}
 function importData(ev){const importGeneration=accessGeneration;if(!requirePermission('data.import')){ev.target.value='';return}
@@ -8945,7 +9736,7 @@ function applyResponsiveTableLabels(){
    });
  });
 }
-function renderAll(){updateDashboard();renderEquipmentTable();renderProductPage();renderBuilderProductFilter();renderBuilder();renderKits();updateCharts();renderProductManager();renderCodeManager();applyPermissionVisibility();if(canViewUsers())renderUsersPage();if(canAdmin())renderPermissionsPage()}
+function renderAll(){updateDashboard();renderEquipmentTable();renderProductPage();renderBuilderProductFilter();renderBuilder();renderKits();renderProductManager();renderCodeManager();applyPermissionVisibility();if(canViewUsers())renderUsersPage();if(canAdmin())renderPermissionsPage()}
 
 
 
@@ -9524,7 +10315,7 @@ document.querySelectorAll('.nav button[data-page]').forEach(btn=>{
   }
   const renderSelected=()=>{
    if(!target.classList.contains('active'))return;
-   if(page==='dados')updateCharts();
+   if(page==='dados')movements.sync();
    if(page==='produtos')renderProductPage();
    if(page==='usuarios')renderUsersPage();
    if(page==='permissoes')renderPermissionsPage();
