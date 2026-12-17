@@ -36,7 +36,13 @@ Aprovação explícita do usuário. HTML gravado em `index.html` na main em [78e
 
 Testes no Chromium com dados simulados confirmaram 1709 Bipé, local 1501, seriado 7796, terceiro código e renomeação no cadastro. A prévia LAN foi conferida sem emitir pedido. Sintaxe e CSP verificadas. Impressão física não verificada nesta aprovação. Em 16/12/2026, o domínio `erp.giocapo.com.br` retornou HTML idêntico ao index aprovado, confirmado byte a byte.
 
-## Em teste — v7.21.5 — 17/12/2026
+## Em teste — v7.21.6 — 17/12/2026
+
+Candidata sobre a v7.21.5, pendente de aprovação. O calendário mostra a data e o nome dos feriados fixos e móveis já definidos, usando o tooltip de movimentações com 70% de opacidade. Na consulta, feriados com registros mantêm a tabela abaixo do nome. Na edição e nas datas futuras, exibe apenas data e nome. O clique futuro continua bloqueado.
+
+Chromium com dados simulados em 360 e 1360 px, nos temas claro e escuro. Conferidos Natal, Confraternização Universal, Sexta-feira da Paixão, Corpus Christi, dias comuns, edição, bloqueio de acesso futuro e fechamento por Esc. Sintaxe e hashes CSP validados. Sem mudança no banco, nas permissões ou no index.
+
+## Histórico de teste — v7.21.5 — 17/12/2026
 
 Candidata sobre a v7.21.4, pendente de aprovação. A versão publicada continua sendo a v6.20.8. Sem mudança no banco, nas permissões ou no index.
 
