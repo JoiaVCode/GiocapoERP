@@ -36,7 +36,16 @@ Aprovação explícita do usuário. HTML gravado em `index.html` na main em [78e
 
 Testes no Chromium com dados simulados confirmaram 1709 Bipé, local 1501, seriado 7796, terceiro código e renomeação no cadastro. A prévia LAN foi conferida sem emitir pedido. Sintaxe e CSP verificadas. Impressão física não verificada nesta aprovação. Em 16/12/2026, o domínio `erp.giocapo.com.br` retornou HTML idêntico ao index aprovado, confirmado byte a byte.
 
-## Em teste — v7.20.8 — 17/12/2026
+## Em teste — v7.20.9 — 17/12/2026
+
+Ajustes sobre o HTML v7.20.8, ainda sem aprovação. A numeração v7.20.9 foi adotada para distinguir a revisão. A main continua com o index v6.20.8. A migração de movimentações `20261217162053` permanece inalterada.
+
+- Em Dados, as subcategorias passam a usar chips estáticos em negrito, com KIT GNSS RTK e NTRIP GNSS RTK em maiúsculas. A legenda de cores foi reduzida em cerca de 30% e os avisos em cerca de 20%. O detalhe diário traz a seta de retorno à esquerda e a data à direita.
+- Três gráficos verticais na mesma escala. As cinco cores pastel identificam as mesmas subcategorias em pedidos, soma e devoluções. Mouse, toque ou foco por teclado revelam a contribuição no centro da barra, reduzem a saturação em 40% e destacam o contorno em amarelo.
+- Cálculo provisório conforme o exemplo do usuário, `100 × (valor − média) / valor / dias úteis do mês`. A média considera a mesma métrica nos demais dias úteis do mês até a data atual de São Paulo, incluindo zeros e excluindo o dia selecionado. O divisor inclui os dias úteis do mês inteiro, sem fins de semana e feriados da capital paulista. Sem amostra ou com valor zero, exibir “—”. Sem novos dados persistidos.
+- Chromium com RPCs simuladas, telas de 320 a 1440 px, temas claro e escuro, mouse, teclado e toque emulado. Confirmados +2,27% para 10 com média 5 e 22 dias úteis, valores negativos, iguais à média, totais por subcategoria e caso zero. Testes de regressão de lançamento, desfazer, troca de aba e acesso, sintaxe e CSP passaram. Falta validar com sessão real e aprovar o HTML. Cofre local indisponível nesta sessão.
+
+## Histórico de teste — v7.20.8 — 17/12/2026
 
 A aba Dados foi reformulada em HTML candidato sobre a v6.20.8 da main, blob `5ce1e1b879d5496b51fc503489fdfd4845dd534d`. **Código pendente de aprovação, sem publicação no index.** A migração `20261217162053` já foi aplicada e testada no Supabase por autorização expressa. Ver `02_BANCO_DE_DADOS.md`. A candidata de pareamento v6.20.7 permanece independente.
 
