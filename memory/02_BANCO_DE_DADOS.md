@@ -30,6 +30,14 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
+## Edição administrativa de movimentações — v7.21.3 — 17/12/2026
+
+Migração `20261217183416_giocapo_movement_editor_7213` aplicada no Supabase. A permissão `movements.edit` inclui a consulta e permite corrigir contagens, sem conceder registro normal. Acesso automático de administradores aprovados e ativos. Para os demais, apenas concessão individual em modo personalizado por administrador. A função `app_private.has_permission` ignora concessões por cargo para essa chave. Gatilhos em app_users e role_permissions protegem a atribuição e a remoção.
+
+A leitura devolve o booleano edit. A RPC `public.giocapo_edit_movements(p_month,p_changes)` usa SECURITY INVOKER e execução autenticada. A função privada verifica a permissão e grava em transação as tuplas de data, índice, quantidade esperada e nova quantidade. Valida desde 01/12/2026 até hoje em São Paulo, quantidades inteiras não negativas e item único por dia no lote. Se o valor armazenado mudou, o lote inteiro é recusado. O registro normal e a edição usam bloqueios compatíveis. Ao reduzir uma contagem de hoje, se houver mais lançamentos reversíveis do que o novo total, desativa apenas o excedente daquela subcategoria, priorizando os do editor. Os demais botões de desfazer continuam independentes.
+
+Testes em PostgreSQL local com perfis simulados cobriram atribuição, bloqueios, edição, revogação, conflito, rollback de lote e desfazer. Teste remoto com rollback verificou correção, conflito, rejeição de data futura e ausência de acesso sem perfil válido. Execução anônima da nova RPC bloqueada.
+
 ## Desfazer por categoria — v7.21.2 — 17/12/2026
 
 Migração `20261217174447` aplicada. As funções privadas de leitura e gravação preservam a estrutura e os registros existentes. `heads` retorna o último lançamento próprio do dia por categoria (pedidos, devoluções), preservando `last` global para compatibilidade. O servidor valida o último ticket do grupo solicitado e preserva os demais. Teste remoto com rollback confirmou a restauração das contagens e das duas sequências.
