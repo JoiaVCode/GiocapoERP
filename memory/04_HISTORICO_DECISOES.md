@@ -30,6 +30,10 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
+## Aprovação — v7.21.7 — 17/12/2026
+
+O usuário aprovou ampliar de três para dez cliques a medição da arte topográfica no cabeçalho. O próximo clique começa outra marcação.
+
 ## Aprovação — v6.20.8 — 16/12/2026
 
 O usuário identificou na prévia Local EAN o texto do exemplo Sankhya no código 1709, apesar do cadastro Bipé. Foi removida a tabela de descrições fixas para 1709 e 7796 e aprovada a regra única de usar o nome cadastrado. Testes simulados com dois códigos anteriormente especiais, um código comum e renomeação. Publicação em [78e6654](https://github.com/JoiaVCode/GiocapoERP/commit/78e6654deabab0d5e567e1ce8db10865eec5aa27). O pareamento da candidata v6.20.7 segue separado.

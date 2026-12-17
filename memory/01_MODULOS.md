@@ -30,6 +30,10 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
+## Medição no cabeçalho — v7.21.7 — 17/12/2026
+
+No mapa do cabeçalho, dez cliques definem dez pontos e até nove segmentos medidos em pixels CSS. O 11º clique inicia uma nova medição. A prévia segue o ponteiro até o décimo ponto. Shift ajusta o ângulo, Esc limpa a medição e o toque móvel continua desativado.
+
 ## Dados e impressão de etiquetas — v7.21.6 — 17/12/2026
 
 - Dados reúne os contadores compartilhados de novos pedidos e devoluções por dia. Cada categoria tem sua própria sequência de desfazer. O calendário começa em dezembro de 2026 e abre três gráficos por subcategoria. As quantidades aparecem nos chips e nas barras. O hover mostra a contribuição.

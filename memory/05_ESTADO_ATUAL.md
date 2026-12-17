@@ -30,7 +30,11 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
-## Versão vigente — v7.21.6 — 17/12/2026
+## Versão vigente — v7.21.7 — 17/12/2026
+
+Aprovada em 17/12/2026 sobre o index da v7.21.6. No Chrome, o teste local cobriu os dez pontos, nove segmentos, prévia do último trecho, reinício no 11º clique, Shift, Esc e ausência de marcação por toque.
+
+## Histórico preservado — v7.21.6 — 17/12/2026
 
 Aprovada explicitamente pelo usuário. Publicada em `index.html` na main, commit [5ca662b](https://github.com/JoiaVCode/GiocapoERP/commit/5ca662bbdf9bce97b6a2e05f2a4dbcdf10caf487), blob `37766578946b02b8c7adb254304788630c82cfb5`. O domínio erp.giocapo.com.br retornou HTML idêntico ao index publicado, confirmado byte a byte.
 
