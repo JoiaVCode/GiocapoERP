@@ -36,6 +36,15 @@ Aprovação explícita do usuário. HTML gravado em `index.html` na main em [78e
 
 Testes no Chromium com dados simulados confirmaram 1709 Bipé, local 1501, seriado 7796, terceiro código e renomeação no cadastro. A prévia LAN foi conferida sem emitir pedido. Sintaxe e CSP verificadas. Impressão física não verificada nesta aprovação. Em 16/12/2026, o domínio `erp.giocapo.com.br` retornou HTML idêntico ao index aprovado, confirmado byte a byte.
 
+## Em teste — v7.20.8 — 17/12/2026
+
+A aba Dados foi reformulada em HTML candidato sobre a v6.20.8 da main, blob `5ce1e1b879d5496b51fc503489fdfd4845dd534d`. **Código pendente de aprovação, sem publicação no index.** A migração `20261217162053` já foi aplicada e testada no Supabase por autorização expressa. Ver `02_BANCO_DE_DADOS.md`. A candidata de pareamento v6.20.7 permanece independente.
+
+- Substitui os gráficos antigos por contadores diários compartilhados de novos pedidos e devoluções, com cinco itens por categoria. Botões SVG registram uma unidade. O desfazer acompanha em ordem inversa os registros do próprio usuário no dia de São Paulo.
+- O calendário mensal destaca fins de semana e feriados de São Paulo (capital). O verde usa saturações de 0, 10, 30, 50, 80 e 100%. Zero corresponde a dias sem registros. Nos demais, a participação do dia no mês é comparada à média dos dias com registros, com referência mínima de 10% do mês. Os cortes são 20%, 40%, 60% e 100% dessa referência. O detalhe diário mostra pedidos, soma por item e devoluções na mesma escala.
+- Configuração por perfil e individual com `movements.view` e `movements.register`. Registrar inclui consultar. O painel de backup só aparece com pelo menos uma das permissões de exportar, importar ou apagar. A aba fica oculta sem acesso a nenhum dos dois blocos.
+- Chromium com RPCs simuladas, temas claro e escuro, larguras de 320 a 1360 px, permissões isoladas, cliques rápidos, saída da aba durante gravações, desfazer, totais, troca de mês, feriados móveis, virada diária e revogação durante consulta. Sintaxe e hashes CSP verificados. Pendente validar a experiência com sessão real e aprovar o HTML. Cofre local indisponível na nuvem.
+
 ## Histórico de teste — v6.20.8 — 16/12/2026
 
 Correção de identificação de produto nas etiquetas, sobre a v6.20.6 publicada (blob `569d6e081e46560d1e3129c4ac4055c691ef2808`). Remove a tabela fixa que dava prioridade às descrições dos exemplos Sankhya para 1709 e 7796. A função compartilhada por etiquetas Local EAN e seriadas usa o nome do produto cadastrado para todos os códigos. A v6.20.7 de pareamento segue como candidata independente.
