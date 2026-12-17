@@ -36,7 +36,15 @@ Aprovação explícita do usuário. HTML gravado em `index.html` na main em [78e
 
 Testes no Chromium com dados simulados confirmaram 1709 Bipé, local 1501, seriado 7796, terceiro código e renomeação no cadastro. A prévia LAN foi conferida sem emitir pedido. Sintaxe e CSP verificadas. Impressão física não verificada nesta aprovação. Em 16/12/2026, o domínio `erp.giocapo.com.br` retornou HTML idêntico ao index aprovado, confirmado byte a byte.
 
-## Em teste — v7.21.2 — 17/12/2026
+## Em teste — v7.21.3 — 17/12/2026
+
+HTML candidato sobre a v7.21.2. A publicação aguarda aprovação. O index segue na v6.20.8. Migração `20261217183416` aplicada, ver `02_BANCO_DE_DADOS.md`.
+
+- Calendário com dias futuros mais claros, sem hover ou abertura. O clique exibe “esse dia ainda não pode ser registrado”. A média considera os dias úteis completos do mês consultado, sem o dia selecionado, incluindo zeros. A contribuição divide pelo total de dias úteis do mês inteiro. Fins de semana e feriados de São Paulo capital são excluídos.
+- Editar movimentações fica em Administração nas permissões individuais. O lápis aparece somente para quem tem acesso. O modo de edição marca em amarelo os dias disponíveis e em branco o selecionado. Controles de mais e menos substituem registrar e desfazer. O rascunho em memória aceita vários dias e meses e só grava ao salvar. X e Esc pedem confirmação se houver mudanças. Recarregar descarta o rascunho.
+- Chromium com RPCs simuladas em temas claro e escuro, larguras de 320 a 1360 px. Verificados edição, saída, recarga, troca de mês, visibilidade por permissão, conflito, bloqueio futuro e desfazer normal. Com 10 e média 5, dezembro de 2026 deu +2,27% (22 dias úteis) e janeiro de 2027 deu +2,63% (19). Sintaxe e CSP verificadas. Falta validar a interface com sessão real. Cofre local indisponível na nuvem.
+
+## Histórico de teste — v7.21.2 — 17/12/2026
 
 HTML candidato sobre v7.21.1, pendente de aprovação. Cada operador desfaz os próprios pedidos e devoluções em ordem inversa independente no dia. Migração `20261217174447` aplicada e testada com rollback. Chromium com dados simulados em 1360 e 360 px confirmou os dois botões e a sequência intercalada. CSP e sintaxe verificadas. Index v6.20.8 preservado.
 
