@@ -30,6 +30,15 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
+## Dados e impressão de etiquetas — v7.21.6 — 17/12/2026
+
+- Dados reúne os contadores compartilhados de novos pedidos e devoluções por dia. Cada categoria tem sua própria sequência de desfazer. O calendário começa em dezembro de 2026 e abre três gráficos por subcategoria. As quantidades aparecem nos chips e nas barras. O hover mostra a contribuição.
+- O calendário informa data e nome dos feriados de São Paulo (capital) no tooltip de 70% de opacidade. Feriados consultáveis com registros também mostram os totais. Na edição e em feriados futuros, o tooltip mostra data e nome. O clique futuro continua bloqueado.
+- O modo de edição usa os mesmos controles do calendário. O X ocupa o lugar do lápis e o botão de salvar fica à direita. Mais e menos editam o rascunho, que grava em lote. X ou Esc pede confirmação se houver alterações. Recarregar descarta o rascunho.
+- Em Equipamentos, Impressão personalizada substitui Imprimir consumo. A primeira quebra de linha separa o texto das duas etiquetas. Sem quebra de linha, o texto se repete. A prévia acompanha a digitação e ajusta a fonte. As janelas Local e O.S. também mostram prévia imediata com as medidas de seus PDFs.
+
+Publicação em [5ca662b](https://github.com/JoiaVCode/GiocapoERP/commit/5ca662bbdf9bce97b6a2e05f2a4dbcdf10caf487). Ver `05_ESTADO_ATUAL.md` para evidências e pendências.
+
 ## Nome do produto nas etiquetas — v6.20.8 — 16/12/2026
 
 A geração de identificação Local EAN e seriada resolve a legenda pelo nome cadastrado do produto vinculado ao equipamento. As descrições fixas dos exemplos Sankhya para 1709 e 7796 foram removidas. A prévia LAN e o PDF local usam a mesma geração de etiqueta.
