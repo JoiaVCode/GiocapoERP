@@ -36,7 +36,16 @@ Aprovação explícita do usuário. HTML gravado em `index.html` na main em [78e
 
 Testes no Chromium com dados simulados confirmaram 1709 Bipé, local 1501, seriado 7796, terceiro código e renomeação no cadastro. A prévia LAN foi conferida sem emitir pedido. Sintaxe e CSP verificadas. Impressão física não verificada nesta aprovação. Em 16/12/2026, o domínio `erp.giocapo.com.br` retornou HTML idêntico ao index aprovado, confirmado byte a byte.
 
-## Em teste — v7.21.4 — 17/12/2026
+## Em teste — v7.21.5 — 17/12/2026
+
+Candidata sobre a v7.21.4, pendente de aprovação. A versão publicada continua sendo a v6.20.8. Sem mudança no banco, nas permissões ou no index.
+
+- Dados mantém mês, navegação e calendário fixos na troca de modo. O clique comprime levemente o botão no centro. O X ocupa o lugar do lápis e Salvar alterações aparece à direita, com ícone compacto no celular.
+- Nos três comparativos, as quantidades aparecem em chips abaixo dos nomes e no centro das barras positivas em tom mais escuro. O percentual substitui a quantidade interna durante o hover. Zeros ficam nos chips.
+- Equipamentos ganhou prévia imediata de Local e O.S. ao digitar, com as medidas do gerador de PDF de cada etiqueta. A prévia é limpa ao apagar o texto ou fechar.
+- Chromium com dados simulados nos dois temas. Coordenadas comparadas em dez larguras de 320 a 1440 px e em fevereiro de quatro semanas. Conferidos os chips, o centro das barras, o hover, o fluxo de edição e as prévias LAN sem envio. Doze PDFs de Local e O.S. idênticos byte a byte aos da v7.21.4. Sintaxe e hashes da CSP validados. Impressão física pendente.
+
+## Histórico de teste — v7.21.4 — 17/12/2026
 
 Revisão sobre a v7.21.3. Numeração adotada para o novo HTML, pendente de aprovação. Sem publicação no index ou alterações de banco.
 
