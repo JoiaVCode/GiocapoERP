@@ -36,7 +36,15 @@ Aprovação explícita do usuário. HTML gravado em `index.html` na main em [78e
 
 Testes no Chromium com dados simulados confirmaram 1709 Bipé, local 1501, seriado 7796, terceiro código e renomeação no cadastro. A prévia LAN foi conferida sem emitir pedido. Sintaxe e CSP verificadas. Impressão física não verificada nesta aprovação. Em 16/12/2026, o domínio `erp.giocapo.com.br` retornou HTML idêntico ao index aprovado, confirmado byte a byte.
 
-## Em teste — v7.21.3 — 17/12/2026
+## Em teste — v7.21.4 — 17/12/2026
+
+Revisão sobre a v7.21.3. Numeração adotada para o novo HTML, pendente de aprovação. Sem publicação no index ou alterações de banco.
+
+- Dados mostra uma tabela discreta com 70% de opacidade ao passar o mouse em dias consultáveis, com data, novos pedidos, devoluções e total. Usa os valores já carregados. Exclui futuro e modo de edição.
+- Equipamentos → Impressão traz Impressão personalizada em primeiro lugar, destacada em amarelo, no lugar de Imprimir consumo. Mantém CPE - SP nas duas metades de 50 × 30 mm e o espaço de 3 mm. Um texto se repete. A primeira quebra de linha separa esquerda e direita. A prévia acompanha a digitação. Cada lado tem ajuste automático de linhas e fonte. Se o texto não couber a 4,5 pt ou houver símbolos incompatíveis com WinAnsi, a tela avisa antes de imprimir. Preservadas permissões, destinos e a origem interna `consumo` para compatibilidade LAN.
+- Chromium com dados simulados nos dois temas, contagens com e sem registros, bloqueio futuro, prévia LAN desktop e mobile sem envio, PDFs locais, texto inválido, restrição de permissão, abertura de Local e O.S. Seis PDFs analisados quanto ao texto e às margens, incluindo 120 caracteres sem espaços e etiquetas diferentes. Sintaxe e CSP verificadas. Pendente validação física e aprovação. Cofre local indisponível.
+
+## Histórico de teste — v7.21.3 — 17/12/2026
 
 HTML candidato sobre a v7.21.2. A publicação aguarda aprovação. O index segue na v6.20.8. Migração `20261217183416` aplicada, ver `02_BANCO_DE_DADOS.md`.
 
