@@ -30,13 +30,24 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
-## Versão vigente — v6.20.8 — 16/12/2026
+## Versão vigente — v7.21.6 — 17/12/2026
+
+Aprovada explicitamente pelo usuário. Publicada em `index.html` na main, commit [5ca662b](https://github.com/JoiaVCode/GiocapoERP/commit/5ca662bbdf9bce97b6a2e05f2a4dbcdf10caf487), blob `37766578946b02b8c7adb254304788630c82cfb5`. O domínio erp.giocapo.com.br retornou HTML idêntico ao index publicado, confirmado byte a byte.
+
+- Entra em operação o registro diário de novos pedidos e devoluções com desfazer independente, calendário, gráficos e edição administrativa. O tooltip de feriado mostra data e nome. Em feriados consultáveis com registros, também mostra o resumo.
+- Impressão personalizada substitui Consumo. Local e O.S. ganham prévia em tempo real com o mesmo layout do PDF original. Mantida a identificação de produto pelo cadastro. A candidata de pareamento v6.20.7 segue independente.
+- Migrações `20261217162053`, `20261217174447` e `20261217183416` já aplicadas. Ver `02_BANCO_DE_DADOS.md`.
+- Os testes isolados em Chromium cobriram edição, bloqueio futuro, gráficos, tooltip, temas e tamanhos móveis. Foram comparados 12 PDFs de Local e O.S. com a versão anterior, todos idênticos. As migrações tiveram testes de banco com rollback. Validação autenticada da interface em produção e impressão física pendentes. O cofre local está indisponível na nuvem.
+
+As entradas abaixo preservam o status observado em cada etapa de teste antes desta publicação.
+
+## Histórico de publicação — v6.20.8 — 16/12/2026
 
 Aprovação explícita do usuário. HTML gravado em `index.html` na main em [78e6654](https://github.com/JoiaVCode/GiocapoERP/commit/78e6654deabab0d5e567e1ce8db10865eec5aa27), blob `5ce1e1b879d5496b51fc503489fdfd4845dd534d`. A versão remove as descrições fixas dos códigos 1709 e 7796. A identificação Local EAN e a seriada usam o nome cadastrado para todo código. A v6.20.7 de pareamento segue como candidata independente.
 
 Testes no Chromium com dados simulados confirmaram 1709 Bipé, local 1501, seriado 7796, terceiro código e renomeação no cadastro. A prévia LAN foi conferida sem emitir pedido. Sintaxe e CSP verificadas. Impressão física não verificada nesta aprovação. Em 16/12/2026, o domínio `erp.giocapo.com.br` retornou HTML idêntico ao index aprovado, confirmado byte a byte.
 
-## Em teste — v7.21.6 — 17/12/2026
+## Histórico de teste — v7.21.6 — 17/12/2026
 
 Candidata sobre a v7.21.5, pendente de aprovação. O calendário mostra a data e o nome dos feriados fixos e móveis já definidos, usando o tooltip de movimentações com 70% de opacidade. Na consulta, feriados com registros mantêm a tabela abaixo do nome. Na edição e nas datas futuras, exibe apenas data e nome. O clique futuro continua bloqueado.
 
