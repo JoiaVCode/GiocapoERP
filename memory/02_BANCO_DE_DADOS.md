@@ -30,6 +30,10 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
+## Desfazer por categoria — v7.21.2 — 17/12/2026
+
+Migração `20261217174447` aplicada. As funções privadas de leitura e gravação preservam a estrutura e os registros existentes. `heads` retorna o último lançamento próprio do dia por categoria (pedidos, devoluções), preservando `last` global para compatibilidade. O servidor valida o último ticket do grupo solicitado e preserva os demais. Teste remoto com rollback confirmou a restauração das contagens e das duas sequências.
+
 ## Movimentações diárias — v7.20.8 — 17/12/2026
 
 Migração `20261217162053_giocapo_daily_movements_7208` aplicada no Supabase remoto com autorização direta. O HTML da aba Dados segue em teste. A implantação do banco independe da publicação do HTML.
