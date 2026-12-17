@@ -30,6 +30,13 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
+## Movimentações e etiquetas — v7.21.6 — 17/12/2026
+
+- O dia fecha pela data do servidor em São Paulo. Registro normal vale para o dia atual. O desfazer percorre em ordem inversa os lançamentos próprios de cada categoria de forma independente.
+- Consultar e registrar têm permissões distintas. Registrar inclui consulta. Editar movimentações é privilégio de administrador ou concessão individual por administrador. Backup e dados locais aparecem somente com uma das permissões de exportar, importar ou apagar.
+- A média usa os demais dias úteis completos do mês consultado até a data atual e inclui dias com zero. A contribuição usa o total de dias úteis do mês como divisor final. Fins de semana e feriados da capital paulista ficam fora da contagem de dias úteis.
+- Dezembro de 2026 é o primeiro mês consultável. Dias futuros exibem o aviso de bloqueio ao clique. Tooltip de feriado pode informar o nome antes da data.
+
 ## Regra vigente do nome nas etiquetas — v6.20.8 — 16/12/2026
 
 A legenda usa o nome cadastrado do produto para todos os códigos, incluindo 1709 e 7796. A regra substitui as exceções pelos exemplos Sankhya registradas na v6.19.15. Código, EAN, QR e local mantêm sua origem anterior.
