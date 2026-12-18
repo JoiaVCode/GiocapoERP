@@ -34,7 +34,11 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
-## Versão aprovada — v7.21.7 — 17/12/2026
+## Versão aprovada — v7.21.8 — 18/12/2026
+
+No desktop, o duplo clique encerra a medição no mapa do cabeçalho e mantém o último ponto e as distâncias visíveis.
+
+## Histórico preservado — v7.21.7 — 17/12/2026
 
 O cabeçalho da página principal aceita até dez marcações no desktop. O primeiro clique define a origem e os nove seguintes criam segmentos com medidas em pixels.
 

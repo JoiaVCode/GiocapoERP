@@ -30,7 +30,11 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
-## Versão vigente — v7.21.7 — 17/12/2026
+## Versão vigente — v7.21.8 — 18/12/2026
+
+Aprovada sobre a v7.21.7. No Chrome, os testes locais cobriram o encerramento com um a dez pontos, a posição final, a preservação dos segmentos e medidas, a saída do ponteiro, a limpeza, o reinício e o limite de dez pontos no fluxo de cliques simples.
+
+## Histórico preservado — v7.21.7 — 17/12/2026
 
 Aprovada em 17/12/2026 sobre o index da v7.21.6. No Chrome, o teste local cobriu os dez pontos, nove segmentos, prévia do último trecho, reinício no 11º clique, Shift, Esc e ausência de marcação por toque.
 
