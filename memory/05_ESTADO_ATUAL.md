@@ -30,6 +30,14 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
+## Postagem SGPWeb — v8.22.2 em teste — 22/12/2026
+
+Base v8.22.0 após reversão da v8.22.1. Numeração distinta da tentativa revertida. Index v7.21.8 mantido (blob e9b463f29dc3d96a1d2152b60d256d5fe567f955). Sem aprovação, publicação do HTML ou alteração em Supabase. Mantida a API v1 e a função revisão 8. HTML SHA-256 a61886e8d709c53d787d3ed539002c46bb803676c2ff6aae497d50a9a391b688.
+
+Composição local em folha Carta, uma posição superior esquerda por pedido. PDF.js lê a ordem textual, rótulos e imagens incorporadas, sem cortes por coordenadas. Leitores locais limitados aos padrões validados (Code 128, Data Matrix, QR versão 6). Confere dados com o formulário na emissão, sem guardar endereços para reimpressão. PDF-lib compõe o modelo compacto com texto auxiliar do documento de origem. Releitura de dados e padrões gráficos. Bloqueio do compacto se houver divergência ou falta de DACE. Original disponível quando o rastreamento não é rejeitado. Sem dependência externa nova.
+
+Comparação local com PDFs fornecidos do mesmo objeto. Quatro padrões e conteúdos de leitura coincidentes, render conferido. Testes isolados de nome e endereço longos, páginas em branco, declaração comum e oito casos de bloqueio. Rede bloqueada, sem carregar a biblioteca remota de conexão e sem sessão real. Pendentes variações de documentos, teste físico, validação operacional e aceitação da composição pelos Correios. Teste real exclusivo do usuário.
+
 ## Postagem SGPWeb — retorno à v8.22.0 em teste — 22/12/2026
 
 Por solicitação do usuário, retomar a v8.22.0 como base. A v8.22.1 foi revertida, sem aprovação ou publicação. Os registros anteriores são históricos e as pendências de teste de grid4 estão suspensas. O index da main permanece na v7.21.8. HTML v8.22.0 original conferido com a cópia da Área de Trabalho por SHA-256.
