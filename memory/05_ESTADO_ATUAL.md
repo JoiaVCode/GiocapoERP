@@ -30,6 +30,10 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
+## Postagem SGPWeb — diagnóstico JSON em teste — 22/12/2026
+
+v8.22.1 candidata, index v7.21.8 inalterado. Usuário confirmou 400 com JSON não classificado na v6. Motivo ainda desconhecido. A v7 de giocapo-sgpweb foi implantada e conferida por releitura, com JWT. Em grid4, erros 400 com JSON legível retornam diagnostico.respostaSGPWeb somente ao administrador ativo e aprovado, para solicitação própria. Leitura limitada a 16 KiB, estrutura reduzida e vocabulário permitido, sem gravar corpo bruto. A resposta externa do Giocapo permanece HTTP 502. Sem mudança de Secrets, esquema, criação ou HTML. Vinte simulações locais com rede substituída passaram, incluindo controle de acesso e ocultação. Sem chamada à SGPWeb. Pendente conferir uma reimpressão pelo usuário no F12.
+
 ## Postagem SGPWeb — diagnóstico de impressão em teste — 22/12/2026
 
 HTML candidato v8.22.1, sem alteração. Publicado v7.21.8. Usuário relatou HTTP 400 ao reimprimir. A função ativa encontrada era v5, embora o registro anterior mencionasse v4. A v5 descartava o motivo e agrupava 400, 401 e 403. Causa da recusa ainda desconhecida.
