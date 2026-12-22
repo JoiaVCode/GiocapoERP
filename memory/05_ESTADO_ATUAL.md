@@ -30,6 +30,10 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
+## Postagem SGPWeb — v8.22.1 em teste — 22/12/2026
+
+Base candidata v8.22.0, index v7.21.8 inalterado. Incidente: o PDF posterior trouxe a DACE completa ao lado da etiqueta. A composição local não produz o formato compacto. A quinta captura da coleção SGPWEB documenta a rota que espelha o portal. Edge Function giocapo-sgpweb v4 ativa, JWT mantido. A candidata envia layout grid4 e usa POST /print/integracao/etiquetas/10x14/4/danfe no back.sgpweb.com.br com etiquetas, posicaoInicial 0, comDanfe 0, comDeclaracao 1. Autorização por chave de integração SGPWEB_PRINT_KEY sem Bearer. Sem fallback automático, cookies ou mudança no banco. Versões anteriores mantêm impressão v1. Criação continua v1. PDF original sem recomposição. Aviso se não detectar DACE resumida, bloqueio se detectar código postal divergente. Simulação local da função e dois PDFs fornecidos, sem chamadas SGPWeb, sem sessão real. Pendente configurar chave de impressão e validação pelo usuário com objeto existente. Sem aprovação ou publicação do HTML.
+
 ## Postagem SGPWeb — v8.22.0 em teste — 22/12/2026
 
 Candidata sobre a v8.21.9, index vigente v7.21.8. Incidente relatado pelo usuário: PDF da API com duas páginas vazias, etiqueta individual e declaração comum. PDF do portal para o mesmo objeto com DACE resumida em folha Carta. A causa da diferença no servidor não foi confirmada. A rota observada no portal não foi utilizada nem foram usados cookies.
