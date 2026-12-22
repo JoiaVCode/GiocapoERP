@@ -30,6 +30,16 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
+## Postagem SGPWeb — v8.21.8 em teste — 22/12/2026
+
+Base v7.21.8, blob do index e9b463f29dc3d96a1d2152b60d256d5fe567f955. HTML candidato, sem aprovação nem publicação. Manter v7.21.8 vigente. Não executar chamadas de teste ao SGPWeb. Conta compartilhada, validação real exclusiva do usuário.
+
+Aba Postagem entre Kits Ativos e Calculadora. Pré-postagem manual, departamento/cartão opcionais do cadastro interno, 03220 ou outro código, endereços essenciais, caixa em cm e g, produtos com quantidade e valor unitário, DC-e e confirmação explícita. PDF local 10x14 com declaração, posição 1. Regerar o PDF pelo registro próprio sem recriar a remessa.
+
+Supabase aplicado com autorização direta. Migração 20261222165639, tabelas sgp_options e sgp_jobs com RLS sem leitura direta do cliente, RPC sgp_access e Edge Function giocapo-sgpweb v1 com JWT. shipping.use para usar e obter etiquetas próprias, shipping.manage adicional para cadastros. Sem concessão automática a não administradores. A função usa SGPWEB_API_KEY em Secrets. Cartão postal mascarado na listagem. Endereços, produtos e PDF não persistidos nas tabelas. Solicitações com UUID, responsável, data, resumo hash, status e código. Idempotency-Key por envio. Resultado incerto exige conferir o SGPWeb antes de nova criação.
+
+Verificações locais isoladas com dados fictícios, sem rede externa de postagem. Sintaxe, CSP, larguras 320/390/1366, formulário, confirmação, PDF simulado, repetição e permissões simuladas. Conferidos RLS, grants e função ativa. Pendentes chave, sessão real, aceite de DC-e sem série fiscal (exemplo e esquema divergentes), campos de contrato, quatro por folha, DACE e impressão física.
+
 ## Versão vigente — v7.21.8 — 18/12/2026
 
 Aprovada sobre a v7.21.7. No Chrome, os testes locais cobriram o encerramento com um a dez pontos, a posição final, a preservação dos segmentos e medidas, a saída do ponteiro, a limpeza, o reinício e o limite de dez pontos no fluxo de cliques simples.
