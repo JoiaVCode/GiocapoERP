@@ -30,6 +30,12 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
+## Postagem SGPWeb — v8.22.0 em teste — 22/12/2026
+
+Candidata sobre a v8.21.9, index vigente v7.21.8. Incidente relatado pelo usuário: PDF da API com duas páginas vazias, etiqueta individual e declaração comum. PDF do portal para o mesmo objeto com DACE resumida em folha Carta. A causa da diferença no servidor não foi confirmada. A rota observada no portal não foi utilizada nem foram usados cookies.
+
+Composição local de páginas pequenas não vazias em folha Carta 612 × 792 pt, quatro posições em escala original, usando PDF.js já incorporado para inspeção e pdf-lib incorporado para composição. Declaração separada ocupa uma posição própria. Avisa se não detectar DACE e mantém acesso ao original. Sem alterações no banco, na função ou na criação. Testes locais sem chamadas ao SGPWeb: amostra de quatro páginas virou uma, texto preservado e render conferido. PDF do portal mantido intacto. Sintaxe e CSP verificadas com rede bloqueada, sem sessão real. Pendentes impressão física, DACE integrada pela API e aprovação. Testes reais exclusivos do usuário.
+
 ## Postagem SGPWeb — v8.21.9 em teste — 22/12/2026
 
 Correção da v8.21.8. Usuário relatou bloqueio de cartão de 8 dígitos. HTML, função e banco exigiam 10 pelo exemplo do OpenAPI sem exigência expressa. Agora admitem 8–10 dígitos literais, preservando zeros. Gerenciamento por shipping.use e shipping.manage permite editar, arquivar e reativar departamentos/cartões compartilhados, sem exclusão. Número mascarado, campo vazio na edição preserva o original. Migração 20261222171024 aplicada, Edge Function giocapo-sgpweb v3 ativa com JWT. Controle de revisão nos cadastros. Validação simulada local de comprimento, edição, arquivamento, reativação, CSP e larguras de 320, 390 e 1366 px. Sem chamadas ao SGPWeb. Aceite externo e teste real ficam com Eduardo. Index permanece v7.21.8, sem aprovação da candidata.
