@@ -30,6 +30,14 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
+## Postagem SGPWeb — retorno à v8.22.0 em teste — 22/12/2026
+
+Por solicitação do usuário, retomar a v8.22.0 como base. A v8.22.1 foi revertida, sem aprovação ou publicação. Os registros anteriores são históricos e as pendências de teste de grid4 estão suspensas. O index da main permanece na v7.21.8. HTML v8.22.0 original conferido com a cópia da Área de Trabalho por SHA-256.
+
+Incidente na v8.22.1 — o usuário obteve HTTP 400 e “Não foi possível buscar usuário” na rota de impressão por integração. Motivo não confirmado. Nenhuma conclusão sobre necessidade de chave distinta. Restaurado o código de sp9-edge.ts usado na v8.22.0, implantado como revisão 8 de giocapo-sgpweb, JWT ativo, conferido por releitura. PDF via v1/etiquetas e composição local. Diagnóstico JSON e grid4 removidos. SGPWEB_PRINT_KEY preservado sem uso. Cadastros, permissões, histórico, Secrets e esquema inalterados.
+
+Simulação isolada da reimpressão com rede substituída passou. Nenhuma chamada real à SGPWeb. A DACE resumida junto à etiqueta continua pendente. Testes reais exclusivos do usuário.
+
 ## Postagem SGPWeb — diagnóstico JSON em teste — 22/12/2026
 
 v8.22.1 candidata, index v7.21.8 inalterado. Usuário confirmou 400 com JSON não classificado na v6. Motivo ainda desconhecido. A v7 de giocapo-sgpweb foi implantada e conferida por releitura, com JWT. Em grid4, erros 400 com JSON legível retornam diagnostico.respostaSGPWeb somente ao administrador ativo e aprovado, para solicitação própria. Leitura limitada a 16 KiB, estrutura reduzida e vocabulário permitido, sem gravar corpo bruto. A resposta externa do Giocapo permanece HTTP 502. Sem mudança de Secrets, esquema, criação ou HTML. Vinte simulações locais com rede substituída passaram, incluindo controle de acesso e ocultação. Sem chamada à SGPWeb. Pendente conferir uma reimpressão pelo usuário no F12.
