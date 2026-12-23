@@ -30,6 +30,18 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
+## Impressão LAN — ERP v8.22.4 em teste — 23/12/2026
+
+Candidata baseada no HTML v8.22.3, compatível com o agente Giocapo LAN 6.24.0. Sem aprovação nem publicação do HTML. Index v7.21.8 mantido na main, blob `e9b463f29dc3d96a1d2152b60d256d5fe567f955`. SHA-256 da candidata `39ffce2196070de7f5c448ec2250f190484e92bc24d5ec83e2b85222bb23f6fe`.
+
+Mudança limitada à impressão LAN. As prévias e o gerenciador usam giocapo_lan_list_printers, uma escolha por device_id e preferências distintas para etiquetas e A4 por usuário e projeto no navegador. A lista atualiza ao abrir, a cada quatro segundos em primeiro plano, ao recuperar foco e antes de enviar. Sem substituição automática da fila. Cadastro de filas no agente Windows. Pareamento de computadores preservado.
+
+Etiquetas térmicas continuam em giocapo_lan_enqueue_for_device. A postagem LAN usa exclusivamente giocapo_lan_enqueue_pdf com o PDF final integral, em Base64, 1 a 30 páginas, até 8 MiB, sem senha. O agente ajusta a saída ao A4. Até 100 cópias completas por pedido. Contador PT429 comum a 12 pedidos por usuário em 60 segundos. Acompanhamento por giocapo_lan_label_status. Na ausência de confirmação, consulta do mesmo UUID e repetição manual do pedido original apenas após conferência. PDF mantido em memória durante a tentativa, sem persistência no navegador. Ao recarregar ou sair da conta, conferir a fila antes de qualquer nova emissão.
+
+Supabase consultado em leitura. A migração `20261223185652_giocapo_lan_shared_printers_pdf_a4_6240` reaproveitou a regra de shipping.use e administrador em giocapo_print.can_print_label da migração `20261223184510_giocapo_sgp_lan_postagem_bitmap_8223`. O corpo ativo dessa função coincide com o da migração anterior. A versão nova substituiu a listagem interna e atualizou a função de envio por dispositivo, mantendo a compatibilidade com o bitmap de postagem antigo. A v8.22.4 deixa de utilizar esse formato para postagem. Preservar as duas migrações. Observada uma fila com accepts_a4 na consulta. Sem alterações no banco, no agente ou na função SGPWeb nesta entrega.
+
+Testes isolados no Chrome, com rede bloqueada e RPCs simuladas. Duas filas do mesmo agente, indisponibilidade, renomeação, falta de A4, atualização, preferências, acesso recusado, cópias, clique duplicado, timeout e reuso do mesmo pedido, estados de impressão, PT429, prévia móvel, orientação, igualdade dos bytes do PDF e limites de tamanho, páginas e proteção. Comparação com a v8.22.3 confirmou preservação da impressão local, composição e envio de pré-postagem. Nenhuma postagem, solicitação de PDF remoto, fila ou impressão real. Pendentes execução no agente 6.24.0 e conferência física da saída.
+
 ## Postagem SGPWeb — v8.22.3 em teste — 23/12/2026
 
 Candidata local baseada na v8.22.2. Sem aprovação ou publicação do HTML. A main consultada mantém o index v7.21.8, blob `e9b463f29dc3d96a1d2152b60d256d5fe567f955`. SHA-256 do HTML de teste `f1f886f61ff1696f8871e5a62c6dfe4c37dbdb796d4739162f26e9cb708aebf2`.
