@@ -30,6 +30,14 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
+## Postagem SGPWeb e filas LAN — v8.22.5 — 23/12/2026
+
+Estruturas aplicadas durante o desenvolvimento. A publicação do HTML não exige reaplicação de migrações.
+
+- As migrações de 22/12/2026 `20261222165639` e `20261222171024` criaram a base de postagem e ajustaram cartões e manutenção de cadastros. `sgp_options` contém departamentos e cartões compartilhados. `sgp_jobs` identifica solicitações por UUID, titular, estado e código. `sgp_access` verifica acesso. A função `giocapo-sgpweb` revisão 9 valida a sessão e as permissões, mantém a chave fora do HTML e usa a API v1. A listagem exibe só os dígitos finais do cartão.
+- `20261223183502_sgp_postal_profiles_and_private_print_8223` acrescentou `sgp_book` e `sgp_preferences` por conta e ampliou `sgp_jobs`. O histórico passou a guardar o nome do destinatário em novos registros. Cadastros de pessoas salvos intencionalmente incluem os endereços. Preservar o isolamento por titular, RLS e revisão de registros. O gatilho de sucesso grava departamento e cartão. Realtime sincroniza preferências, com recarga periódica.
+- Preservar `20261223184510_giocapo_sgp_lan_postagem_bitmap_8223` e `20261223185652_giocapo_lan_shared_printers_pdf_a4_6240`. A segunda reutiliza a autorização para postagem da primeira e mantém compatibilidade com o envio antigo. O HTML usa `giocapo_lan_list_printers`, `giocapo_lan_enqueue_pdf` para postagem, `giocapo_lan_enqueue_for_device` para as demais etiquetas e `giocapo_lan_label_status` para acompanhar. O navegador não persiste o PDF. A fila no servidor trata o PDF temporariamente. As operações de compartilhamento e retirada de trabalhos são do agente.
+
 ## Edição administrativa de movimentações — v7.21.3 — 17/12/2026
 
 Migração `20261217183416_giocapo_movement_editor_7213` aplicada no Supabase. A permissão `movements.edit` inclui a consulta e permite corrigir contagens, sem conceder registro normal. Acesso automático de administradores aprovados e ativos. Para os demais, apenas concessão individual em modo personalizado por administrador. A função `app_private.has_permission` ignora concessões por cargo para essa chave. Gatilhos em app_users e role_permissions protegem a atribuição e a remoção.

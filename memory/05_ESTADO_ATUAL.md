@@ -30,7 +30,21 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
-## Postagem SGPWeb — preenchimento por CEP — v8.22.5 em teste — 23/12/2026
+## Versão vigente — v8.22.5 — 23/12/2026
+
+Aprovada explicitamente e publicada em `index.html` na main. Base publicada anterior v7.21.8. O único ajuste entre a entrega aprovada e o HTML publicado foi o comentário de aprovação. Os registros de teste abaixo são históricos e refletem o estado de cada etapa.
+
+- Postagem SGPWeb com pré-postagem manual, preenchimentos por conta, ViaCEP, declaração de conteúdo, histórico paginado, três modelos e impressão local ou LAN. Consultar 01_MODULOS, 02_BANCO_DE_DADOS e 03_REGRAS_DE_NEGOCIO.
+- Testes isolados em Chrome com rede bloqueada e serviços simulados. Conferidos formulário em desktop e celular, CEP, edição, cancelamento de respostas atrasadas, permissões, preferências simuladas, paginação e envio separado da impressão. Os lotes simulados reutilizaram um PDF de referência. LAN validada com filas do mesmo agente, estados, cópias, timeout, limite, PDFs protegidos, orientação e limites de páginas e tamanho. Revisadas sintaxe e assinaturas CSP na publicação.
+- Pendentes de confirmação operacional o ViaCEP na rede do usuário, a sincronização real entre dispositivos, lotes de objetos distintos, a impressão física pelo agente e a aceitação do modelo compacto. Nenhuma postagem ou impressão real foi executada pelo assistente.
+
+Publicação [fd16daf](https://github.com/JoiaVCode/GiocapoERP/commit/fd16daf6d84a7d4dd18b13745cf49ad480e089de), blob `5c0c9ebc8a36867284a89fb9180b0a3433961237`, SHA-256 `9f8ca191368503ff1a7ec40443fe1c6db15455d0c93c2064820da05dda079423`. [GitHub Pages](https://github.com/JoiaVCode/GiocapoERP/actions/runs/51424271868) concluiu a implantação. Em 23/12/2026, o navegador abriu [erp.giocapo.com.br](https://erp.giocapo.com.br/) e confirmou no HTML o marcador `v8.22.5 — APROVADA`, a seção Postagem SGPWeb e a permissão de conexão do ViaCEP.
+
+## Histórico do desenvolvimento da v8.22.5
+
+Os relatos a seguir registram testes e reversões anteriores à aprovação de 23/12/2026. Para o comportamento em produção, consultar a versão vigente acima.
+
+### Postagem SGPWeb — preenchimento por CEP — v8.22.5 em teste — 23/12/2026
 
 Candidata baseada na v8.22.4. Sem aprovação nem publicação do HTML. Consultado o index v7.21.8 na main, blob `e9b463f29dc3d96a1d2152b60d256d5fe567f955`. SHA-256 da candidata `1840f6e796ca9c1a3ad39b2c45ad7f597852a5083082027eeab797052430b74f`.
 
@@ -40,7 +54,7 @@ Consulta HTTPS direta do navegador a `https://viacep.com.br/ws/` autorizada no c
 
 Testes isolados em Chrome com rede bloqueada e respostas simuladas. Confirmados sobrescrita, CEP com e sem hífen, consultas independentes, troca rápida de CEP, edição durante a espera, CEP parcial ou inexistente, indisponibilidade, timeout, seleção de cadastro, edição no gerenciador e limpeza da sessão. Pendente conferir o acesso ao ViaCEP na rede do usuário. Nenhuma postagem ou impressão real.
 
-## Impressão LAN — ERP v8.22.4 em teste — 23/12/2026
+### Impressão LAN — ERP v8.22.4 em teste — 23/12/2026
 
 Candidata baseada no HTML v8.22.3, compatível com o agente Giocapo LAN 6.24.0. Sem aprovação nem publicação do HTML. Index v7.21.8 mantido na main, blob `e9b463f29dc3d96a1d2152b60d256d5fe567f955`. SHA-256 da candidata `39ffce2196070de7f5c448ec2250f190484e92bc24d5ec83e2b85222bb23f6fe`.
 
@@ -52,7 +66,7 @@ Supabase consultado em leitura. A migração `20261223185652_giocapo_lan_shared_
 
 Testes isolados no Chrome, com rede bloqueada e RPCs simuladas. Duas filas do mesmo agente, indisponibilidade, renomeação, falta de A4, atualização, preferências, acesso recusado, cópias, clique duplicado, timeout e reuso do mesmo pedido, estados de impressão, PT429, prévia móvel, orientação, igualdade dos bytes do PDF e limites de tamanho, páginas e proteção. Comparação com a v8.22.3 confirmou preservação da impressão local, composição e envio de pré-postagem. Nenhuma postagem, solicitação de PDF remoto, fila ou impressão real. Pendentes execução no agente 6.24.0 e conferência física da saída.
 
-## Postagem SGPWeb — v8.22.3 em teste — 23/12/2026
+### Postagem SGPWeb — v8.22.3 em teste — 23/12/2026
 
 Candidata local baseada na v8.22.2. Sem aprovação ou publicação do HTML. A main consultada mantém o index v7.21.8, blob `e9b463f29dc3d96a1d2152b60d256d5fe567f955`. SHA-256 do HTML de teste `f1f886f61ff1696f8871e5a62c6dfe4c37dbdb796d4739162f26e9cb708aebf2`.
 
@@ -66,7 +80,7 @@ Antes da divisão de tarefas foi aplicada a migração `giocapo_sgp_lan_postagem
 
 Testes isolados em Chrome com rede bloqueada e respostas simuladas. Conferidos formulário em 1330, 390 e 320 px, seleção entre páginas, envio sem solicitação de PDF, preferências simuladas e três modelos com o mesmo PDF de referência repetido nos lotes. Corrigida a assinatura CSP do CSS e verificada a prévia LAN no HTML completo sem acionar fila. A função foi exercitada localmente com autenticação e serviços simulados, incluindo recusa de acesso, limites e reuso do identificador. Pendentes sincronização real entre dispositivos, lotes com objetos distintos, leitura física, compatibilidade do agente e aceitação operacional da composição. Testes reais reservados ao usuário.
 
-## Postagem SGPWeb — v8.22.2 em teste — 22/12/2026
+### Postagem SGPWeb — v8.22.2 em teste — 22/12/2026
 
 Base v8.22.0 após reversão da v8.22.1. Numeração distinta da tentativa revertida. Index v7.21.8 mantido (blob e9b463f29dc3d96a1d2152b60d256d5fe567f955). Sem aprovação, publicação do HTML ou alteração em Supabase. Mantida a API v1 e a função revisão 8. HTML SHA-256 a61886e8d709c53d787d3ed539002c46bb803676c2ff6aae497d50a9a391b688.
 
@@ -74,7 +88,7 @@ Composição local em folha Carta, uma posição superior esquerda por pedido. P
 
 Comparação local com PDFs fornecidos do mesmo objeto. Quatro padrões e conteúdos de leitura coincidentes, render conferido. Testes isolados de nome e endereço longos, páginas em branco, declaração comum e oito casos de bloqueio. Rede bloqueada, sem carregar a biblioteca remota de conexão e sem sessão real. Pendentes variações de documentos, teste físico, validação operacional e aceitação da composição pelos Correios. Teste real exclusivo do usuário.
 
-## Postagem SGPWeb — retorno à v8.22.0 em teste — 22/12/2026
+### Postagem SGPWeb — retorno à v8.22.0 em teste — 22/12/2026
 
 Por solicitação do usuário, retomar a v8.22.0 como base. A v8.22.1 foi revertida, sem aprovação ou publicação. Os registros anteriores são históricos e as pendências de teste de grid4 estão suspensas. O index da main permanece na v7.21.8. HTML v8.22.0 original conferido com a cópia da Área de Trabalho por SHA-256.
 
@@ -82,31 +96,31 @@ Incidente na v8.22.1 — o usuário obteve HTTP 400 e “Não foi possível busc
 
 Simulação isolada da reimpressão com rede substituída passou. Nenhuma chamada real à SGPWeb. A DACE resumida junto à etiqueta continua pendente. Testes reais exclusivos do usuário.
 
-## Postagem SGPWeb — diagnóstico JSON em teste — 22/12/2026
+### Postagem SGPWeb — diagnóstico JSON em teste — 22/12/2026
 
 v8.22.1 candidata, index v7.21.8 inalterado. Usuário confirmou 400 com JSON não classificado na v6. Motivo ainda desconhecido. A v7 de giocapo-sgpweb foi implantada e conferida por releitura, com JWT. Em grid4, erros 400 com JSON legível retornam diagnostico.respostaSGPWeb somente ao administrador ativo e aprovado, para solicitação própria. Leitura limitada a 16 KiB, estrutura reduzida e vocabulário permitido, sem gravar corpo bruto. A resposta externa do Giocapo permanece HTTP 502. Sem mudança de Secrets, esquema, criação ou HTML. Vinte simulações locais com rede substituída passaram, incluindo controle de acesso e ocultação. Sem chamada à SGPWeb. Pendente conferir uma reimpressão pelo usuário no F12.
 
-## Postagem SGPWeb — diagnóstico de impressão em teste — 22/12/2026
+### Postagem SGPWeb — diagnóstico de impressão em teste — 22/12/2026
 
 HTML candidato v8.22.1, sem alteração. Publicado v7.21.8. Usuário relatou HTTP 400 ao reimprimir. A função ativa encontrada era v5, embora o registro anterior mencionasse v4. A v5 descartava o motivo e agrupava 400, 401 e 403. Causa da recusa ainda desconhecida.
 
 Supabase giocapo-sgpweb v6 implantada e conferida por releitura, JWT ativo. Na impressão grid4, erros HTTP passam por classificação local de até 16 KiB em memória. Retorno 502 com status de origem e mensagem predefinida, sem repassar ou registrar corpo bruto. Sem alteração na criação, nos Secrets, no banco ou no layout. Dez cenários sintéticos com rede substituída passaram, inclusive PDF válido. Nenhum teste na SGPWeb. Pendente reimpressão pelo usuário de objeto existente, sem nova pré-postagem.
 
-## Postagem SGPWeb — v8.22.1 em teste — 22/12/2026
+### Postagem SGPWeb — v8.22.1 em teste — 22/12/2026
 
 Base candidata v8.22.0, index v7.21.8 inalterado. Incidente: o PDF posterior trouxe a DACE completa ao lado da etiqueta. A composição local não produz o formato compacto. A quinta captura da coleção SGPWEB documenta a rota que espelha o portal. Edge Function giocapo-sgpweb v4 ativa, JWT mantido. A candidata envia layout grid4 e usa POST /print/integracao/etiquetas/10x14/4/danfe no back.sgpweb.com.br com etiquetas, posicaoInicial 0, comDanfe 0, comDeclaracao 1. Autorização por chave de integração SGPWEB_PRINT_KEY sem Bearer. Sem fallback automático, cookies ou mudança no banco. Versões anteriores mantêm impressão v1. Criação continua v1. PDF original sem recomposição. Aviso se não detectar DACE resumida, bloqueio se detectar código postal divergente. Simulação local da função e dois PDFs fornecidos, sem chamadas SGPWeb, sem sessão real. Pendente configurar chave de impressão e validação pelo usuário com objeto existente. Sem aprovação ou publicação do HTML.
 
-## Postagem SGPWeb — v8.22.0 em teste — 22/12/2026
+### Postagem SGPWeb — v8.22.0 em teste — 22/12/2026
 
 Candidata sobre a v8.21.9, index vigente v7.21.8. Incidente relatado pelo usuário: PDF da API com duas páginas vazias, etiqueta individual e declaração comum. PDF do portal para o mesmo objeto com DACE resumida em folha Carta. A causa da diferença no servidor não foi confirmada. A rota observada no portal não foi utilizada nem foram usados cookies.
 
 Composição local de páginas pequenas não vazias em folha Carta 612 × 792 pt, quatro posições em escala original, usando PDF.js já incorporado para inspeção e pdf-lib incorporado para composição. Declaração separada ocupa uma posição própria. Avisa se não detectar DACE e mantém acesso ao original. Sem alterações no banco, na função ou na criação. Testes locais sem chamadas ao SGPWeb: amostra de quatro páginas virou uma, texto preservado e render conferido. PDF do portal mantido intacto. Sintaxe e CSP verificadas com rede bloqueada, sem sessão real. Pendentes impressão física, DACE integrada pela API e aprovação. Testes reais exclusivos do usuário.
 
-## Postagem SGPWeb — v8.21.9 em teste — 22/12/2026
+### Postagem SGPWeb — v8.21.9 em teste — 22/12/2026
 
 Correção da v8.21.8. Usuário relatou bloqueio de cartão de 8 dígitos. HTML, função e banco exigiam 10 pelo exemplo do OpenAPI sem exigência expressa. Agora admitem 8–10 dígitos literais, preservando zeros. Gerenciamento por shipping.use e shipping.manage permite editar, arquivar e reativar departamentos/cartões compartilhados, sem exclusão. Número mascarado, campo vazio na edição preserva o original. Migração 20261222171024 aplicada, Edge Function giocapo-sgpweb v3 ativa com JWT. Controle de revisão nos cadastros. Validação simulada local de comprimento, edição, arquivamento, reativação, CSP e larguras de 320, 390 e 1366 px. Sem chamadas ao SGPWeb. Aceite externo e teste real ficam com Eduardo. Index permanece v7.21.8, sem aprovação da candidata.
 
-## Postagem SGPWeb — v8.21.8 em teste — 22/12/2026
+### Postagem SGPWeb — v8.21.8 em teste — 22/12/2026
 
 Base v7.21.8, blob do index e9b463f29dc3d96a1d2152b60d256d5fe567f955. HTML candidato, sem aprovação nem publicação. Manter v7.21.8 vigente. Não executar chamadas de teste ao SGPWeb. Conta compartilhada, validação real exclusiva do usuário.
 
@@ -116,7 +130,7 @@ Supabase aplicado com autorização direta. Migração 20261222165639, tabelas s
 
 Verificações locais isoladas com dados fictícios, sem rede externa de postagem. Sintaxe, CSP, larguras 320/390/1366, formulário, confirmação, PDF simulado, repetição e permissões simuladas. Conferidos RLS, grants e função ativa. Pendentes chave, sessão real, aceite de DC-e sem série fiscal (exemplo e esquema divergentes), campos de contrato, quatro por folha, DACE e impressão física.
 
-## Versão vigente — v7.21.8 — 18/12/2026
+## Histórico preservado — v7.21.8 — 18/12/2026
 
 Aprovada sobre a v7.21.7. No Chrome, os testes locais cobriram o encerramento com um a dez pontos, a posição final, a preservação dos segmentos e medidas, a saída do ponteiro, a limpeza, o reinício e o limite de dez pontos no fluxo de cliques simples.
 

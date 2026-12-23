@@ -30,6 +30,13 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
+## Postagem e impressão LAN — v8.22.5 — 23/12/2026
+
+- No módulo `shipping`, `lookup`, `bookList` e `savePerson` cuidam da busca, inclusão e comparação de cadastros. `applyPrefs`, `prefer` e `connect` sincronizam preferências. `history` e `showJobs` paginam e filtram o histórico próprio.
+- `attachCep` consulta o ViaCEP 300 ms depois de completar oito dígitos, inclusive na edição de cadastros. `stopCep` cancela buscas ao mudar o CEP, trocar a pessoa ou sair da edição. `cepPending` evita confirmar o envio durante a consulta. A CSP limita a conexão adicional a `https://viacep.com.br/ws/`. A consulta envia apenas o CEP como dado do formulário, sem credenciais nem referência da página.
+- `postalRead`, `postalData` e `postalGraphics` conferem texto e códigos do PDF. `formatPostalSheet` usa PDF.js e pdf-lib incorporados. `sheet` reúne as etiquetas na ordem de seleção e verifica os rastreamentos. Manter a validação da DACE antes de liberar o compacto.
+- `openPdfBytes` atende à impressão local. `previewLanLabel`, `lanReadPdf`, `loadLanDevices`, `lanSubmit`, `lanReopen` e `refreshLanStatus` fazem a prévia, a escolha de impressora e o acompanhamento na LAN. A imagem da prévia do PDF serve só para conferência. O agente Windows recebe o PDF integral.
+
 ## Medição no cabeçalho — v7.21.8 — 18/12/2026
 
 O primeiro clique do duplo clique fixa o ponto final e o segundo encerra a prévia. O clique seguinte limpa a marcação e outro inicia uma nova. Esc limpa a qualquer momento. Ao atingir dez pontos pelo fluxo de cliques simples, o 11º inicia a próxima medição.

@@ -30,6 +30,16 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
+## Aprovação da Postagem SGPWeb — v8.22.5 — 23/12/2026
+
+O usuário aprovou expressamente a v8.22.5, que reúne a aba Postagem, o histórico próprio, os cadastros, o preenchimento por CEP, os três modelos e a impressão LAN 6.24.0.
+
+O bloqueio do cartão de oito dígitos na v8.21.8 foi corrigido na v8.21.9. O retorno da API divergiu do formato compacto do portal. A tentativa da v8.22.1 recebeu HTTP 400 com a mensagem “Não foi possível buscar usuário”, sem causa confirmada. Após retorno à v8.22.0 foi adotada a composição local validada a partir do PDF da API v1. A impressão passou a ser independente do envio. A escolha reduz o risco de criar um segundo objeto ao tentar imprimir de novo.
+
+O agente Windows e a evolução do banco de impressão ficaram sob responsabilidade separada. A consulta das migrações confirmou o reaproveitamento da permissão anterior. Mantidas ambas. Os testes reais de postagem na conta compartilhada ficam reservados ao usuário.
+
+[Commit da publicação](https://github.com/JoiaVCode/GiocapoERP/commit/fd16daf6d84a7d4dd18b13745cf49ad480e089de). Ver 05_ESTADO_ATUAL para verificações e pendências.
+
 ## Aprovação — v7.21.8 — 18/12/2026
 
 O usuário aprovou o encerramento antecipado por duplo clique após corrigir a remoção do ponto final. A medição permanece visível até a limpeza.
