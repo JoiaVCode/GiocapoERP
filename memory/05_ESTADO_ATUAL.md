@@ -30,6 +30,16 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
+## Postagem SGPWeb — preenchimento por CEP — v8.22.5 em teste — 23/12/2026
+
+Candidata baseada na v8.22.4. Sem aprovação nem publicação do HTML. Consultado o index v7.21.8 na main, blob `e9b463f29dc3d96a1d2152b60d256d5fe567f955`. SHA-256 da candidata `1840f6e796ca9c1a3ad39b2c45ad7f597852a5083082027eeab797052430b74f`.
+
+Ao digitar ou colar os oito dígitos do CEP, com ou sem hífen, a aba consulta o ViaCEP para remetente e destinatário, inclusive ao editar cadastros em Gerenciar preenchimentos. Selecionar um cadastro salvo não dispara consulta. Endereço, bairro, cidade e UF podem ser substituídos. Nome, número e alterações manuais feitas durante a espera são preservados. Para um retorno parcial, ficam vazios os campos sem dados. Em falha ou CEP inexistente, o operador recebe um aviso e pode revisar e preencher manualmente. Salvamento e envio aguardam o fim da consulta pertinente. Alterar o cadastro salvo requer ação explícita.
+
+Consulta HTTPS direta do navegador a `https://viacep.com.br/ws/` autorizada no connect-src da CSP. Apenas o CEP é enviado como dado do formulário, sem credenciais, cabeçalho de referência ou persistência adicional. A consulta é cancelada após seis segundos. Sem mudança no Supabase, no agente LAN, na impressão ou no fluxo de emissão do SGPWeb.
+
+Testes isolados em Chrome com rede bloqueada e respostas simuladas. Confirmados sobrescrita, CEP com e sem hífen, consultas independentes, troca rápida de CEP, edição durante a espera, CEP parcial ou inexistente, indisponibilidade, timeout, seleção de cadastro, edição no gerenciador e limpeza da sessão. Pendente conferir o acesso ao ViaCEP na rede do usuário. Nenhuma postagem ou impressão real.
+
 ## Impressão LAN — ERP v8.22.4 em teste — 23/12/2026
 
 Candidata baseada no HTML v8.22.3, compatível com o agente Giocapo LAN 6.24.0. Sem aprovação nem publicação do HTML. Index v7.21.8 mantido na main, blob `e9b463f29dc3d96a1d2152b60d256d5fe567f955`. SHA-256 da candidata `39ffce2196070de7f5c448ec2250f190484e92bc24d5ec83e2b85222bb23f6fe`.
