@@ -30,6 +30,20 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
+## Postagem SGPWeb — v8.22.3 em teste — 23/12/2026
+
+Candidata local baseada na v8.22.2. Sem aprovação ou publicação do HTML. A main consultada mantém o index v7.21.8, blob `e9b463f29dc3d96a1d2152b60d256d5fe567f955`. SHA-256 do HTML de teste `f1f886f61ff1696f8871e5a62c6dfe4c37dbdb796d4739162f26e9cb708aebf2`.
+
+O envio exige departamento e cartão, confirmação explícita e medidas válidas. Só o sucesso da pré-postagem define o par padrão. Gerenciar preenchimentos reúne opções compartilhadas com permissão shipping.manage e cadastros privados de remetentes, destinatários e embalagens. A conta lembra o remetente selecionado e o último modelo gerado. Destinatário começa vazio em nova postagem. Embalagem não guarda peso. Produto admite busca no catálogo e digitação livre, com valor manual.
+
+A Área de pré-postagem separa envio e impressão. Histórico próprio em páginas de cinco, filtro por data de São Paulo, ordenação e busca por destinatário ou código. Seleção mantida ao paginar, limpa ao filtrar. Impressão em ordem de seleção. Carta com uma etiqueta central ou até quatro em grade usa o compositor compacto da v8.22.2. DACE separada preserva o arquivo original para um objeto e reúne dois originais em uma folha para dois. A conferência usa os documentos e os códigos do histórico. O formulário anterior não é armazenado para conferir os endereços na reimpressão.
+
+Supabase aplicado. Migração `20261223183502_sgp_postal_profiles_and_private_print_8223`, cadastros sgp_book, preferências sgp_preferences com Realtime e dados adicionais em sgp_jobs. O nome do destinatário só é registrado nos novos envios. Função giocapo-sgpweb revisão 9 implantada e conferida, mantendo o pedido de PDF da API v1. A validação obrigatória de departamento, cartão e medidas também vale para clientes anteriores.
+
+Antes da divisão de tarefas foi aplicada a migração `giocapo_sgp_lan_postagem_bitmap_8223`. Desde a orientação de separar os trabalhos, as alterações no agente Windows e na impressão no Supabase ficam com o outro responsável. Nenhuma edição no aplicativo Windows nesta entrega. O HTML segue o destino local ou LAN do ERP, com LAN no celular. A prévia LAN usa a origem postagem, 1728 × 2232 px, 1 bit por pixel, 216 bytes por linha, bit mais significativo primeiro e 642816 caracteres Base64 por página. Validar compatibilidade com o agente antes de imprimir.
+
+Testes isolados em Chrome com rede bloqueada e respostas simuladas. Conferidos formulário em 1330, 390 e 320 px, seleção entre páginas, envio sem solicitação de PDF, preferências simuladas e três modelos com o mesmo PDF de referência repetido nos lotes. Corrigida a assinatura CSP do CSS e verificada a prévia LAN no HTML completo sem acionar fila. A função foi exercitada localmente com autenticação e serviços simulados, incluindo recusa de acesso, limites e reuso do identificador. Pendentes sincronização real entre dispositivos, lotes com objetos distintos, leitura física, compatibilidade do agente e aceitação operacional da composição. Testes reais reservados ao usuário.
+
 ## Postagem SGPWeb — v8.22.2 em teste — 22/12/2026
 
 Base v8.22.0 após reversão da v8.22.1. Numeração distinta da tentativa revertida. Index v7.21.8 mantido (blob e9b463f29dc3d96a1d2152b60d256d5fe567f955). Sem aprovação, publicação do HTML ou alteração em Supabase. Mantida a API v1 e a função revisão 8. HTML SHA-256 a61886e8d709c53d787d3ed539002c46bb803676c2ff6aae497d50a9a391b688.
