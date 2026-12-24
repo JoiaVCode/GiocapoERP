@@ -30,6 +30,12 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
+## Exclusão de pareamento LAN — 24/12/2026
+
+Migração 20261224152830 aplicada, interface v8.22.6 em teste. lan_anchor ganhou pairing_id UUID exclusivo. As RPCs giocapo_lan_pairings e giocapo_lan_unpair exigem administrador ativo e aprovado. A consulta retorna identificador de pareamento, nome e filas adicionais. A remoção bloqueia a estação, verifica trabalhos em fila nos últimos 15 minutos e em processamento nos últimos 2 minutos, exclui a autorização de lan_anchor e substitui o vínculo antigo em lan_devices por identificador aleatório. As filas deixam de participar de printer_routes. Os registros de dispositivo e seus vínculos históricos com lan_jobs ficam preservados para integridade referencial e novo pareamento.
+
+Transação de teste revertida confirmou listagem, remoção, desaparecimento da rota, repetição segura e rejeição de sessão inválida. Execução anônima bloqueada nas duas RPCs.
+
 ## Postagem SGPWeb e filas LAN — v8.22.5 — 23/12/2026
 
 Estruturas aplicadas durante o desenvolvimento. A publicação do HTML não exige reaplicação de migrações.
