@@ -30,6 +30,10 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
+## Computadores pareados — v8.22.6 — 28/12/2026
+
+Na configuração de impressão LAN, o administrador expande Computadores pareados para consultar estações, inclusive offline, e suas filas adicionais. Excluir pede confirmação e revoga o acesso da estação inteira. O navegador limpa as seleções afetadas de etiquetas e A4. O administrador pode autorizar novamente o computador pelo fluxo de pareamento.
+
 ## Postagem e impressão LAN — v8.22.5 — 23/12/2026
 
 - No módulo `shipping`, `lookup`, `bookList` e `savePerson` cuidam da busca, inclusão e comparação de cadastros. `applyPrefs`, `prefer` e `connect` sincronizam preferências. `history` e `showJobs` paginam e filtram o histórico próprio.
