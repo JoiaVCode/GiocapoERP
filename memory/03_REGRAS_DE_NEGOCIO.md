@@ -30,6 +30,10 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
+## Revogação LAN — v8.22.6 — 28/12/2026
+
+Somente administradores ativos e aprovados podem remover pareamentos. A confirmação exclui a autorização de todas as filas da estação e preserva os vínculos do histórico. O banco bloqueia a remoção se houver trabalhos em fila nos últimos 15 minutos ou em processamento nos últimos 2 minutos. Para retomar o acesso é necessário novo pareamento.
+
 ## Postagem e impressão — v8.22.5 — 23/12/2026
 
 - `shipping.use` permite operar e acessar etiquetas próprias. A administração de departamentos e cartões compartilhados também exige `shipping.manage`. Cartões aceitam de 8 a 10 dígitos, inclusive zeros iniciais. Arquivar preserva o histórico.
