@@ -32,7 +32,7 @@ A autorização permanente cobre os Markdown necessários em `memory/` e a publi
 
 ## Exclusão de pareamento LAN — 24/12/2026
 
-Migração 20261224152830 aplicada, interface v8.22.6 em teste. lan_anchor ganhou pairing_id UUID exclusivo. As RPCs giocapo_lan_pairings e giocapo_lan_unpair exigem administrador ativo e aprovado. A consulta retorna identificador de pareamento, nome e filas adicionais. A remoção bloqueia a estação, verifica trabalhos em fila nos últimos 15 minutos e em processamento nos últimos 2 minutos, exclui a autorização de lan_anchor e substitui o vínculo antigo em lan_devices por identificador aleatório. As filas deixam de participar de printer_routes. Os registros de dispositivo e seus vínculos históricos com lan_jobs ficam preservados para integridade referencial e novo pareamento.
+Migração 20261224152830 aplicada, interface v8.22.6 aprovada e publicada em 28/12/2026 no commit d88bece. lan_anchor ganhou pairing_id UUID exclusivo. As RPCs giocapo_lan_pairings e giocapo_lan_unpair exigem administrador ativo e aprovado. A consulta retorna identificador de pareamento, nome e filas adicionais. A remoção bloqueia a estação, verifica trabalhos em fila nos últimos 15 minutos e em processamento nos últimos 2 minutos, exclui a autorização de lan_anchor e substitui o vínculo antigo em lan_devices por identificador aleatório. As filas deixam de participar de printer_routes. Os registros de dispositivo e seus vínculos históricos com lan_jobs ficam preservados para integridade referencial e novo pareamento.
 
 Transação de teste revertida confirmou listagem, remoção, desaparecimento da rota, repetição segura e rejeição de sessão inválida. Execução anônima bloqueada nas duas RPCs.
 
