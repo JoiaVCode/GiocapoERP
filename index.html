@@ -2,12 +2,12 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ywFkCRcQEj7J9MwhvJYlGIk8dSogD8GbkMtMLZl0DI4=' 'sha256-AKrSIDuHZYSPf0gJzb1Ze385PuOaUXgUHTCXH6RdpFM=' 'sha256-DnvRkp4BanO2ux1FtRo2duK8lcATakwvihevA9PHEPY=' 'sha256-wqfzfRva2n8rpbh+LjEdfh7mk6HSYeDJvvXs8cNuQN8=' 'sha256-+F0XB0PRtPOpxGlDJBaVcReQzZu9W+YrUVxoVnjX80Q=' 'sha384-Rj26LVGvoeRVR6+mwQmFfcR3QOBEwT+ZmuCWpuiqeTzJpCs0ER4ITAWGb4Hiy3Ok'; script-src-attr 'none'; style-src 'sha256-U1pI5rTgH/+/dXx57A/f5ZB2iv1mPlqdMpfcknv9WHg='; style-src-attr 'none'; img-src 'self' data:; connect-src https://viacep.com.br/ws/ https://dqmntzvnmfnlyjqbhffz.supabase.co wss://dqmntzvnmfnlyjqbhffz.supabase.co; frame-src blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ywFkCRcQEj7J9MwhvJYlGIk8dSogD8GbkMtMLZl0DI4=' 'sha256-AKrSIDuHZYSPf0gJzb1Ze385PuOaUXgUHTCXH6RdpFM=' 'sha256-DnvRkp4BanO2ux1FtRo2duK8lcATakwvihevA9PHEPY=' 'sha256-oY1h8NaFsRdiNLRlFmCVQ9eTwZVz5LpwRNb2khBHvFM=' 'sha256-+F0XB0PRtPOpxGlDJBaVcReQzZu9W+YrUVxoVnjX80Q=' 'sha384-Rj26LVGvoeRVR6+mwQmFfcR3QOBEwT+ZmuCWpuiqeTzJpCs0ER4ITAWGb4Hiy3Ok'; script-src-attr 'none'; style-src 'sha256-jThHKh6gV1LRKXhVD3Cxg9Vt90knrWh1vObZfl2dJXA='; style-src-attr 'none'; img-src 'self' data:; connect-src https://viacep.com.br/ws/ https://dqmntzvnmfnlyjqbhffz.supabase.co wss://dqmntzvnmfnlyjqbhffz.supabase.co; frame-src blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ERP | Giocapo</title>
-<!-- v8.22.5 — APROVADA -->
+<!-- v8.22.6 — APROVADA -->
 
 
 <script id="initial-theme">
@@ -1896,6 +1896,14 @@ body.access-blocked #mainApp,body.access-blocked .modal-backdrop,body.access-blo
 #lanManager .modal-head small,.lan-note{color:var(--muted);font-size:13px;line-height:1.5}
 #lanManager .modal-head small{display:block;margin-top:4px}
 .lan-note{margin:0 0 14px}
+#lanStations{border-top:1px solid var(--border);padding-top:14px;margin-top:16px;font-size:14px}
+#lanStations summary{cursor:pointer;font-weight:650}
+#lanStationRows{margin-top:10px;font-size:13px}
+#lanStationRows>div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--border)}
+#lanStationRows span{overflow-wrap:anywhere;min-width:0;font-weight:600}
+#lanStationRows small{display:block;color:var(--muted);margin-top:4px}
+#lanStationRows .btn{display:flex;gap:5px;align-items:center;color:var(--danger);padding:8px 10px;flex:none;border-color:currentColor}
+#lanStationRows .btn:hover{background:color-mix(in srgb,var(--danger) 10%,transparent)}
 #lanAdminHint{margin:12px 0 0}
 #lanManagerList{display:grid;gap:6px;max-height:39dvh;overflow:auto}
 #lanManagerList button{display:flex;align-items:center;gap:10px;text-align:left;min-height:48px;padding:10px 12px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:9px}
@@ -2655,6 +2663,7 @@ body.access-blocked #mainApp,body.access-blocked .modal-backdrop,body.access-blo
    <label>Usar impressora para<select id="lanGroup"><option value="label">Etiquetas</option><option value="a4">Postagem • PDF A4</option></select></label>
    <p class="lan-note">Cadastre e renomeie as filas no aplicativo Giocapo LAN para Windows.</p><p id="lanSelection" role="status" class="lan-note"></p>
    <div id="lanManagerList" aria-live="polite"></div>
+   <details id="lanStations" hidden><summary>Computadores pareados</summary><div id="lanStationRows" aria-live="polite"></div></details>
    <div id="lanPairResult" role="status"></div>
    <p id="lanAdminHint" class="lan-note">Somente administradores podem parear computadores.</p>
   </div>
@@ -5238,6 +5247,7 @@ function closeModal(id){
     if(id==='printOsModal')clearStandaloneProof('Os');
     if(id==='lanPair')clearLanPair();
     if(id==='lanManager'){
+      resetPairings();
       if($('lanPair').classList.contains('open'))closeModal('lanPair');
       if(lanPanel?.manager)stopLanPanel(lanPanel);
       $('lanPairResult').textContent='';
@@ -38314,7 +38324,85 @@ function lanCanView(){
 function lanCanPair(){
  return operationalAccessAllowed()&&isApprovedAccess(currentAccess)&&currentAccess.role==='admin'&&hasPermission('lan.devices.manage');
 }
+function resetPairings(){
+ $('lanStations').open=false;
+ $('lanStationRows').replaceChildren();
+}
+function canManageStations(panel){
+ return panel?.manager&&lanPanelValid(panel)&&lanCanPair();
+}
+async function refreshPairings(){
+ const panel=lanPanel;
+ if(!canManageStations(panel)||!$('lanStations').open||panel.removing)return;
+ const rows=$('lanStationRows');
+ const request=panel.stationRequest=Symbol();
+ rows.textContent='Consultando pareamentos…';
+ try{
+  const {data,error}=await supabaseClient.rpc('giocapo_lan_pairings').abortSignal(AbortSignal.timeout(12000));
+  if(!canManageStations(panel)||panel.stationRequest!==request||!$('lanStations').open)return;
+  if(error||!Array.isArray(data))throw Error();
+  rows.textContent=data.length?'':'Nenhum computador pareado.';
+  for(const station of data){
+   const row=document.createElement('div');
+   const info=document.createElement('span');
+   const label=station.name+' · '+station.id.slice(0,8);
+   info.textContent=label;
+   if(station.queues.length){
+    const detail=document.createElement('small');
+    detail.textContent=station.queues.join(' · ');
+    info.append(detail);
+   }
+   const remove=document.createElement('button');
+   remove.type='button';
+   remove.className='btn';
+   remove.setAttribute('aria-label','Excluir pareamento de '+label);
+   remove.innerHTML='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg>Excluir';
+   remove.onclick=()=>{
+    if(!canManageStations(panel)||panel.removing)return;
+    confirm('Excluir o pareamento de '+label+'? O computador e todas as suas filas perderão o acesso à impressão LAN. Para voltar a imprimir, será preciso parear novamente.',()=>removeStation(panel,station.id));
+   };
+   row.append(info,remove);
+   rows.append(row);
+  }
+ }catch{
+  if(canManageStations(panel)&&panel.stationRequest===request)rows.textContent='Falha ao consultar pareamentos. Atualize a lista.';
+ }
+}
+async function removeStation(panel,id){
+ if(!canManageStations(panel)||panel.removing)return;
+ panel.removing=true;
+ $('lanStationRows').textContent='Excluindo pareamento…';
+ try{
+  const {data,error}=await supabaseClient.rpc('giocapo_lan_unpair',{p_id:id}).abortSignal(AbortSignal.timeout(15000));
+  if(!canManageStations(panel))return;
+  if(error)throw Error();
+  if(data?.status==='busy')return toast('Aguarde as impressões em andamento e tente novamente.');
+  if(data?.status==='gone')return toast('Este pareamento já foi removido.');
+  if(data?.status!=='removed')throw Error();
+  for(const a4 of [true,false]){
+   const key=lanKeyFor({a4,uid:panel.uid});
+   if(data.devices.includes(lanMemory.get(key)))lanMemory.delete(key);
+   try{if(data.devices.includes(localStorage.getItem(key)))localStorage.removeItem(key)}catch{}
+  }
+  lanSelectGroup(panel);
+  $('lanPairResult').textContent='';
+  toast('Pareamento excluído.');
+ }catch{
+  if(canManageStations(panel))toast('Não foi possível confirmar a exclusão. Confira a lista.');
+ }finally{
+  panel.removing=false;
+  if(canManageStations(panel)){
+   refreshPairings();
+   await panel.loading;
+   if(canManageStations(panel))loadLanDevices(panel);
+  }
+ }
+}
+$('lanStations').addEventListener('toggle',refreshPairings);
+$('lanManagerRefresh').addEventListener('click',refreshPairings);
 function lanSetAccess(){
+ $('lanStations').hidden=!lanCanPair();
+ if(!lanCanPair())resetPairings();
  const allowed=lanCanView();
  $('lanManage').hidden=!allowed;
  $('headerPrintSettings').hidden=mobileLabelPrinting()&&!allowed;
@@ -38537,6 +38625,7 @@ $('lanPairForm').addEventListener('submit',async ev=>{
    }
    closeModal('lanPair');
    $('lanPairResult').textContent='Computador autorizado! Volte ao aplicativo Giocapo LAN e clique em Salvar nome para concluir o cadastro.';
+   refreshPairings();
    $('lanPairOpen').focus();
    loadLanDevices(panel);
  }catch{
