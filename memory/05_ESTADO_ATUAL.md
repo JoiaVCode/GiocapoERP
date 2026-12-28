@@ -30,13 +30,19 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
-## Em teste — v8.22.6 — 24/12/2026
+## Versão vigente — v8.22.6 — 28/12/2026
+
+Aprovada e publicada na main em [d88bece](https://github.com/JoiaVCode/GiocapoERP/commit/d88becee8487268fe9afd7e7b2307cc03a8958b5). O HTML servido pela raiz de erp.giocapo.com.br e por /index.html coincide byte a byte com o arquivo aprovado após atualizar o comentário de versão. Blob d8e3db52d6ee4a5d78ee9966ef413c68e54c051f.
+
+Administradores podem excluir pareamentos em Computadores pareados. A migração 20261224152830 já estava aplicada. Sintaxe, CSP e fluxo com serviços simulados em 360 e 1360 px validados em 28/12. Teste com agente Windows real e incorporação ao cofre local pendentes.
+
+## Histórico de teste — v8.22.6 — 24/12/2026
 
 HTML pendente de aprovação sobre v8.22.5. Configuração LAN → Computadores pareados lista estações, inclusive offline, e filas vinculadas para administradores. Excluir exige confirmação e revoga o computador inteiro. Filas com trabalhos ativos bloqueiam a operação. A seleção local de etiquetas e A4 é limpa para as filas removidas.
 
 Migração 20261224152830 aplicada. Ver 02_BANCO_DE_DADOS. Testes com rollback em estação temporária e três autorizações originais preservadas. Chromium com serviços simulados em 360 e 1360 px cobriu cancelamento, bloqueio, exclusão e ocultação para leitor. Sintaxe e CSP conferidas. Pendente teste com agente Windows real.
 
-## Versão vigente — v8.22.5 — 23/12/2026
+## Histórico de publicação — v8.22.5 — 23/12/2026
 
 Aprovada explicitamente e publicada em `index.html` na main. Base publicada anterior v7.21.8. O único ajuste entre a entrega aprovada e o HTML publicado foi o comentário de aprovação. Os registros de teste abaixo são históricos e refletem o estado de cada etapa.
 
