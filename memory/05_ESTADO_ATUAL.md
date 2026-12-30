@@ -30,7 +30,15 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
-## Versão vigente — v8.22.6 — 28/12/2026
+## Versão vigente — v8.22.7 — 30/12/2026
+
+Aprovada e publicada na main em [8a1f20a](https://github.com/JoiaVCode/GiocapoERP/commit/8a1f20a0ef24917b558cc61057c5a0b480bad681). Blob 2a1f8b763404809d41e2c0a2afbbfb72ecd09582. A única diferença para o HTML validado foi o comentário de aprovação.
+
+Chrome com rede bloqueada e dados simulados confirmou sintaxe, CSP, 13 combinações de pesquisa, sete ordenações, edição de produto, kits, saldo, medição e conteúdo das prévias LAN simples, dupla e A4, incluindo cancelamento e revogação simulada. As 2.221 entradas de estilo comparadas coincidiram. Com movimento reduzido, 33 de 35 capturas ficaram idênticas. Login escuro a 1360 px e cadastro a 390 px variaram até 1/255 por canal em 42 pixels cada. Com 250 equipamentos, a busca vazia passou de 251 normalizações a uma. Na edição de produto, a página passou de três renderizações para uma.
+
+A validação automatizada não cobriu autenticação real, sincronização entre dispositivos, agente Windows, impressão física nem aplicativo Android. Roteiro local de 27 verificações em Giocapo-v8.22.7/Roteiro-v8.22.7.html.
+
+## Histórico de publicação — v8.22.6 — 28/12/2026
 
 Aprovada e publicada na main em [d88bece](https://github.com/JoiaVCode/GiocapoERP/commit/d88becee8487268fe9afd7e7b2307cc03a8958b5). O HTML servido pela raiz de erp.giocapo.com.br e por /index.html coincide byte a byte com o arquivo aprovado após atualizar o comentário de versão. Blob d8e3db52d6ee4a5d78ee9966ef413c68e54c051f.
 

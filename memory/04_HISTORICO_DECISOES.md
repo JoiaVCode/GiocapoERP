@@ -30,6 +30,10 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
+## Aprovação das dez otimizações — v8.22.7 — 30/12/2026
+
+Eduardo aprovou a versão de [8a1f20a](https://github.com/JoiaVCode/GiocapoERP/commit/8a1f20a0ef24917b558cc61057c5a0b480bad681). O escopo inclui testes comparativos, remoção de renderizações repetidas, busca vazia, observação de tabelas, compartilhamento do PNG, compactação de PNG e SVG, minificação e consolidação do CSS, remoção de comentários dispensáveis, prévia LAN sem atraso mínimo e limpeza do repositório. A exclusão autorizada de assets/logo_icon.png e assets/logo_text.png foi feita separadamente em [0e6a7ec](https://github.com/JoiaVCode/GiocapoERP/commit/0e6a7ecab7daf85da7bd7ad23cd48aa5a34c92aa). O favicon foi mantido. Não houve minificação das bibliotecas nem alteração de banco.
+
 ## Aprovação da Postagem SGPWeb — v8.22.5 — 23/12/2026
 
 O usuário aprovou expressamente a v8.22.5, que reúne a aba Postagem, o histórico próprio, os cadastros, o preenchimento por CEP, os três modelos e a impressão LAN 6.24.0.

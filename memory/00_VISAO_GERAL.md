@@ -34,6 +34,10 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
+## Versão aprovada — v8.22.7 — 30/12/2026
+
+Publicação [8a1f20a](https://github.com/JoiaVCode/GiocapoERP/commit/8a1f20a0ef24917b558cc61057c5a0b480bad681). O ERP mantém o HTML único, as bibliotecas de PDF e QR, o Supabase e o agente LAN existentes. A otimização reduziu o HTML de 40.428 para 38.207 linhas e de 4.083.088 para 4.041.417 bytes. O CSS foi compactado e os hashes CSP foram atualizados. A marca de login e bloqueio agora compartilha um PNG incorporado. O mapa e a marca vetorial do cabeçalho usam traçados compactados.
+
 ## Versão aprovada — v8.22.5 — 23/12/2026
 
 A aba Postagem integra o SGPWeb ao ERP entre Kits Ativos e Calculadora de Diárias. O operador cadastra os preenchimentos, confirma a pré-postagem e seleciona os objetos para imprimir depois. Há busca de CEP para os dois endereços e três modelos de etiqueta. A impressão segue a preferência da conta no desktop e usa LAN no celular.

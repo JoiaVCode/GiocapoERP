@@ -30,6 +30,13 @@ A instalação exibida pelo usuário permite leitura/escrita em código e acesso
 
 A autorização permanente cobre os Markdown necessários em `memory/` e a publicação, no `index.html` da `main`, da versão explicitamente aprovada. Não equivale a autorização irrestrita para alterar/publicar código do ERP, banco, outros repositórios, excluir conteúdo ou reescrever histórico. Essas ações seguem o escopo solicitado pelo usuário e o protocolo de aprovação do projeto. Uma nova instrução explícita do usuário pode alterar esse escopo.
 
+## Otimizações da interface — v8.22.7 — 30/12/2026
+
+- renderAll atualiza uma vez cada gerenciador, a página de produtos e os indicadores. renderProductManager não redesenha a página Produtos. save deixou de renderizar os indicadores por conta própria. A carga local e o ajuste de saldo os atualizam explicitamente.
+- renderEquipmentTable aplica disponibilidade e categoria antes de montar o texto pesquisável e dispensa essa montagem na consulta vazia. O filtro com termos mantém a normalização e a correspondência de todos os termos.
+- trackTableLabels observa cada tabela existente no carregamento. Atualiza as linhas afetadas e reavalia a tabela se o cabeçalho mudar. Evita regravar rótulos iguais.
+- previewLanLabel abre após a preparação, sem o mínimo de 400 ms. O limite de 20 segundos, o cancelamento e a validação de acesso continuam ativos.
+
 ## Computadores pareados — v8.22.6 — 28/12/2026
 
 Na configuração de impressão LAN, o administrador expande Computadores pareados para consultar estações, inclusive offline, e suas filas adicionais. Excluir pede confirmação e revoga o acesso da estação inteira. O navegador limpa as seleções afetadas de etiquetas e A4. O administrador pode autorizar novamente o computador pelo fluxo de pareamento.
